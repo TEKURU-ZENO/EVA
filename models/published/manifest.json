@@ -62,7 +62,7 @@
     "S_po"
   ],
   "organ_attribution": {
-    "comment": "Which EVA organ module owns each derived quantity, per the design document section 7. Recorded here because it is the evidence for the decomposition the slice sets out to validate: every assignment rule in the reference model belongs to exactly one organ.",
+    "comment": "Which EVA organ module owns each derived quantity, per the design document section 7. Recorded here because it is the evidence for the decomposition the slice sets out to validate: every assignment rule in the reference model belongs to exactly one organ. G and I, the plasma concentrations, were omitted when this section was first written and are owned by the circulatory distribution modules; the traceability table (research/literature/) is generated from this mapping and failed until they were attributed.",
     "gut": [
       "Q_sto",
       "k_empt",
@@ -86,6 +86,10 @@
       "U_idm",
       "V_mmax",
       "X"
+    ],
+    "circulatory": [
+      "G",
+      "I"
     ],
     "coupling_pools": [
       "G_p",
