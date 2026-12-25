@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+
+# Plan-execution scratch (ledger, briefs, review packages)
+.superpowers/
+
+# Experiment outputs are regenerated from stored run records
+experiments/outputs/

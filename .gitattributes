@@ -1,0 +1,13 @@
+# Git applies the LAST matching line, so the catch-all must come first and
+# every exemption below it. Getting this order wrong silently re-enables
+# line-ending conversion on the pinned artifacts; see
+# tests/standards/test_sbml_reference.py.
+
+# Normalise to LF in the repository, check out native.
+* text=auto
+
+# Exempt the artifacts the reproducibility claim rests on. The reference
+# model's SHA-256 is the anchor for the drift check and the replay test, and
+# CRLF conversion on checkout would change its bytes and reject a clean clone.
+models/published/*.xml -text
+tests/fixtures/*.npz -text binary

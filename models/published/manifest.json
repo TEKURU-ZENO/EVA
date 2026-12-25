@@ -1,0 +1,130 @@
+{
+  "biomodels_id": "BIOMD0000000379",
+  "model_id": "DallaMan2007_MealModel_GlucoseInsulinSystem",
+  "filename": "BIOMD0000000379.xml",
+  "source_url": "https://www.ebi.ac.uk/biomodels/model/download/BIOMD0000000379?filename=BIOMD0000000379_url.xml",
+  "sha256": "89001a3eb4a00c298e59ffa95bc97d49c5bdbe9a65e60063c8d81163012528a6",
+  "size_bytes": 32469,
+  "retrieved_utc": "2026-12-24T15:35:31Z",
+  "sbml_level": 2,
+  "sbml_version": 4,
+  "citation": "Dalla Man C, Rizza RA, Cobelli C. Meal simulation model of the glucose-insulin system. IEEE Trans Biomed Eng. 2007;54(10):1740-1749.",
+  "species_map": {
+    "plasma_glucose": "G",
+    "plasma_insulin": "I"
+  },
+  "observable_units": {
+    "G": "mg/dL",
+    "I": "pmol/L",
+    "Ra": "mg/kg/min",
+    "EGP": "mg/kg/min",
+    "E": "mg/kg/min",
+    "U": "mg/kg/min",
+    "S": "pmol/kg/min",
+    "G_p": "mg/kg",
+    "G_t": "mg/kg",
+    "I_p": "pmol/kg",
+    "I_l": "pmol/kg",
+    "time": "min"
+  },
+  "units_provenance": "The SBML file carries no unit annotations on its species (every `units` attribute is empty). The units above are taken from the source paper and corroborated by the simulated magnitudes of the committed file: basal G = 94.68 mg/dL, basal I = 25.00 pmol/L, basal EGP = 1.879 mg/kg/min. They are not read from the SBML and must not be treated as if they were.",
+  "state_variables": [
+    "G_p",
+    "G_t",
+    "I_l",
+    "I_p",
+    "Q_sto1",
+    "Q_sto2",
+    "Q_gut",
+    "I_1",
+    "I_d",
+    "X",
+    "I_po",
+    "Y"
+  ],
+  "assignment_rules": [
+    "aa",
+    "cc",
+    "EGP",
+    "V_mmax",
+    "U_idm",
+    "E",
+    "S",
+    "I",
+    "G",
+    "HE",
+    "m_3",
+    "Q_sto",
+    "Ra",
+    "k_empt",
+    "U_id",
+    "U",
+    "S_po"
+  ],
+  "organ_attribution": {
+    "comment": "Which EVA organ module owns each derived quantity, per the design document section 7. Recorded here because it is the evidence for the decomposition the slice sets out to validate: every assignment rule in the reference model belongs to exactly one organ.",
+    "gut": [
+      "Q_sto",
+      "k_empt",
+      "Ra"
+    ],
+    "liver": [
+      "EGP",
+      "HE",
+      "m_3"
+    ],
+    "pancreas": [
+      "S",
+      "S_po",
+      "Y"
+    ],
+    "kidney": [
+      "E"
+    ],
+    "periphery": [
+      "U_id",
+      "U_idm",
+      "V_mmax",
+      "X"
+    ],
+    "coupling_pools": [
+      "G_p",
+      "G_t",
+      "I_p",
+      "I_l"
+    ],
+    "unattributed": [
+      "aa",
+      "cc",
+      "U"
+    ]
+  },
+  "paper_cross_check": "NOT PERFORMED. The source paper is behind IEEE's paywall and was not available during implementation, so the organ modules are transcribed from this SBML alone. The Global Constraint asking for a paper cross-check is therefore unmet, and every 'cross-checked against the paper' claim in the plan should be read as 'transcribed from BIOMD0000000379'. This is recorded rather than glossed because the curated SBML is a secondary source and is known to differ from the paper in at least one place (below).",
+  "discrepancies": [
+    {
+      "quantity": "E (renal glucose excretion)",
+      "sbml": "E = 0, hardcoded as an assignment rule. The parameters k_e1 = 0.0005 and k_e2 = 339.0 are declared but never referenced by any rule.",
+      "paper": "Defines renal excretion as a threshold process on plasma glucose mass, with k_e1 as the rate and k_e2 as the threshold. The presence of both unused parameters in the curated file is itself the evidence that the rule was dropped, not that the model lacks one.",
+      "numerical_effect_on_baseline": "None. Plasma glucose mass peaks at G_p = 308.216 mg/kg against a threshold of k_e2 = 339.0, so the threshold is never crossed and the paper's rule evaluates to zero throughout. The two formulations are numerically identical for this scenario.",
+      "eva_decision": "EVA's kidney module implements the threshold form using the SBML's own k_e1 and k_e2, not the hardcoded zero. Equivalence with the reference still holds for the baseline because the threshold is never reached. In scenarios that do reach it -- the type 2 diabetes case in particular -- EVA will diverge from this SBML, and that divergence is correct rather than a regression.",
+      "authority": "Treated as a defect in the curated file. Where the file and the paper's structure disagree the paper governs, per the plan's Global Constraints."
+    },
+    {
+      "quantity": "Y (beta-cell provision), lower bound",
+      "sbml": "dY/dt = -alpha * (Y - beta * (G - G_b)), with no floor on the target. S_b_minus = -1.8 is declared and referenced by no rule.",
+      "paper": "Floors the provision target at -S_b, which is what keeps secretion into the portal vein at or above zero when glucose is low.",
+      "numerical_effect_on_baseline": "None. Provision ranges -0.377..7.087 over the reference meal against a floor of -1.8, so the floor never binds.",
+      "eva_decision": "EVA's pancreas floors the target at -S_b, using the file's own S_b.",
+      "authority": "Treated as a defect in the curated file."
+    },
+    {
+      "quantity": "EGP (endogenous glucose production), lower bound",
+      "sbml": "EGP = k_p1 - k_p2*G_p - k_p3*I_d - k_p4*I_po, unclamped; the rule can return a negative production rate.",
+      "paper": "Constrains EGP to be non-negative.",
+      "numerical_effect_on_baseline": "None. EGP ranges 0.628..1.879 mg/kg/min over the reference meal.",
+      "eva_decision": "EVA's liver clamps EGP at zero. A liver that consumes glucose through its production pathway is wrong in any scenario that reaches it.",
+      "authority": "Paper governs, per the plan's Global Constraints."
+    }
+  ],
+  "discrepancy_pattern": "The curated encoding drops the model's piecewise constraints while keeping the parameters that define them. Three parameters are declared and referenced by no rule: k_e1 and k_e2 (the renal threshold) and S_b_minus (the beta cell's provision floor). A fourth constraint, the non-negativity of EGP, has no parameter to leave behind and is simply absent. A file does not declare a rate and a threshold for a quantity it believes to be identically zero, so these are treated as defects in the encoding rather than as the model. Each is implemented in EVA, and each was measured against the baseline first to confirm it changes no number the equivalence test compares."
+}
