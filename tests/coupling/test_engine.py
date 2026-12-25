@@ -5,13 +5,15 @@ If the engine cannot route a constant source and a first-order sink to their
 known steady state, nothing it does with Dalla Man's equations can be trusted.
 """
 
+from typing import ClassVar
+
 import numpy as np
 import pytest
 
 from backend.digital_human.state.schema import OrganState, ParameterSet, Pool
+from backend.simulation.core.contracts import OrganDerivatives, OrganSimulator
 from backend.simulation.coupling.blood import BloodCompartment
 from backend.simulation.coupling.engine import CouplingEngine
-from backend.simulation.core.contracts import OrganDerivatives, OrganSimulator
 from backend.simulation.solvers.integrator import NonPhysicalState
 
 K_SINK = 0.1
@@ -19,9 +21,7 @@ SOURCE_RATE = 1.0
 
 
 def _params() -> ParameterSet:
-    return ParameterSet(
-        values={"k": K_SINK}, units={"k": "1/min"}, unsourced=["k"]
-    )
+    return ParameterSet(values={"k": K_SINK}, units={"k": "1/min"}, unsourced=["k"])
 
 
 class Source(OrganSimulator):
@@ -39,9 +39,7 @@ class Source(OrganSimulator):
         return OrganState(variables={}, units={})
 
     def _compute(self, t, inputs, state, signals):
-        return OrganDerivatives(
-            derivatives={}, fluxes={"plasma_glucose": SOURCE_RATE}
-        )
+        return OrganDerivatives(derivatives={}, fluxes={"plasma_glucose": SOURCE_RATE})
 
     def get_outputs(self):
         return {"rate": SOURCE_RATE}
@@ -82,7 +80,7 @@ class PoolSpy(Sink):
     """Records exactly which pool keys it was handed."""
 
     name = "spy"
-    seen: set[str] = set()
+    seen: ClassVar[set[str]] = set()
 
     def _compute(self, t, inputs, state, signals):
         type(self).seen = set(inputs.keys())
@@ -99,12 +97,8 @@ class UndeclaredFlux(Source):
 def _engine(modules: dict[str, OrganSimulator], glucose: float = 0.0):
     blood = BloodCompartment(
         pools={
-            "plasma_glucose": Pool(
-                name="plasma_glucose", value=glucose, unit="mg/dL"
-            ),
-            "portal_insulin": Pool(
-                name="portal_insulin", value=0.0, unit="pmol/L"
-            ),
+            "plasma_glucose": Pool(name="plasma_glucose", value=glucose, unit="mg/dL"),
+            "portal_insulin": Pool(name="portal_insulin", value=0.0, unit="pmol/L"),
         }
     )
     for module in modules.values():
@@ -120,9 +114,7 @@ def test_two_modules_exchange_through_pool():
     traj = engine.run(t_span=(0.0, 400.0), t_eval=t_eval, rtol=1e-12, atol=1e-14)
 
     expected_steady_state = SOURCE_RATE / K_SINK
-    assert traj["plasma_glucose"][-1] == pytest.approx(
-        expected_steady_state, rel=1e-8
-    )
+    assert traj["plasma_glucose"][-1] == pytest.approx(expected_steady_state, rel=1e-8)
 
     # The analytic transient, not just the endpoint.
     analytic = expected_steady_state * (1.0 - np.exp(-K_SINK * t_eval))
@@ -164,6 +156,7 @@ def test_state_vector_round_trips():
 
 def test_unknown_pool_in_blood_is_rejected():
     """A module requiring a pool the blood does not have must fail at wiring."""
+
     class NeedsMissingPool(Sink):
         name = "needs_missing"
 
@@ -214,9 +207,7 @@ def test_a_pool_driven_negative_is_detected():
         modules={"drain": drain},
         blood=BloodCompartment(
             pools={
-                "plasma_glucose": Pool(
-                    name="plasma_glucose", value=5.0, unit="mg/kg"
-                )
+                "plasma_glucose": Pool(name="plasma_glucose", value=5.0, unit="mg/kg")
             }
         ),
     )
@@ -245,3 +236,17 @@ def test_a_module_declares_which_of_its_own_state_cannot_go_negative():
         {"Q_sto1", "Q_sto2", "Q_gut"}
     )
     assert Periphery().non_negative_state() == frozenset()
+
+
+def test_engine_hands_back_a_module_by_key():
+    """Provenance tooling needs the assembled modules without reaching inside.
+
+    Without this, anything reporting on a built system reads `_modules`, and a
+    private attribute with outside callers is no longer private.
+    """
+    sink = Sink()
+    engine = _engine({"sink": sink})
+
+    assert engine.module("sink") is sink
+    with pytest.raises(KeyError, match="no module"):
+        engine.module("absent")

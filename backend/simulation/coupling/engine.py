@@ -25,6 +25,8 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from itertools import pairwise
+from typing import Any
 
 import numpy as np
 
@@ -212,6 +214,21 @@ class CouplingEngine:
         """Module keys in the order the right-hand side evaluates them."""
         return list(self._order)
 
+    def module(self, key: str) -> OrganSimulator:
+        """The assembled module registered under `key`.
+
+        Read-only access for tooling that reports on a built system -- the
+        traceability tables, for one. Without it such callers reach into
+        `_modules`, and a private attribute with outside callers is not
+        private any more.
+        """
+        try:
+            return self._modules[key]
+        except KeyError:
+            raise KeyError(
+                f"no module {key!r} in this engine; it holds {sorted(self._modules)}"
+            ) from None
+
     def variable_names(self) -> list[str]:
         names = list(self._pool_names)
         for key, variables in self._organ_variables.items():
@@ -234,8 +251,7 @@ class CouplingEngine:
             )
         return UnpackedState(
             pools={
-                name: float(vector[index])
-                for name, index in self._pool_index.items()
+                name: float(vector[index]) for name, index in self._pool_index.items()
             },
             organs={
                 key: OrganState(
@@ -259,9 +275,7 @@ class CouplingEngine:
 
         def rhs(t: float, y: np.ndarray) -> np.ndarray:
             derivative = np.zeros(self._width, dtype=float)
-            pools = {
-                name: float(y[index]) for name, index in self._pool_index.items()
-            }
+            pools = {name: float(y[index]) for name, index in self._pool_index.items()}
             published: dict[str, float] = {}
 
             for key in self._order:
@@ -297,8 +311,7 @@ class CouplingEngine:
                 missing = set(variables) - set(result.derivatives)
                 if missing:
                     raise KeyError(
-                        f"module {key!r} returned no derivative for: "
-                        f"{sorted(missing)}"
+                        f"module {key!r} returned no derivative for: {sorted(missing)}"
                     )
                 if variables:
                     derivative[self._slices[key]] = [
@@ -316,7 +329,7 @@ class CouplingEngine:
         self,
         t_span: tuple[float, float],
         t_eval: np.ndarray,
-        **solver_kwargs,
+        **solver_kwargs: Any,
     ) -> Trajectory:
         """Integrate the coupled system.
 
@@ -340,7 +353,9 @@ class CouplingEngine:
         # matched no segment and silently vanished from the output, and an
         # out-of-order one came back quietly re-sorted.
         if t_eval.size and (
-            t_eval[0] < start or t_eval[-1] > end or t_eval.min() < start
+            t_eval[0] < start
+            or t_eval[-1] > end
+            or t_eval.min() < start
             or t_eval.max() > end
         ):
             raise ValueError(
@@ -373,7 +388,7 @@ class CouplingEngine:
         times: list[np.ndarray] = []
         values: list[np.ndarray] = []
 
-        for left, right in zip(bounds[:-1], bounds[1:], strict=True):
+        for left, right in pairwise(bounds):
             inside = (remaining >= left) & (remaining <= right)
             wanted = remaining[inside]
             # Dropped from `remaining`, so a point sitting exactly on a
@@ -398,8 +413,7 @@ class CouplingEngine:
 
         if not times:
             raise ValueError(
-                f"no requested output time falls inside {t_span}; nothing to "
-                f"report"
+                f"no requested output time falls inside {t_span}; nothing to report"
             )
         return Trajectory(
             time=np.concatenate(times),

@@ -14,7 +14,12 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=8",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -26,3 +31,54 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["backend"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+# Chosen for a scientific codebase: correctness and clarity rules, without
+# style rules that would fight the notation the physiology is written in.
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "C4", "PIE"]
+ignore = [
+    # Physiological variables carry the published model's names -- G_p, I_l,
+    # V_mX, k_p1. Renaming them to satisfy a linter would break the one
+    # property that makes the transcription auditable against the SBML.
+    "E741",
+    # UP042 wants `StrEnum` for EvidenceTier. Declined: under (str, Enum)
+    # `str(tier)` yields "EvidenceTier.REPRODUCED", under StrEnum it yields
+    # "reproduced". Evidence tiers are written into run records, so that is a
+    # change to a persisted scientific artifact, not a style fix.
+    "UP042",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert on long literal expectations; wrapping them hurts readability.
+"tests/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["backend", "scripts"]
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[[tool.mypy.overrides]]
+# Neither ships type stubs.
+module = ["libsbml.*", "roadrunner.*", "scipy.*", "matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["backend"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]
+# Measured at 94% when the gate was introduced. A floor, not a target:
+# it exists to catch a change that guts the suite, not to be gamed upward.
+fail_under = 90

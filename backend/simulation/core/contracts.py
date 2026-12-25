@@ -211,9 +211,7 @@ class OrganSimulator(ABC):
             "contributed_pools": sorted(self.contributed_pools()),
             "required_signals": sorted(self.required_signals()),
             "provided_signals": sorted(self.provided_signals()),
-            "parameters": (
-                self._parameters.model_dump() if self._parameters else None
-            ),
+            "parameters": (self._parameters.model_dump() if self._parameters else None),
             "initial_state": (
                 self._initial_state.model_dump() if self._initial_state else None
             ),

@@ -29,7 +29,7 @@ from backend.simulation.coupling.blood import DEFAULT_POOL_UNITS, BloodCompartme
 from backend.simulation.coupling.engine import CouplingEngine
 from backend.simulation.parameters.sets import NORMAL_SUBJECT, merge_parameter_sets
 
-__all__ = ["BASELINE_CONFIG", "BASAL_POOLS", "ScenarioConfig", "build_baseline"]
+__all__ = ["BASAL_POOLS", "BASELINE_CONFIG", "ScenarioConfig", "build_baseline"]
 
 #: Width of the infusion window given to each scheduled dose. A dose has to
 #: enter over a finite window rather than instantaneously, both because an
@@ -124,9 +124,7 @@ def build_baseline(config: ScenarioConfig) -> CouplingEngine:
         "gut": Gut(meal=config.meal),
         "glucose_distribution": GlucoseDistribution(),
         "insulin_distribution": InsulinDistribution(),
-        "liver": Liver(
-            suppression_signal=METFORMIN_PD_COMPONENT if treated else None
-        ),
+        "liver": Liver(suppression_signal=METFORMIN_PD_COMPONENT if treated else None),
         "kidney": Kidney(),
         "periphery": Periphery(),
         "pancreas": Pancreas(),
@@ -144,9 +142,7 @@ def build_baseline(config: ScenarioConfig) -> CouplingEngine:
 
     blood = BloodCompartment(
         pools={
-            name: Pool(
-                name=name, value=config.initial_pools.get(name, 0.0), unit=unit
-            )
+            name: Pool(name=name, value=config.initial_pools.get(name, 0.0), unit=unit)
             for name, unit in DEFAULT_POOL_UNITS.items()
         }
     )

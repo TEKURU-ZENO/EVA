@@ -55,8 +55,7 @@ def convergence_report(
 
     reference = glucose(reference_rtol)
     deviations = {
-        rtol: max_relative_deviation(glucose(rtol), reference)
-        for rtol in ordered[:-1]
+        rtol: max_relative_deviation(glucose(rtol), reference) for rtol in ordered[:-1]
     }
 
     return {

@@ -7,10 +7,9 @@ faithful. If they do not, either the partition or the engine is wrong, and
 nothing built on top of it means anything.
 """
 
-import numpy as np
 import pytest
 
-from backend.experiments.config import BASELINE_CONFIG, ScenarioConfig, build_baseline
+from backend.experiments.config import BASELINE_CONFIG, build_baseline
 from backend.simulation.parameters.sets import (
     NORMAL_SUBJECT,
     ParameterConflict,
@@ -111,12 +110,8 @@ def test_merge_rejects_conflicting_values():
     """
     from backend.digital_human.state.schema import ParameterSet
 
-    first = ParameterSet(
-        values={"m_1": 0.19}, units={"m_1": "1/min"}, citation="a"
-    )
-    second = ParameterSet(
-        values={"m_1": 0.20}, units={"m_1": "1/min"}, citation="b"
-    )
+    first = ParameterSet(values={"m_1": 0.19}, units={"m_1": "1/min"}, citation="a")
+    second = ParameterSet(values={"m_1": 0.20}, units={"m_1": "1/min"}, citation="b")
 
     with pytest.raises(ParameterConflict) as excinfo:
         merge_parameter_sets(first, second)

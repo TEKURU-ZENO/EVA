@@ -87,9 +87,7 @@ def test_remote_insulin_lags_plasma_insulin():
     periphery = _periphery()
     blood = BloodCompartment(
         pools={
-            "plasma_glucose": Pool(
-                name="plasma_glucose", value=178.0, unit="mg/kg"
-            ),
+            "plasma_glucose": Pool(name="plasma_glucose", value=178.0, unit="mg/kg"),
             "tissue_glucose": Pool(
                 name="tissue_glucose",
                 value=BASAL_TISSUE_GLUCOSE_MG_KG,

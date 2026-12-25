@@ -106,11 +106,15 @@ class OneCompartmentPK(OrganSimulator):
 
     def initial_state(self) -> OrganState:
         """Doses given at time zero are the depot's initial condition."""
-        at_zero = sum(
-            dose.dose_mg * self.parameters.require("F")
-            for dose in self.doses
-            if dose.infusion_min == 0.0 and dose.time_min == 0.0
-        ) if self._has_parameters() else 0.0
+        at_zero = (
+            sum(
+                dose.dose_mg * self.parameters.require("F")
+                for dose in self.doses
+                if dose.infusion_min == 0.0 and dose.time_min == 0.0
+            )
+            if self._has_parameters()
+            else 0.0
+        )
         return OrganState(
             variables={"depot": at_zero, "central": 0.0},
             units={"depot": "mg", "central": "mg"},
@@ -118,7 +122,7 @@ class OneCompartmentPK(OrganSimulator):
 
     def _has_parameters(self) -> bool:
         try:
-            self.parameters
+            _ = self.parameters  # the access itself is the test
         except (AttributeError, RuntimeError):
             return False
         return True

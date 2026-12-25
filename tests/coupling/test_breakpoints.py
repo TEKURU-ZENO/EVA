@@ -108,9 +108,7 @@ def test_segmentation_does_not_change_a_smooth_run():
 def test_requested_times_are_returned_exactly_once():
     engine = _gut_only(Meal(dose_mg=DOSE_MG, start_min=600.0, duration_min=1.0))
     times = np.array([0.0, 300.0, 600.0, 601.0, 900.0, 1200.0])
-    trajectory = engine.run(
-        t_span=(0.0, 1200.0), t_eval=times, rtol=1e-9, atol=1e-11
-    )
+    trajectory = engine.run(t_span=(0.0, 1200.0), t_eval=times, rtol=1e-9, atol=1e-11)
 
     np.testing.assert_allclose(trajectory.time, times)
 

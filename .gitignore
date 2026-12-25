@@ -13,3 +13,10 @@ __pycache__/
 
 # Experiment outputs are regenerated from stored run records
 experiments/outputs/
+
+# Build and quality-gate artifacts
+dist/
+.mypy_cache/
+.coverage
+coverage.xml
+locked-requirements.txt

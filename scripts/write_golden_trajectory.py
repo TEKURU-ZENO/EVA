@@ -32,9 +32,7 @@ ATOL = 1e-11
 
 def main() -> int:
     model = load_reference(MODEL)
-    traj = model.simulate(
-        t_end_min=T_END_MIN, n_points=N_POINTS, rtol=RTOL, atol=ATOL
-    )
+    traj = model.simulate(t_end_min=T_END_MIN, n_points=N_POINTS, rtol=RTOL, atol=ATOL)
     save_golden(traj, GOLDEN)
 
     glucose = traj.plasma_glucose

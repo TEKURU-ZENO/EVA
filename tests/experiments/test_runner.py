@@ -26,9 +26,7 @@ def test_replay_reproduces_trajectory(run, tmp_path):
 
     assert replayed.names == original.names
     for name in original.names:
-        np.testing.assert_allclose(
-            replayed[name], original[name], rtol=1e-12, atol=0.0
-        )
+        np.testing.assert_allclose(replayed[name], original[name], rtol=1e-12, atol=0.0)
 
 
 def test_record_captures_environment(run):

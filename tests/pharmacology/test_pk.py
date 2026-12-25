@@ -2,7 +2,9 @@
 
 import numpy as np
 import pytest
+from pydantic import ValidationError
 
+from backend.digital_human.state.schema import Pool
 from backend.pharmacology.intervention import METFORMIN_PD_COMPONENT, Intervention
 from backend.pharmacology.pk.one_compartment import (
     ILLUSTRATIVE_PK_PARAMETERS,
@@ -11,8 +13,6 @@ from backend.pharmacology.pk.one_compartment import (
 )
 from backend.simulation.coupling.blood import BloodCompartment
 from backend.simulation.coupling.engine import CouplingEngine
-from backend.digital_human.state.schema import Pool
-from pydantic import ValidationError
 
 DOSE_MG = 500.0
 
@@ -25,7 +25,10 @@ def _bateman(times: np.ndarray, dose_mg: float) -> np.ndarray:
     v_d = p.require("V_d")
     f = p.require("F")
     return (
-        f * dose_mg * k_a / (v_d * (k_a - k_e))
+        f
+        * dose_mg
+        * k_a
+        / (v_d * (k_a - k_e))
         * (np.exp(-k_e * times) - np.exp(-k_a * times))
     )
 
@@ -71,16 +74,17 @@ def test_repeated_dosing_accumulates_to_steady_state():
 
     v_d = ILLUSTRATIVE_PK_PARAMETERS.require("V_d")
     concentration = trajectory["pk.central"] / v_d
-    troughs = [
-        float(concentration[int(n * interval)]) for n in range(1, doses + 1)
-    ]
+    troughs = [float(concentration[int(n * interval)]) for n in range(1, doses + 1)]
 
     assert troughs == sorted(troughs), f"troughs not accumulating: {troughs}"
 
     p = ILLUSTRATIVE_PK_PARAMETERS
     k_a, k_e, f = p.require("k_a"), p.require("k_e"), p.require("F")
     steady = (
-        f * DOSE_MG * k_a / (v_d * (k_a - k_e))
+        f
+        * DOSE_MG
+        * k_a
+        / (v_d * (k_a - k_e))
         * (
             np.exp(-k_e * interval) / (1 - np.exp(-k_e * interval))
             - np.exp(-k_a * interval) / (1 - np.exp(-k_a * interval))

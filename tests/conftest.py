@@ -29,7 +29,7 @@ def _assert_conforms_to_contract(organ: OrganSimulator) -> None:
     state = organ.initial_state()
     assert isinstance(state, OrganState)
 
-    inputs = {pool: 1.0 for pool in required}
+    inputs = dict.fromkeys(required, 1.0)
     signals = dict.fromkeys(organ.required_signals(), 1.0)
     derivatives = organ.step(0.0, inputs, state, signals)
 

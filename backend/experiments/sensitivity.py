@@ -36,9 +36,7 @@ def sweep(
     sensitivity curve.
     """
     if not values:
-        raise ValueError(
-            f"a sweep of {parameter!r} over no values runs no experiments"
-        )
+        raise ValueError(f"a sweep of {parameter!r} over no values runs no experiments")
     if parameter not in config.parameters.values:
         raise KeyError(
             f"{parameter!r} is not in this scenario's parameter set, so "

@@ -77,16 +77,12 @@ def build_comparison_scenarios() -> dict[str, ScenarioConfig]:
     )
     doses = [
         float(time)
-        for time in np.arange(
-            0.0, protocol["t_end_min"], protocol["dose_interval_min"]
-        )
+        for time in np.arange(0.0, protocol["t_end_min"], protocol["dose_interval_min"])
     ]
 
     common = {"meal": meal, "t_end_min": protocol["t_end_min"]}
     return {
-        "baseline": BASELINE_CONFIG.model_copy(
-            update={"name": "baseline", **common}
-        ),
+        "baseline": BASELINE_CONFIG.model_copy(update={"name": "baseline", **common}),
         "disease": BASELINE_CONFIG.model_copy(
             update={"name": "disease", "parameters": T2D_PARAMETERS, **common}
         ),

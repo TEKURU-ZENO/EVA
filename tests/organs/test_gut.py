@@ -36,9 +36,7 @@ def _run(gut: Gut, horizon: float, points: int = 2001):
     than by quadrature over samples.
     """
     blood = BloodCompartment(
-        pools={
-            "plasma_glucose": Pool(name="plasma_glucose", value=0.0, unit="mg/kg")
-        }
+        pools={"plasma_glucose": Pool(name="plasma_glucose", value=0.0, unit="mg/kg")}
     )
     engine = CouplingEngine(modules={"gut": gut}, blood=blood)
     return engine.run(
@@ -97,9 +95,7 @@ def test_gut_conserves_mass_at_every_time():
     gut = _gut(Meal(dose_mg=REFERENCE_DOSE_MG, start_min=0.0, duration_min=0.0))
     trajectory = _run(gut, horizon=1200.0)
 
-    appeared_mg = (
-        trajectory["plasma_glucose"] * BODY_WEIGHT_KG / BIOAVAILABILITY
-    )
+    appeared_mg = trajectory["plasma_glucose"] * BODY_WEIGHT_KG / BIOAVAILABILITY
     undigested_mg = (
         trajectory["gut.Q_sto1"] + trajectory["gut.Q_sto2"] + trajectory["gut.Q_gut"]
     )
@@ -129,9 +125,7 @@ def test_appearance_is_delayed_then_peaks():
     trajectory = _run(gut, horizon=420.0, points=421)
 
     k_abs = GUT_PARAMETERS.require("k_abs")
-    appearance = (
-        BIOAVAILABILITY * k_abs * trajectory["gut.Q_gut"] / BODY_WEIGHT_KG
-    )
+    appearance = BIOAVAILABILITY * k_abs * trajectory["gut.Q_gut"] / BODY_WEIGHT_KG
 
     assert appearance[0] == 0.0, "glucose cannot appear before it is absorbed"
     assert appearance[10] > 0.0, "absorption must begin"

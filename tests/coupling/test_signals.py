@@ -10,13 +10,15 @@ producer declares what it publishes, a consumer declares what it needs, and
 the engine orders them. See ledger Ruling 28.
 """
 
+from typing import ClassVar
+
 import numpy as np
 import pytest
 
 from backend.digital_human.state.schema import OrganState, ParameterSet, Pool
+from backend.simulation.core.contracts import OrganDerivatives, OrganSimulator
 from backend.simulation.coupling.blood import BloodCompartment
 from backend.simulation.coupling.engine import CouplingEngine, SignalCycle
-from backend.simulation.core.contracts import OrganDerivatives, OrganSimulator
 
 
 def _params():
@@ -88,9 +90,7 @@ class RateConsumer(SignalConsumer):
         return frozenset({"rate:plasma_glucose"})
 
     def _compute(self, t, inputs, state, signals):
-        return OrganDerivatives(
-            derivatives={"seen": signals["rate:plasma_glucose"]}
-        )
+        return OrganDerivatives(derivatives={"seen": signals["rate:plasma_glucose"]})
 
 
 class SelfReferentialRateConsumer(RateConsumer):
@@ -135,9 +135,7 @@ class CycleB(SignalConsumer):
 
 def _engine(modules):
     blood = BloodCompartment(
-        pools={
-            "plasma_glucose": Pool(name="plasma_glucose", value=0.0, unit="mg/kg")
-        }
+        pools={"plasma_glucose": Pool(name="plasma_glucose", value=0.0, unit="mg/kg")}
     )
     for module in modules.values():
         module.initialize(_params(), module.initial_state())
@@ -208,7 +206,7 @@ def test_undeclared_signal_raises():
 def test_consumer_sees_only_signals_it_declared():
     class Nosy(SignalConsumer):
         name = "nosy"
-        seen_keys: set[str] = set()
+        seen_keys: ClassVar[set[str]] = set()
 
         def _compute(self, t, inputs, state, signals):
             type(self).seen_keys = set(signals.keys())

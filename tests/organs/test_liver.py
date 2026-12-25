@@ -105,9 +105,7 @@ def test_basal_egp_at_steady_state():
     liver = _liver()
     _step(liver)
 
-    assert liver.get_outputs()["egp"] == pytest.approx(
-        BASAL_EGP_MG_KG_MIN, rel=1e-6
-    )
+    assert liver.get_outputs()["egp"] == pytest.approx(BASAL_EGP_MG_KG_MIN, rel=1e-6)
 
 
 def test_egp_suppressed_by_insulin():

@@ -31,7 +31,7 @@ def test_unknown_parameter_key_rejected():
             values={"k_abs": 0.1},
             units={"k_abs": "1/min"},
             citation="Dalla Man 2007",
-            citaton="typo",  # noqa: F821 - deliberate misspelling
+            citaton="typo",
         )
 
     with pytest.raises(ValidationError):
@@ -57,8 +57,11 @@ def test_parameter_marked_unsourced_is_accepted():
 
 def test_parameter_units_must_cover_every_value():
     with pytest.raises(ValidationError):
-        ParameterSet(values={"k_abs": 0.1, "k_max": 0.05}, units={"k_abs": "1/min"},
-                     citation="Dalla Man 2007")
+        ParameterSet(
+            values={"k_abs": 0.1, "k_max": 0.05},
+            units={"k_abs": "1/min"},
+            citation="Dalla Man 2007",
+        )
 
 
 def test_state_round_trips():
@@ -71,9 +74,7 @@ def test_state_round_trips():
             )
         },
         pools={
-            "plasma_glucose": Pool(
-                name="plasma_glucose", value=94.6809, unit="mg/dL"
-            )
+            "plasma_glucose": Pool(name="plasma_glucose", value=94.6809, unit="mg/dL")
         },
         provenance={"plasma_glucose": "BIOMD0000000379 initial assignment"},
     )

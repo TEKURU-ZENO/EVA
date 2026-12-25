@@ -105,9 +105,7 @@ def integrate(
         """
         derivative = np.asarray(rhs(t, y), dtype=float)
         if not np.all(np.isfinite(derivative)):
-            offenders = [
-                names[i] for i in np.flatnonzero(~np.isfinite(derivative))
-            ]
+            offenders = [names[i] for i in np.flatnonzero(~np.isfinite(derivative))]
             raise IntegrationFailed(
                 f"the right-hand side returned a non-finite derivative at "
                 f"t={t:.6g} for: {offenders}. Values: "

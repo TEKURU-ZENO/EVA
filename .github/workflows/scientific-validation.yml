@@ -1,0 +1,97 @@
+name: scientific-validation
+
+# The claims, gated separately from the engineering checks. Each job answers
+# one question a reviewer would ask, so a failure names the claim it broke
+# rather than just "tests failed".
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: scientific-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reference-integrity:
+    name: the pinned reference model is unchanged
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --dev
+
+      - name: SBML checksum and line-ending exemptions
+        run: uv run pytest tests/standards/test_sbml_reference.py -q
+
+  equivalence:
+    name: partitioned organs reproduce the published model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --dev
+
+      - name: Monolithic vs partitioned equivalence
+        run: uv run pytest tests/validation/test_equivalence.py -q
+
+  conservation:
+    name: mass balance and numerical convergence
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --dev
+
+      - name: Glucose balance
+        run: uv run pytest tests/validation/test_balance.py -q
+
+      - name: Solver convergence and reproducibility
+        run: uv run pytest tests/validation/test_numerical.py -q
+
+  evidence:
+    name: every component declares its evidence tier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --dev
+
+      - name: Coverage registry consistency
+        run: uv run pytest tests/registry/test_coverage.py -q
+
+      - name: Run records label what they rest on
+        run: uv run pytest tests/experiments -q
+
+      - name: Traceability tables match the model and the code
+        run: uv run pytest tests/registry/test_traceability.py -q
+
+  reference-experiment:
+    name: reference experiment 001 still runs end to end
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --dev
+
+      - name: Run the experiment
+        run: uv run python scripts/run_reference_experiment_001.py
+
+      - name: Publish its report and figures
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-experiment-001
+          path: experiments/outputs/
+          if-no-files-found: error

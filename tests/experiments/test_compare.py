@@ -88,9 +88,7 @@ def test_metrics_are_measured_from_the_meal(report):
 def test_disease_excursion_exceeds_baseline(report):
     rows = {row.scenario: row for row in report.rows}
 
-    assert (
-        rows["disease"].peak_glucose_mg_dl > rows["baseline"].peak_glucose_mg_dl
-    )
+    assert rows["disease"].peak_glucose_mg_dl > rows["baseline"].peak_glucose_mg_dl
     assert (
         rows["disease"].auc_above_fasting_mg_dl_min
         > rows["baseline"].auc_above_fasting_mg_dl_min
@@ -105,6 +103,4 @@ def test_comparison_rejects_an_empty_record_list():
 def test_protocol_feeds_the_meal_after_a_fasting_period():
     """Fasting glucose is only meaningful if there is a period to measure."""
     assert COMPARISON_PROTOCOL["meal_start_min"] > 0.0
-    assert (
-        COMPARISON_PROTOCOL["t_end_min"] > COMPARISON_PROTOCOL["meal_start_min"]
-    )
+    assert COMPARISON_PROTOCOL["t_end_min"] > COMPARISON_PROTOCOL["meal_start_min"]

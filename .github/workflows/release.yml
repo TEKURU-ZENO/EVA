@@ -1,0 +1,32 @@
+name: release
+
+# Builds the distribution and proves the published artifact still passes the
+# scientific tests when installed, rather than only from a source checkout.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Build sdist and wheel
+        run: uv build
+
+      - name: The suite passes against the locked environment
+        run: |
+          uv sync --locked --dev
+          uv run pytest -q
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions
+          path: dist/
+          if-no-files-found: error

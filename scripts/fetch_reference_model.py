@@ -45,7 +45,7 @@ def fetch_reference_model(dest_dir: Path) -> Path:
     dest_dir.mkdir(parents=True, exist_ok=True)
     destination = dest_dir / f"{BIOMODELS_ID}.xml"
 
-    with urllib.request.urlopen(SOURCE_URL, timeout=120) as response:  # noqa: S310
+    with urllib.request.urlopen(SOURCE_URL, timeout=120) as response:
         payload = response.read()
 
     if not payload.lstrip().startswith(b"<?xml"):
@@ -63,7 +63,7 @@ def _update_manifest(manifest_path: Path, model_path: Path) -> None:
     manifest["sha256"] = sha256_of(model_path)
     manifest["size_bytes"] = model_path.stat().st_size
     manifest["retrieved_utc"] = (
-        dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+        dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat()
     ).replace("+00:00", "Z")
     manifest["source_url"] = SOURCE_URL
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

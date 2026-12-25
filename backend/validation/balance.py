@@ -19,7 +19,6 @@ from __future__ import annotations
 import numpy as np
 from scipy.integrate import cumulative_trapezoid
 
-from backend.digital_human.state.schema import OrganState
 from backend.simulation.coupling.engine import RATE_PREFIX, CouplingEngine
 from backend.simulation.solvers.integrator import Trajectory
 
@@ -39,7 +38,6 @@ def reported_glucose_rates(
     evaluation order, and reads the rates out of `get_outputs`.
     """
     names = engine.variable_names()
-    index = {name: i for i, name in enumerate(names)}
     samples = len(trajectory.time)
 
     collected: dict[str, np.ndarray] = {
@@ -120,11 +118,9 @@ def glucose_balance_residual(
     )
 
     net = cumulative_trapezoid(produced - disposed, time, initial=0.0)
-    stored = sum(trajectory[pool] for pool in _GLUCOSE_POOLS)
+    stored = np.sum([trajectory[pool] for pool in _GLUCOSE_POOLS], axis=0)
 
-    throughput = float(
-        cumulative_trapezoid(produced + disposed, time, initial=0.0)[-1]
-    )
+    throughput = float(cumulative_trapezoid(produced + disposed, time, initial=0.0)[-1])
     if throughput <= 0.0:
         raise ValueError(
             "no glucose passed through the system, so a balance residual "

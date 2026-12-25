@@ -31,7 +31,6 @@ __all__ = [
 ]
 
 
-
 _MANIFEST_NAME = "manifest.json"
 
 
@@ -92,7 +91,13 @@ class ReferenceModel:
 
     def available_ids(self) -> list[str]:
         """Every variable the model can report: state variables and derived."""
-        state = list(self._rr.model.getFloatingSpeciesIds())
+        model = self._rr.model
+        if model is None:
+            raise RuntimeError(
+                "the reference runtime holds no loaded model, so its "
+                "variables cannot be listed"
+            )
+        state = list(model.getFloatingSpeciesIds())
         derived = list(self._rr.getAssignmentRuleIds())
         return state + derived
 
@@ -144,14 +149,16 @@ def save_golden(traj: ReferenceTrajectory, path: Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     names = sorted(traj.species)
-    np.savez_compressed(
-        path,
-        time=traj.time,
-        plasma_glucose=traj.plasma_glucose,
-        plasma_insulin=traj.plasma_insulin,
-        species_names=np.array(names, dtype="U64"),
-        **{f"species__{name}": traj.species[name] for name in names},
-    )
+    arrays: dict[str, np.ndarray] = {
+        "time": traj.time,
+        "plasma_glucose": traj.plasma_glucose,
+        "plasma_insulin": traj.plasma_insulin,
+        "species_names": np.array(names, dtype="U64"),
+    }
+    arrays.update({f"species__{name}": traj.species[name] for name in names})
+    # mypy cannot rule out a key colliding with savez_compressed's own
+    # `allow_pickle` keyword; every key here is a species or axis name.
+    np.savez_compressed(path, **arrays)  # type: ignore[arg-type]
 
 
 def load_golden(path: Path) -> ReferenceTrajectory:
@@ -164,5 +171,3 @@ def load_golden(path: Path) -> ReferenceTrajectory:
             plasma_insulin=archive["plasma_insulin"],
             species={name: archive[f"species__{name}"] for name in names},
         )
-
-

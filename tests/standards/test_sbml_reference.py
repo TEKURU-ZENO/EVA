@@ -10,9 +10,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
-import pytest
-
 import numpy as np
+import pytest
 
 from backend.simulation.standards.sbml_reference import (
     ReferenceDrift,
@@ -93,6 +92,26 @@ def test_pinned_artifacts_are_exempt_from_line_ending_conversion(relative_path):
     )
     assert result.stdout.strip().endswith(("unset", "unspecified")), (
         f"{relative_path} would be line-ending converted: {result.stdout.strip()}"
+    )
+
+
+def test_lockfile_is_pinned_to_one_line_ending():
+    """`uv lock --check` must give the same answer on every platform.
+
+    Under a bare `* text=auto` the lockfile checks out CRLF on Windows and LF
+    elsewhere. uv rewrites it with LF, so the same unmodified tree reports a
+    dirty lockfile on one platform and a clean one on another -- and CI runs
+    both. Pinning the file to LF makes the check platform-independent.
+    """
+    result = subprocess.run(
+        ["git", "check-attr", "eol", "--", "uv.lock"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert result.stdout.strip().endswith("lf"), (
+        f"uv.lock is not pinned to LF: {result.stdout.strip()}"
     )
 
 

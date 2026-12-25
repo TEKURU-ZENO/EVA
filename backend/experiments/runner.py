@@ -10,13 +10,14 @@ a different file would be a different claim wearing the same name.
 from __future__ import annotations
 
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from importlib import metadata
 from pathlib import Path
 from uuid import uuid4
 
 from backend.experiments.config import ScenarioConfig, build_baseline
-from backend.experiments.record import RunRecord, load_trajectory, save_trajectory
+from backend.experiments.record import RunRecord, save_trajectory
+from backend.simulation.coupling.engine import CouplingEngine
 from backend.simulation.solvers.integrator import Trajectory
 from backend.simulation.standards.sbml_reference import (
     ReferenceDrift,
@@ -69,7 +70,9 @@ def _package_versions() -> dict[str, str]:
     return versions
 
 
-def _unvalidated_components(config: ScenarioConfig, engine) -> list[str]:
+def _unvalidated_components(
+    config: ScenarioConfig, engine: CouplingEngine
+) -> list[str]:
     """Everything in this run whose presence the output must declare.
 
     Three sources, because no one of them sees the whole picture:
@@ -94,13 +97,9 @@ def _unvalidated_components(config: ScenarioConfig, engine) -> list[str]:
     from backend.experiments.config import effective_parameters
 
     parameters = effective_parameters(config)
-    unsourced = sorted(
-        key for key in parameters.unsourced if key in parameters.values
-    )
+    unsourced = sorted(key for key in parameters.unsourced if key in parameters.values)
     if unsourced:
-        components.append(
-            f"unsourced parameter values in use: {', '.join(unsourced)}"
-        )
+        components.append(f"unsourced parameter values in use: {', '.join(unsourced)}")
 
     return components
 
@@ -134,7 +133,7 @@ def run_experiment(config: ScenarioConfig, out_dir: Path) -> RunRecord:
         git_commit=commit,
         package_versions=_package_versions(),
         reference_sha256=sha256_of(REFERENCE_MODEL_PATH),
-        created_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        created_utc=datetime.now(UTC).isoformat(timespec="seconds"),
         trajectory_path=trajectory_path,
         unvalidated_components=unvalidated,
     )

@@ -130,7 +130,7 @@ def test_a_treated_scenario_actually_lowers_glucose():
 
 def test_an_intervention_on_another_target_is_not_silently_applied_to_egp():
     """An unrecognised target must not quietly become a liver effect."""
-    from backend.experiments.config import build_baseline, BASELINE_CONFIG
+    from backend.experiments.config import BASELINE_CONFIG, build_baseline
     from backend.pharmacology.intervention import Intervention
 
     elsewhere = BASELINE_CONFIG.model_copy(

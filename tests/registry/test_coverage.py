@@ -6,7 +6,6 @@ gap is stated rather than left for a reader to discover, and where any output
 depending on an unvalidated component gets labelled.
 """
 
-import numpy as np
 import pytest
 
 from backend.disease.metabolic.t2d import T2D_PARAMETERS

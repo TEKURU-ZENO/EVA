@@ -10,26 +10,26 @@ from __future__ import annotations
 
 import json
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import matplotlib.pyplot as plt
 
-from backend.experiments.compare import (  # noqa: E402
+from backend.experiments.compare import (
     build_comparison_scenarios,
     compare_scenarios,
 )
-from backend.experiments.record import load_trajectory  # noqa: E402
-from backend.experiments.runner import run_experiment  # noqa: E402
-from backend.experiments.sensitivity import sweep  # noqa: E402
-from backend.registry.entries import REGISTRY  # noqa: E402
-from backend.simulation.parameters.sets import NORMAL_SUBJECT  # noqa: E402
-from backend.simulation.standards.sbml_reference import load_golden  # noqa: E402
-from backend.validation.equivalence import max_relative_deviation  # noqa: E402
+from backend.experiments.record import RunRecord, load_trajectory
+from backend.experiments.runner import run_experiment
+from backend.experiments.sensitivity import sweep
+from backend.registry.entries import REGISTRY
+from backend.simulation.parameters.sets import NORMAL_SUBJECT
+from backend.simulation.standards.sbml_reference import load_golden
+from backend.validation.equivalence import max_relative_deviation
 
 OUTPUT_DIR = Path("experiments/outputs")
 GOLDEN = Path("tests/fixtures/reference_trajectory.npz")
@@ -62,7 +62,7 @@ def _equivalence() -> dict[str, float]:
     }
 
 
-def _plot_scenarios(records, path: Path) -> None:
+def _plot_scenarios(records: Sequence[RunRecord], path: Path) -> None:
     figure, axes = plt.subplots(2, 1, figsize=(9, 8), sharex=True)
     for record in records:
         trajectory = load_trajectory(record.trajectory_path)
@@ -146,7 +146,7 @@ def _plot_equivalence(deviations: dict[str, float], path: Path) -> None:
     plt.close(figure)
 
 
-def _plot_sensitivity(records, path: Path) -> None:
+def _plot_sensitivity(records: Sequence[RunRecord], path: Path) -> None:
     figure, axis = plt.subplots(figsize=(9, 5))
     for record in records:
         trajectory = load_trajectory(record.trajectory_path)
@@ -250,10 +250,7 @@ def main() -> int:
         print("\nThis experiment rests on unvalidated components:")
         for component in report.unvalidated_components:
             print(f"  - {component}")
-        print(
-            "Results involving them are structural demonstrations, not "
-            "predictions."
-        )
+        print("Results involving them are structural demonstrations, not predictions.")
 
     return 0 if all(value < 1e-4 for value in deviations.values()) else 1
 

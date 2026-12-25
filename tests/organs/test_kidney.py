@@ -72,9 +72,7 @@ def test_excretion_is_continuous_at_the_threshold():
     kidney = _kidney()
     threshold = KIDNEY_PARAMETERS.require("k_e2")
 
-    assert _excretion(kidney, threshold + 1e-9) == pytest.approx(
-        0.0, abs=1e-12
-    )
+    assert _excretion(kidney, threshold + 1e-9) == pytest.approx(0.0, abs=1e-12)
 
 
 def test_conforms_to_contract(assert_conforms_to_contract):

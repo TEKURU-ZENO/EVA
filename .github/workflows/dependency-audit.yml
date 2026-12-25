@@ -1,0 +1,49 @@
+name: dependency-audit
+
+# The lockfile is part of the reproducibility claim: a run record names the
+# package versions that produced it, and those are only meaningful if the lock
+# actually resolves the declared dependencies.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - pyproject.toml
+      - uv.lock
+      - .github/workflows/dependency-audit.yml
+  schedule:
+    # Mondays 06:00 UTC -- advisories appear without anyone touching the repo.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: The lockfile matches pyproject.toml
+        run: uv lock --check
+
+      - name: Export the locked set
+        # --no-emit-project: pip-audit resolves the file in its own interpreter,
+        # and EVA itself pins ==3.11.*, which that interpreter need not satisfy.
+        run: >
+          uv export --locked --no-hashes --no-emit-project
+          --format requirements-txt > locked-requirements.txt
+
+      - name: Known vulnerabilities
+        # Gate stays blocking so a NEW advisory fails the build. Each ignored id
+        # below is one with no fixed release available; re-check when upgrading.
+        #
+        #   CVE-2026-137940  pillow 13.0.0 -- latest release as of 2026-12-25,
+        #   no fixed version published. Reaches EVA only as a matplotlib
+        #   dependency used to write figure files; no numerical path touches it.
+        run: >
+          uv tool run --python 3.11 pip-audit
+          --requirement locked-requirements.txt
+          --ignore-vuln CVE-2026-137940

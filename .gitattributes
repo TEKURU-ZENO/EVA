@@ -11,3 +11,8 @@
 # CRLF conversion on checkout would change its bytes and reject a clean clone.
 models/published/*.xml -text
 tests/fixtures/*.npz -text binary
+
+# Pin the lockfile to LF. `uv lock --check` runs on both Linux and Windows in
+# CI; under `text=auto` the same clean tree reports dirty on one and clean on
+# the other. See tests/standards/test_sbml_reference.py.
+uv.lock text eol=lf

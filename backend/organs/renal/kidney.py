@@ -81,9 +81,7 @@ class Kidney(OrganSimulator):
         excretion = rate * max(0.0, plasma_glucose - threshold)
         self._outputs = {"excretion": excretion}
 
-        return OrganDerivatives(
-            derivatives={}, fluxes={"plasma_glucose": -excretion}
-        )
+        return OrganDerivatives(derivatives={}, fluxes={"plasma_glucose": -excretion})
 
     def get_outputs(self) -> Mapping[str, float]:
         """Renal excretion rate, from the most recent `step`."""
