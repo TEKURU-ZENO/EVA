@@ -39,7 +39,10 @@ from collections.abc import Mapping
 
 from backend.digital_human.state.schema import OrganState, ParameterSet
 from backend.organs.circulatory.distribution import PLASMA_INSULIN_CONCENTRATION
+from backend.simulation.core.capability import Capability
+from backend.simulation.core.conservation import ConservedQuantity
 from backend.simulation.core.contracts import OrganDerivatives, OrganSimulator
+from backend.simulation.core.evidence import EvidenceTier
 
 __all__ = ["PERIPHERY_PARAMETERS", "Periphery"]
 
@@ -79,6 +82,32 @@ class Periphery(OrganSimulator):
 
     name = "periphery"
 
+    def capabilities(self) -> frozenset[Capability]:
+        return frozenset({Capability.CONSERVATION})
+
+    def conserved_quantities(self) -> tuple[ConservedQuantity, ...]:
+        """Glucose consumed by tissue, both insulin-dependent and not."""
+        return (
+            ConservedQuantity(
+                name="glucose",
+                pools=frozenset(()),
+                produces=frozenset(()),
+                disposes=frozenset(
+                    {"insulin_dependent_utilization", "insulin_independent_utilization"}
+                ),
+            ),
+        )
+
+    def evidence(self) -> EvidenceTier:
+        """Reproduced: these equations are the reference model's, partitioned.
+
+        The claim is narrow and exact. The partitioned system reproduces the
+        monolithic BIOMD0000000379 implementation to 1.7e-09 on plasma
+        glucose; it has not been checked against the published paper, which
+        was not obtainable. See research/literature/dalla_man_2007_review.md.
+        """
+        return EvidenceTier.REPRODUCED
+
     def __init__(self) -> None:
         self._outputs: dict[str, float] = {
             "insulin_dependent_utilization": 0.0,
@@ -96,6 +125,9 @@ class Periphery(OrganSimulator):
 
     def required_signals(self) -> frozenset[str]:
         return frozenset({PLASMA_INSULIN_CONCENTRATION})
+
+    def required_signal_units(self) -> dict[str, str]:
+        return {PLASMA_INSULIN_CONCENTRATION: "pmol/L"}
 
     def initial_state(self) -> OrganState:
         """The remote insulin compartment starts empty, as published."""

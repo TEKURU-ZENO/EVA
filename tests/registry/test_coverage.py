@@ -9,16 +9,18 @@ depending on an unvalidated component gets labelled.
 import pytest
 
 from backend.disease.metabolic.t2d import T2D_PARAMETERS
-from backend.experiments.config import BASELINE_CONFIG
+from backend.experiments.config import BASELINE_CONFIG, build_baseline
 from backend.experiments.runner import run_experiment
 from backend.pharmacology.intervention import METFORMIN_PD_COMPONENT, Intervention
 from backend.registry.coverage import (
     REQUIRES_LABEL,
     CoverageEntry,
     EvidenceTier,
+    conflicting_evidence,
     unvalidated_components,
 )
 from backend.registry.entries import REGISTRY, entry_for
+from backend.simulation.core.contracts import OrganSimulator
 
 #: Organ systems and scales the vision names and this slice does not build.
 #: Declared here, so the registry must satisfy the list rather than define it.
@@ -173,3 +175,39 @@ def test_unvalidated_components_reads_the_assembled_engine():
     from backend.experiments.config import build_baseline
 
     assert unvalidated_components(build_baseline(BASELINE_CONFIG)) == []
+
+
+# -- contract V2: the module's own declaration ----------------------------
+
+
+def test_no_module_in_the_baseline_contradicts_the_registry():
+    """The registry and the module now both record the tier. They must agree.
+
+    Before contract V2 only the registry said it, so there was nothing to
+    disagree with. Now that a module declares its own standing, the two
+    records can drift, and this is where that shows.
+    """
+    engine = build_baseline(BASELINE_CONFIG)
+
+    assert conflicting_evidence(engine) == []
+
+
+def test_every_baseline_module_is_accounted_for():
+    """A module covered by no entry and declaring nothing is the hole V2 closes.
+
+    Either the registry covers the module, or the module declares a tier that
+    is not the default. A module that does neither would reach a run with
+    nobody having said anything about it.
+    """
+    engine = build_baseline(BASELINE_CONFIG)
+    covered = {module for entry in REGISTRY for module in entry.modules}
+
+    silent = [
+        key
+        for key in engine.evaluation_order()
+        if key not in covered
+        and engine.module(key).evidence() is EvidenceTier.UNVALIDATED
+        and type(engine.module(key)).evidence is OrganSimulator.evidence
+    ]
+
+    assert silent == []

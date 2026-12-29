@@ -1,0 +1,228 @@
+{
+  "biomodels_id": "MODEL2202160001",
+  "model_id": "CVS_model_flat",
+  "filename": "MODEL2202160001_flat.xml",
+  "source_url": "https://www.ebi.ac.uk/biomodels/model/download/MODEL2202160001?filename=CVS+model+flat.xml",
+  "sha256": "8014ecb14b44ab518fd828c91288a5845a9ae48760ba94faddc0f425bbbc039c",
+  "size_bytes": 213635,
+  "retrieved_utc": "2026-12-29T00:00:00Z",
+  "sbml_level": 3,
+  "sbml_version": 2,
+  "citation": "Kutumova E, Kiselev I, Sharipov R, Lifshits G, Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Front Physiol. 2021;12:746300. doi:10.3389/fphys.2021.746300",
+  "paper_access": "Open access (Frontiers in Physiology). Unlike BIOMD0000000379, whose paper is paywalled, the equations behind this reference can be cross-checked against the publication by anyone.",
+  "curation_status": "NON_CURATED",
+  "curation_note": "BioModels holds this in the non-curated branch: nobody has certified that the encoding reproduces the publication's results. The glucose reference BIOMD0000000379 is curated; this one is not, and no claim citing it may be worded as though it were. BioModels has no curated whole-circulation model at all -- searches for cardiovascular, haemodynamic, circulation, windkessel, blood pressure, cardiac output, arterial and baroreflex returned non-curated entries only.",
+  "why_this_model": "Of the candidates it is the only one that both runs and is partitioned the way EVA is. Smith2004_CVS_human (MODEL1006230000) parses but will not initialise -- roadrunner refuses it because the septum volume V_spt has no value, being fixed by an implicit algebraic constraint -- so it cannot produce a reference trajectory. This model is published as an SBML comp composite of 20 external submodels, one per organ or subsystem, which is EVA's own architecture arrived at independently and in print.",
+  "time_unit": "second",
+  "time_unit_provenance": "Read from the SBML, not assumed: the model defines mL_per_s and mL_per_s_per_mmHg, and beats_per_min carries multiplier 60 on second^-1. Heart rate H is therefore in Hz and Cycle_Time is a phase accumulator in seconds (its rate rule is exactly 1).",
+  "structure": {
+    "state_variables": 24,
+    "assignment_rules": 85,
+    "parameters": 302,
+    "function_definitions": 22,
+    "events": 10,
+    "species": 0,
+    "reactions": 0,
+    "compartments": 0
+  },
+  "organ_attribution": {
+    "(root)": {
+      "state_variables": [],
+      "assignment_rules": 0,
+      "parameters": 6
+    },
+    "Aldosterone": {
+      "state_variables": [],
+      "assignment_rules": 0,
+      "parameters": 9
+    },
+    "Angiotensin": {
+      "state_variables": [
+        "ANG17",
+        "ANGI",
+        "ANGII",
+        "ANGIV",
+        "AT1_ANGII",
+        "AT2_ANGII"
+      ],
+      "assignment_rules": 1,
+      "parameters": 21
+    },
+    "Body_fluids": {
+      "state_variables": [
+        "TBW"
+      ],
+      "assignment_rules": 3,
+      "parameters": 6
+    },
+    "Coordination_of_LV_and_RV_systolic_time_intervals": {
+      "state_variables": [],
+      "assignment_rules": 1,
+      "parameters": 1
+    },
+    "Diuresis": {
+      "state_variables": [],
+      "assignment_rules": 1,
+      "parameters": 3
+    },
+    "Glomerular_filtration": {
+      "state_variables": [
+        "P_go",
+        "sigma_myo",
+        "sigma_tgf"
+      ],
+      "assignment_rules": 22,
+      "parameters": 49
+    },
+    "Hormonal_system": {
+      "state_variables": [],
+      "assignment_rules": 1,
+      "parameters": 6
+    },
+    "Left_ventricle": {
+      "state_variables": [
+        "Cycle_Time",
+        "P_HL_S",
+        "V_HL"
+      ],
+      "assignment_rules": 14,
+      "parameters": 41
+    },
+    "Nervous_system": {
+      "state_variables": [],
+      "assignment_rules": 1,
+      "parameters": 5
+    },
+    "Neurohumoral_control": {
+      "state_variables": [
+        "H"
+      ],
+      "assignment_rules": 8,
+      "parameters": 19
+    },
+    "Pulmonary_arteries": {
+      "state_variables": [
+        "V_AR"
+      ],
+      "assignment_rules": 4,
+      "parameters": 11
+    },
+    "Pulmonary_microvessels": {
+      "state_variables": [],
+      "assignment_rules": 1,
+      "parameters": 5
+    },
+    "Pulmonary_veins": {
+      "state_variables": [
+        "V_VR"
+      ],
+      "assignment_rules": 2,
+      "parameters": 8
+    },
+    "Renin": {
+      "state_variables": [
+        "PRC"
+      ],
+      "assignment_rules": 0,
+      "parameters": 11
+    },
+    "Right_ventricle": {
+      "state_variables": [
+        "Cycle_Time",
+        "P_HR_S",
+        "V_HR"
+      ],
+      "assignment_rules": 9,
+      "parameters": 37
+    },
+    "Sodium": {
+      "state_variables": [
+        "M_sod"
+      ],
+      "assignment_rules": 5,
+      "parameters": 24
+    },
+    "Systemic_arteries": {
+      "state_variables": [
+        "V_AL"
+      ],
+      "assignment_rules": 6,
+      "parameters": 17
+    },
+    "Systemic_microvessels": {
+      "state_variables": [],
+      "assignment_rules": 1,
+      "parameters": 5
+    },
+    "Systemic_veins": {
+      "state_variables": [],
+      "assignment_rules": 3,
+      "parameters": 8
+    },
+    "Tissue_metabolism": {
+      "state_variables": [
+        "DO_2",
+        "VO_2"
+      ],
+      "assignment_rules": 2,
+      "parameters": 10
+    }
+  },
+  "organ_attribution_provenance": "Derived from the flattened file, not inferred. SBML comp flattening prefixes every identifier with its submodel's id and a double underscore, so `Left_ventricle__V_HL` names its owner. This is the map the glucose manifest had to assert by hand from the paper.",
+  "shared_variable_source": "BioUML_simulation.csv in the same BioModels entry names shared variables with every owning module joined by commas, e.g. \"Aldosterone/AT1_ANGII,Angiotensin/AT1_ANGII,Glomerular_filtration/AT1_ANGII,...\". That column header is the authors' own coupling map.",
+  "author_reference_trajectories": {
+    "COPASI_simulation.csv": "110 columns, 101 rows, t in [0, 5] s",
+    "BioUML_simulation.csv": "309 columns, 101 rows, t in [0, 5] s",
+    "note": "Two independent simulators, plus a Tellurium (libroadrunner) run shipped as a PNG, so the authors confirmed it runs in EVA's own engine. Both trajectories cover 5 seconds -- about 6 or 7 beats -- which exercises the cardiac mechanics and barely moves the renal and hormonal states, whose dynamics are minutes to hours."
+  },
+  "events": [
+    {
+      "id": "math_event",
+      "trigger": "(Right_ventricle__V_HR < Right_ventricle__V_HR_KS) && (Right_ventricle__Systole_R == 1)"
+    },
+    {
+      "id": "math_event_0",
+      "trigger": "(Left_ventricle__V_HL < Left_ventricle__V_HL_KS) && (Left_ventricle__Systole_L == 1)"
+    },
+    {
+      "id": "math_event_2",
+      "trigger": "Systemic_veins__P_VL > Right_ventricle__P_HR"
+    },
+    {
+      "id": "math_event_3",
+      "trigger": "Left_ventricle__Cycle_Time >= Left_ventricle__Cycle_Length"
+    },
+    {
+      "id": "math_event_3_1",
+      "trigger": "Right_ventricle__Cycle_Time >= Left_ventricle__Cycle_Length"
+    },
+    {
+      "id": "math_event_4",
+      "trigger": "Pulmonary_veins__P_VR > Left_ventricle__P_HL"
+    },
+    {
+      "id": "math_event_5",
+      "trigger": "Left_ventricle__Cycle_Time > (Left_ventricle__Cycle_Length - 0.2 * (Left_ventricle__Cycle_Length - Left_ventricle__Systole_Length_L))"
+    },
+    {
+      "id": "math_event_6",
+      "trigger": "Right_ventricle__Cycle_Time > (Left_ventricle__Cycle_Length - 0.2 * (Left_ventricle__Cycle_Length - Right_ventricle__Systole_Length_R))"
+    },
+    {
+      "id": "math_event_8",
+      "trigger": "Coordination_of_LV_and_RV_systolic_time_intervals__Systole == 1"
+    },
+    {
+      "id": "math_event_8_1",
+      "trigger": "Coordination_of_LV_and_RV_systolic_time_intervals__Systole == 1"
+    }
+  ],
+  "solver_sensitivity": {
+    "finding": "The model is pointwise reproducible. It converges as the solver tolerance tightens, and is settled by CVODE rtol 1e-9.",
+    "measured": "Comparing each run against rtol 1e-12, over t in [0, 5] s with a FRESH RoadRunner per tolerance: at rtol 1e-6, 287 of 294 variables agree to better than 1e-4 and 220 to better than 1e-6; at 1e-8, 291 and 272; at 1e-10, 292 and 291; at 1e-11, 292 and 292. Monotone in the tolerance, which is what convergence looks like.",
+    "the_two_exceptions": "Left_ventricle__F_HLAL_p and Right_ventricle__F_HRAR_p, the peak valve flows, never converge pointwise and cannot. Each is gated: it reads either 0.0 or its full value (about 405.53 and 514.05 mL/s), so a sample landing either side of a valve transition flips it between the two. Their non-zero values agree across tolerances to six significant figures. Any equivalence criterion must either exclude these two or compare them only where both sides are non-zero.",
+    "measurement_protocol": "Build a new RoadRunner for each tolerance. Reusing one instance and reassigning integrator.relative_tolerance between runs leaves CVODE state behind and the comparison is then meaningless: the same pair of tolerances that differ by 6.7e-03 mL on Left_ventricle__V_HL under the clean protocol differ by 1.6e-01 mL on a reused instance, and by tens of mL after a longer chain of reuse. This trap produced a wrong reading of this model during WP-04 -- recorded here because it is not visible in any API and it inverts the conclusion.",
+    "consequence_for_eva": "A pointwise equivalence criterion of the kind the glucose slice uses IS available for this reference, against a run pinned at rtol 1e-9 or tighter, excluding the two gated peak-flow observables."
+  },
+  "verified_against_author_output": "Against the authors COPASI run over t in [0, 5] s, with a fresh RoadRunner per tolerance and the two gated peak flows set aside: at rtol 1e-9 and at 1e-12, identically, 103 comparable columns give a median deviation of 2.5e-06, with 97 within 1e-4 and 101 within 1e-3; the worst is R_aa at 2.58e-03. Because our run is converged (1e-9 and 1e-12 agree) and COPASI default rtol is 1e-6, that residual is attributable to the reference export rather than to this engine. Two columns (DTS_L, DTS_R) are identically zero and carry no relative scale; Cycle_Time and Vis are ambiguous, each existing under two modules."
+}

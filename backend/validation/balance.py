@@ -59,7 +59,7 @@ def reported_glucose_rates(
         rates: dict[str, float] = dict.fromkeys(_GLUCOSE_POOLS, 0.0)
 
         for key in engine.evaluation_order():
-            module = engine._modules[key]
+            module = engine.module(key)
             signals = {
                 name: (
                     rates[name[len(RATE_PREFIX) :]]
@@ -77,6 +77,14 @@ def reported_glucose_rates(
             for pool, flux in result.fluxes.items():
                 if pool in rates:
                     rates[pool] += flux
+            # Transport changes a pool too, and the pancreas reads
+            # rate:plasma_glucose during this replay. Leaving it out would
+            # hand the replay a different rate than the run saw.
+            for (source, target), transfer in result.transport.items():
+                if source in rates:
+                    rates[source] -= transfer
+                if target in rates:
+                    rates[target] += transfer
             published.update(result.signals)
 
             outputs = module.get_outputs()

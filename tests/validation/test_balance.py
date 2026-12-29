@@ -11,6 +11,7 @@ import pytest
 
 from backend.experiments.config import BASELINE_CONFIG, build_baseline
 from backend.validation.balance import glucose_balance_residual
+from backend.validation.conservation import quantity_balance_residual
 
 #: Sampling for the balance: the residual integrates reported rates by
 #: trapezoid, so it needs a finer grid than the equivalence comparison.
@@ -100,3 +101,35 @@ def test_balance_residual_starts_at_zero():
     residual, _ = glucose_balance_residual(_run(engine), engine)
 
     assert residual[0] == pytest.approx(0.0, abs=1e-12)
+
+
+def test_the_declared_glucose_book_matches_the_hand_written_one():
+    """Contract V2's generic validator must reach the same number.
+
+    `glucose_balance_residual` knows glucose: which pools store it, and which
+    output key of which organ means production or disposal. The V2 path knows
+    none of that and reads it from the modules' own declarations. If the two
+    disagree, a declaration is wrong -- and the hand-written one is the
+    version the reproduction claim was checked with, so it is the reference.
+    """
+    engine = build_baseline(BASELINE_CONFIG)
+    trajectory = _run(engine)
+
+    hand_written, hand_throughput = glucose_balance_residual(trajectory, engine)
+    declared, declared_throughput = quantity_balance_residual(
+        trajectory, engine, "glucose"
+    )
+
+    assert declared_throughput == pytest.approx(hand_throughput, rel=1e-12)
+    np.testing.assert_allclose(declared, hand_written, rtol=1e-12, atol=1e-12)
+
+
+def test_the_baseline_declares_the_pools_that_store_glucose():
+    """A book with no pools would close trivially and mean nothing."""
+    engine = build_baseline(BASELINE_CONFIG)
+
+    book = engine.conserved_quantities()["glucose"]
+
+    assert book.pools == frozenset({"plasma_glucose", "tissue_glucose"})
+    assert book.produces  # the gut and the liver
+    assert book.disposes  # the kidney and the periphery

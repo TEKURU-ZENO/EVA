@@ -50,6 +50,7 @@ from backend.digital_human.state.schema import OrganState, ParameterSet
 from backend.organs.circulatory.distribution import PLASMA_GLUCOSE_CONCENTRATION
 from backend.organs.hepatic.liver import PANCREATIC_SECRETION
 from backend.simulation.core.contracts import OrganDerivatives, OrganSimulator
+from backend.simulation.core.evidence import EvidenceTier
 from backend.simulation.coupling.engine import RATE_PREFIX
 
 __all__ = ["PANCREAS_PARAMETERS", "Pancreas"]
@@ -91,6 +92,16 @@ class Pancreas(OrganSimulator):
 
     name = "pancreas"
 
+    def evidence(self) -> EvidenceTier:
+        """Reproduced: these equations are the reference model's, partitioned.
+
+        The claim is narrow and exact. The partitioned system reproduces the
+        monolithic BIOMD0000000379 implementation to 1.7e-09 on plasma
+        glucose; it has not been checked against the published paper, which
+        was not obtainable. See research/literature/dalla_man_2007_review.md.
+        """
+        return EvidenceTier.REPRODUCED
+
     def __init__(self) -> None:
         self._outputs: dict[str, float] = {
             "secretion": 0.0,
@@ -112,6 +123,22 @@ class Pancreas(OrganSimulator):
     def provided_signals(self) -> frozenset[str]:
         """The liver's insulin extraction depends on how hard this secretes."""
         return frozenset({PANCREATIC_SECRETION})
+
+    def signal_units(self) -> dict[str, str]:
+        return {PANCREATIC_SECRETION: "pmol/kg/min"}
+
+    def required_signal_units(self) -> dict[str, str]:
+        """Glucose as a concentration, and its pool's rate as a mass rate.
+
+        The two are deliberately different: the beta cell's static term reads
+        the concentration in mg/dL, and its dynamic term reads the derivative
+        of the plasma glucose *mass* in mg/kg/min. Mixing them up is a bug
+        the engine can now catch rather than one a reader has to spot.
+        """
+        return {
+            PLASMA_GLUCOSE_CONCENTRATION: "mg/dL",
+            GLUCOSE_RATE_SIGNAL: "mg/kg/min",
+        }
 
     def initial_state(self) -> OrganState:
         """Provision starts at zero, as the published initial condition has it.

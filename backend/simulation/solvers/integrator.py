@@ -45,6 +45,10 @@ class Trajectory:
     time: np.ndarray
     y: np.ndarray
     names: list[str]
+    #: `(label, time)` for each declared event that fired, in the order found.
+    #: Empty for a run whose modules declared none, which is every run that
+    #: existed before contract V2.
+    events: tuple[tuple[str, float], ...] = ()
 
     def __getitem__(self, name: str) -> np.ndarray:
         try:
@@ -70,11 +74,19 @@ def integrate(
     method: str = "LSODA",
     non_negative: Sequence[int] | None = None,
     max_step: float | None = None,
+    events: Sequence[Callable[[float, np.ndarray], float]] | None = None,
+    event_names: Sequence[str] | None = None,
 ) -> Trajectory:
     """Integrate `rhs` over `t_span`, or raise.
 
     Returns a `Trajectory` only when the solver converged, every value is
     finite, and every index in `non_negative` stayed non-negative.
+
+    `events` are passed to the solver's own root-finder; `event_names[i]`
+    labels `events[i]` and the fired ones come back on the trajectory. A
+    terminal event stops the integration early, so the usual insistence on a
+    full set of output points is relaxed when one fires -- stopping there is
+    the point, not a partial result.
 
     `max_step` caps the solver's step size. It exists for right-hand sides
     with narrow features -- a one-minute drug infusion inside a multi-day run,
@@ -123,6 +135,7 @@ def integrate(
             atol=atol,
             method=method,
             **({} if max_step is None else {"max_step": max_step}),
+            **({} if events is None else {"events": list(events)}),
         )
     except IntegrationFailed:
         raise
@@ -148,7 +161,20 @@ def integrate(
             f"The solver reported success, which makes this worse, not better."
         )
 
-    if solution.y.shape[1] != t_eval.size:
+    fired: list[tuple[str, float]] = []
+    if events is not None:
+        labels = list(event_names or [f"event_{i}" for i in range(len(events))])
+        if len(labels) != len(events):
+            raise ValueError(
+                f"{len(labels)} event names for {len(events)} events: every "
+                f"event must be named, so a report can say which one fired."
+            )
+        for label, times in zip(labels, solution.t_events, strict=True):
+            fired.extend((label, float(when)) for when in times)
+        fired.sort(key=lambda item: item[1])
+
+    stopped_early = bool(fired) and solution.t.size and solution.t[-1] < t_span[1]
+    if solution.y.shape[1] != t_eval.size and not stopped_early:
         raise IntegrationFailed(
             f"solver returned {solution.y.shape[1]} points for "
             f"{t_eval.size} requested; refusing to return a partial trajectory."
@@ -164,4 +190,4 @@ def integrate(
                     f"wrong, not that the tolerance is too tight."
                 )
 
-    return Trajectory(time=solution.t, y=solution.y, names=names)
+    return Trajectory(time=solution.t, y=solution.y, names=names, events=tuple(fired))

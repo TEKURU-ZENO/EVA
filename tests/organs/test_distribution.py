@@ -33,7 +33,14 @@ def _ready(module, parameters):
 
 
 def test_glucose_transport_conserves_mass():
-    """Glucose moved out of plasma arrives in tissue, exactly."""
+    """Glucose moved out of plasma arrives in tissue, exactly.
+
+    Under contract V2 the module returns one transfer rather than two
+    fluxes, so "exactly" is now structural: there is no second number that
+    could disagree with the first. The test asserts the shape of the
+    declaration, and `tests/coupling/test_transport.py` asserts that the
+    engine's two sides cancel bit-exactly.
+    """
     module = _ready(GlucoseDistribution(), GLUCOSE_DISTRIBUTION_PARAMETERS)
     result = module.step(
         0.0,
@@ -42,8 +49,8 @@ def test_glucose_transport_conserves_mass():
         {},
     )
 
-    assert sum(result.fluxes.values()) == pytest.approx(0.0, abs=1e-12)
-    assert set(result.fluxes) == {"plasma_glucose", "tissue_glucose"}
+    assert result.fluxes == {}
+    assert set(result.transport) == {("plasma_glucose", "tissue_glucose")}
 
 
 def test_insulin_transport_conserves_mass():
@@ -55,8 +62,8 @@ def test_insulin_transport_conserves_mass():
         {},
     )
 
-    assert sum(result.fluxes.values()) == pytest.approx(0.0, abs=1e-12)
-    assert set(result.fluxes) == {"liver_insulin", "plasma_insulin"}
+    assert result.fluxes == {}
+    assert set(result.transport) == {("liver_insulin", "plasma_insulin")}
 
 
 def test_glucose_concentration_signal_matches_the_published_basal():

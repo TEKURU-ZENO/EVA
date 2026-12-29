@@ -80,7 +80,9 @@ class Heart(OrganSimulator):
         output = state.variables["output"]
         target = self.parameters.require("preload_gain") * inputs["blood_volume"]
         return OrganDerivatives(
-            derivatives={"output": self.parameters.require("alpha") * (target - output)},
+            derivatives={
+                "output": self.parameters.require("alpha") * (target - output)
+            },
             signals={CARDIAC_OUTPUT: output},
         )
 
@@ -125,9 +127,7 @@ class Kidney(OrganSimulator):
 def _loop(initial_volume: float = 50.0) -> CouplingEngine:
     blood = BloodCompartment(
         pools={
-            "blood_volume": Pool(
-                name="blood_volume", value=initial_volume, unit="mL"
-            )
+            "blood_volume": Pool(name="blood_volume", value=initial_volume, unit="mL")
         }
     )
     modules: dict[str, OrganSimulator] = {"heart": Heart(), "kidney": Kidney()}

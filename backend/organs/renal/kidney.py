@@ -29,7 +29,10 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from backend.digital_human.state.schema import OrganState, ParameterSet
+from backend.simulation.core.capability import Capability
+from backend.simulation.core.conservation import ConservedQuantity
 from backend.simulation.core.contracts import OrganDerivatives, OrganSimulator
+from backend.simulation.core.evidence import EvidenceTier
 
 __all__ = ["KIDNEY_PARAMETERS", "Kidney"]
 
@@ -51,6 +54,30 @@ class Kidney(OrganSimulator):
     """Glucose excretion above the renal reabsorption threshold."""
 
     name = "kidney"
+
+    def capabilities(self) -> frozenset[Capability]:
+        return frozenset({Capability.CONSERVATION})
+
+    def conserved_quantities(self) -> tuple[ConservedQuantity, ...]:
+        """Glucose leaving in urine, above the reabsorption threshold."""
+        return (
+            ConservedQuantity(
+                name="glucose",
+                pools=frozenset(()),
+                produces=frozenset(()),
+                disposes=frozenset({"excretion"}),
+            ),
+        )
+
+    def evidence(self) -> EvidenceTier:
+        """Reproduced: these equations are the reference model's, partitioned.
+
+        The claim is narrow and exact. The partitioned system reproduces the
+        monolithic BIOMD0000000379 implementation to 1.7e-09 on plasma
+        glucose; it has not been checked against the published paper, which
+        was not obtainable. See research/literature/dalla_man_2007_review.md.
+        """
+        return EvidenceTier.REPRODUCED
 
     def __init__(self) -> None:
         self._outputs: dict[str, float] = {"excretion": 0.0}

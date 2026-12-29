@@ -36,7 +36,10 @@ from collections.abc import Mapping
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from backend.digital_human.state.schema import OrganState, ParameterSet
+from backend.simulation.core.capability import Capability
+from backend.simulation.core.conservation import ConservedQuantity
 from backend.simulation.core.contracts import OrganDerivatives, OrganSimulator
+from backend.simulation.core.evidence import EvidenceTier
 
 __all__ = ["GUT_PARAMETERS", "Gut", "Meal"]
 
@@ -112,6 +115,34 @@ class Gut(OrganSimulator):
     """Ingestion, gastric emptying and intestinal absorption."""
 
     name = "gut"
+
+    def capabilities(self) -> frozenset[Capability]:
+        return frozenset({Capability.CONSERVATION})
+
+    def conserved_quantities(self) -> tuple[ConservedQuantity, ...]:
+        """Glucose entering the system from a meal, as rate of appearance.
+
+        The gut's own compartments hold glucose on its way in, but they are
+        the module's state and not shared pools, so they are not where the
+        system stores glucose: `Ra` is the moment it arrives."""
+        return (
+            ConservedQuantity(
+                name="glucose",
+                pools=frozenset(()),
+                produces=frozenset({"Ra"}),
+                disposes=frozenset(()),
+            ),
+        )
+
+    def evidence(self) -> EvidenceTier:
+        """Reproduced: these equations are the reference model's, partitioned.
+
+        The claim is narrow and exact. The partitioned system reproduces the
+        monolithic BIOMD0000000379 implementation to 1.7e-09 on plasma
+        glucose; it has not been checked against the published paper, which
+        was not obtainable. See research/literature/dalla_man_2007_review.md.
+        """
+        return EvidenceTier.REPRODUCED
 
     def __init__(self, meal: Meal):
         self.meal = meal

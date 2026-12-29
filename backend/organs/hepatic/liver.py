@@ -61,7 +61,10 @@ from collections.abc import Mapping
 
 from backend.digital_human.state.schema import OrganState, ParameterSet
 from backend.organs.circulatory.distribution import PLASMA_INSULIN_CONCENTRATION
+from backend.simulation.core.capability import Capability
+from backend.simulation.core.conservation import ConservedQuantity
 from backend.simulation.core.contracts import OrganDerivatives, OrganSimulator
+from backend.simulation.core.evidence import EvidenceTier
 
 __all__ = ["LIVER_PARAMETERS", "PANCREATIC_SECRETION", "Liver"]
 
@@ -108,6 +111,30 @@ class Liver(OrganSimulator):
 
     name = "liver"
 
+    def capabilities(self) -> frozenset[Capability]:
+        return frozenset({Capability.CONSERVATION})
+
+    def conserved_quantities(self) -> tuple[ConservedQuantity, ...]:
+        """Endogenous glucose production, the other way glucose enters."""
+        return (
+            ConservedQuantity(
+                name="glucose",
+                pools=frozenset(()),
+                produces=frozenset({"egp"}),
+                disposes=frozenset(()),
+            ),
+        )
+
+    def evidence(self) -> EvidenceTier:
+        """Reproduced: these equations are the reference model's, partitioned.
+
+        The claim is narrow and exact. The partitioned system reproduces the
+        monolithic BIOMD0000000379 implementation to 1.7e-09 on plasma
+        glucose; it has not been checked against the published paper, which
+        was not obtainable. See research/literature/dalla_man_2007_review.md.
+        """
+        return EvidenceTier.REPRODUCED
+
     def __init__(self, suppression_signal: str | None = None) -> None:
         """`suppression_signal`, if given, names a signal carrying a
         fractional reduction of endogenous glucose production.
@@ -137,6 +164,16 @@ class Liver(OrganSimulator):
         if self._suppression_signal is not None:
             signals.add(self._suppression_signal)
         return frozenset(signals)
+
+    def required_signal_units(self) -> dict[str, str]:
+        """Only the insulin concentration.
+
+        The suppression signal is supplied by whatever drug model is wired
+        in, and its unit is that model's to state. Declaring one here would
+        be this module guessing on another's behalf, which is the mismatch
+        the check exists to find.
+        """
+        return {PLASMA_INSULIN_CONCENTRATION: "pmol/L"}
 
     def initial_state(self) -> OrganState:
         """The two insulin delay stages, at the published basal insulin."""
