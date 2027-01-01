@@ -521,6 +521,143 @@ REGISTRY: list[CoverageEntry] = [
         "its refit glucose parameters as a second parameter set, deliberately "
         "chosen rather than blended, and that is not built.",
     ),
+    CoverageEntry(
+        component=(
+            "cardiorespiratory coupling (arterial saturation measured, not assumed)"
+        ),
+        tier=EvidenceTier.REPRODUCED,
+        citation=f"{_CARDIOVASCULAR_REFERENCE}; and {RESPIRATORY_CITATION}",
+        notes=(
+            "WP-07 built both ends of this and nothing used them, so until "
+            "WP-10 the cardiovascular system still ran on an arterial "
+            "saturation pinned at 0.98 -- a constant in its reference, "
+            "because that model has no lungs -- and the lungs still ran on a "
+            "held pulmonary blood flow. In the whole-body assembly the loop "
+            "is closed in both directions: pulmonary gas exchange publishes "
+            "the saturation that tissue metabolism consumes, and the "
+            "pulmonary flow bridge converts the cardiovascular pulmonary "
+            "capillary flow from mL/s to m3/s for the lungs. Both ends were "
+            "validated pointwise against their own references before being "
+            "joined; what is new here is that they are joined. The two "
+            "ownership collisions this exposed are recorded in "
+            "`WHOLE_BODY_SWAPS`, since a stand-in that stops being "
+            "exercised should be visible rather than merely absent."
+        ),
+        modules=[
+            "pulmonary_gas_exchange",
+            "tissue_metabolism",
+            "pulmonary_flow_bridge",
+        ],
+    ),
+    CoverageEntry(
+        component="whole-body structural union (sixty-seven organ modules)",
+        tier=EvidenceTier.UNVALIDATED,
+        citation=None,
+        notes=(
+            "Every partition in one engine: cardiovascular, respiratory, "
+            "renal, endocrine, gastrointestinal, hepatic, pancreatic, "
+            "peripheral metabolic, adipose and the Guyton control layer. "
+            "That it assembles is a real result, because the engine refuses "
+            "a signal with two producers, a signal with none, a unit "
+            "mismatch across a boundary, a flux to an undeclared pool and a "
+            "cycle in the signal graph -- so a union that builds is a union "
+            "whose declared interfaces agree. Across all sixty-seven "
+            "modules there were exactly two ownership collisions and no "
+            "signal left without a producer. UNVALIDATED, and deliberately: "
+            "the partitions inside it are each reproduced, the union itself "
+            "reproduces no published whole-body trajectory, and it contains "
+            "a module that declares itself UNVALIDATED because it holds "
+            "values nothing computes. A union is not more validated than "
+            "its stand-ins."
+        ),
+    ),
+    CoverageEntry(
+        component="whole-body trajectory system (fifty-eight modules)",
+        tier=EvidenceTier.UNVALIDATED,
+        citation=None,
+        notes=(
+            "The runnable assembly: the structural union minus the control "
+            "layer, at 123 states over 68 pools. It integrates, and the "
+            "glucose trajectory inside it is identical to the validated "
+            "partition's own trajectory to 1e-6 relative -- which is the "
+            "only form of reference consistency the union can honestly "
+            "claim, and is also a symptom: it is identical because nothing "
+            "in the other fifty organs touches it. Verified to t = 60; "
+            "beyond that see the meal-horizon absence. UNVALIDATED for the "
+            "same reason as the structural union."
+        ),
+    ),
+    _absent(
+        "the metabolic organs joined to the circulation",
+        "The finding WP-10 exists to surface, and the reason its completion "
+        "criterion is only half met. The eight metabolic organs -- gut, "
+        "liver, pancreas, kidney, periphery, the two distributions and "
+        "adipose -- share no signal and no pool with the other fifty, in "
+        "either direction, measured over the whole union rather than "
+        "assumed. They co-integrate in one engine without interacting, so "
+        "the assembly is one system in the engineering sense and two in the "
+        "physiological one: cardiac output does not reach hepatic "
+        "perfusion, and a meal does not reach the circulation. WP-10's "
+        "engineering deliverable -- one engine, agreeing interfaces, mass "
+        "balance, reproducibility -- is met; 'operate as one coupled "
+        "physiological system' is met for the cardiovascular, respiratory, "
+        "renal and endocrine half and not for the metabolic half.",
+    ),
+    _absent(
+        "one time base across the union",
+        "Why joining the two halves is not a matter of adding a signal. The "
+        "cardiovascular half is written in seconds, and the renal, "
+        "endocrine and body-fluid modules carry an explicit `time_scale` -- "
+        "60 s/min, 3600 s/h -- to convert their rates into it. The "
+        "metabolic half is written in minutes (`1/min`, `mg/kg/min`) and "
+        "converts nothing. The engine integrates one time variable, so one "
+        "unit of t is a second to the heart and a minute to the liver. Two "
+        "independent measurements agree on this: the glucose states in the "
+        "union match the standalone partition's minutes exactly, and the "
+        "right ventricle's events fire at 1.32 beats per unit of t, which "
+        "is 79 per minute if the unit is a second. Nothing crosses between "
+        "the halves today, which is exactly why this has been harmless -- "
+        "and it stops being harmless with the first signal that does. The "
+        "engine checks the units of every signal and not the time base they "
+        "are per.",
+    ),
+    _absent(
+        "a whole-body trajectory including systemic control",
+        "The nine Guyton control organs are in the structural union and "
+        "cannot be in a trajectory. WP-08 measured the deposit's stiffness "
+        "ratio at 9.8e10 and found its circulatory plant -- the arterial, "
+        "atrial and pulmonary pressures its every loop closes through -- "
+        "never deposited, so the layer runs against frozen inputs. "
+        "Integrated alone, with no union around it, it fails at ten "
+        "minutes with the solver's own 'Result too large', and it fails at "
+        "the same horizon inside the union. That is inherited from the "
+        "deposit and not caused by the assembly, which is why "
+        "`trajectory_system` excludes it by name rather than publishing a "
+        "whole-body run that diverges.",
+    ),
+    _absent(
+        "a whole-body trajectory over a meal horizon",
+        "What limits which scenarios are reachable. The cardiovascular "
+        "partition is beat-resolved: the right ventricle alone declares "
+        "five terminal events per cardiac cycle, and a 420-unit run reaches "
+        "the engine's thousand-event guard at t = 151.9. So the union runs "
+        "for tens of units and not for the seven hours a meal scenario "
+        "needs. Reaching that horizon needs either a cardiac-averaged "
+        "circulation or a multi-rate integrator that lets the beat and the "
+        "meal advance on different clocks; neither is built, and neither "
+        "should be faked by loosening the guard.",
+    ),
+    _absent(
+        "the venous side of the gas loop",
+        "Three values remain held in the whole-body union and nothing in "
+        "any partition can compute them: mixed venous oxygen content, mixed "
+        "venous carbon dioxide content, and the peripheral chemoreceptor "
+        "firing rate. The union closes the arterial half of the gas loop -- "
+        "that is the cardiorespiratory coupling above -- and leaves the "
+        "venous half open, so the circulation is not a circuit. They are "
+        "named in `STILL_HELD` and supplied by a module that declares "
+        "itself UNVALIDATED, because a held value is not a model.",
+    ),
     _absent(
         "ketone metabolism",
         "No ketone bodies, no ketogenesis, no beta-hydroxybutyrate. "
