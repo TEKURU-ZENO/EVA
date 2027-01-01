@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 from backend.registry import cardiovascular_traceability as cardiovascular
+from backend.registry import control_traceability as control
 from backend.registry import endocrine_traceability as endocrine
 from backend.registry import renal_traceability as renal
 from backend.registry import respiratory_traceability as respiratory
@@ -80,6 +81,19 @@ def main() -> int:
         newline="",
     )
     print(f"wrote {endocrine_path} ({len(endocrine_rows)} rows)")
+
+    # The control layer: one row per assignment and rate rule across the
+    # seventeen Guyton submodels, naming the organ that carries it and
+    # whether the quantity leaves that organ.
+    control_path = Path("research/literature/control_equation_traceability.csv")
+    control_rows = control.equation_rows()
+    control_path.parent.mkdir(parents=True, exist_ok=True)
+    control_path.write_text(
+        control.render_csv(control.EQUATION_HEADER, control_rows),
+        encoding="utf-8",
+        newline="",
+    )
+    print(f"wrote {control_path} ({len(control_rows)} rows)")
     return 0
 
 

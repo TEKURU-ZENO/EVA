@@ -1,0 +1,493 @@
+{
+  "source": "BioModels, https://www.ebi.ac.uk/biomodels/",
+  "licence": "BioModels' Terms of Use dedicate the distributed dataset to the public domain under CC0, so redistribution in current form is permitted and these files are committed here.",
+  "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+  "pubmed": 4334846,
+  "why_these": "WP-08 asks for the control mechanisms that coordinate several organs. Guyton, Coleman and Granger 1972 is the canonical systems analysis of exactly that, and BioModels holds it as seventeen submodels, all of which parse and load. They are pinned whole rather than cherry-picked: the decomposition is the reference's own, and a control loop cut out of it would be a loop whose inputs no longer have a source.",
+  "clock": "The seventeen disagree about what one unit of time means: volume_receptors defines time as seconds, pulmonary_oxygen as minutes, eleven reference a time unit they never define, and four define no units at all. Each submodel is reproduced on the reference's own time axis. No absolute rate from this set is citable in physical units until the clock is settled against the paper.",
+  "not_pinned": {
+    "thermoregulation": "No human thermoregulation model was found to pin. BioModels searches for thermoregulation, body temperature, heat production, fever and hypothermia return only an interleukin-21 PK/PD study in monkeys and two cellular thermal-dose models; the Physiome Model Repository returns the same monkey study. The Physiome module library carries a thermal_volume component under CC0, but its own citation file marks it unpublished with no reference to replace it. HumMod has thermoregulation, but its licence reserves modification and redistribution to the licensee, and partitioning a model is modification. Physiomodel (BSD-3) and the Pulse Physiology Engine (Apache-2.0) are both openly licensed and both carry thermoregulation, but one is acausal Modelica and the other a C++ engine, and EVA can load neither without a solver layer it has not built.",
+    "acid_base": "No whole-body acid-base control model was found to pin. The BioModels and Physiome matches for acid-base, bicarbonate and pH regulation are epithelial transport models of the rat distal tubule and outer medullary collecting duct (Weinstein, Chang and Fujita) and a pancreatic duct secretion model -- tubule-level and not human whole-body regulation. Guyton 1972 itself has no acid-base submodel."
+  },
+  "submodels": {
+    "autonomics": {
+      "model_id": "MODEL0911270005",
+      "title": "Autonomic regulation",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "The autonomic drive itself: baroreceptor adaptation, the chemoreceptor and central ischaemic responses, and the separate effects of autonomic outflow on the heart, the resistance vessels and the capacitance vessels.",
+      "states": [
+        "AU6",
+        "AU1"
+      ],
+      "file": "models/published/control/MODEL0911270005.xml",
+      "sha256": "6d40192fe8365eef9d1aed1279eda4d1d43d9252d960247528d767b7bd892b2a",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [],
+        "parameter_unit_ids": [
+          "dimensionless"
+        ],
+        "dangling_unit_ids": [],
+        "all_dimensionless": true
+      }
+    },
+    "volume_receptors": {
+      "model_id": "MODEL0909931851",
+      "title": "Atrial volume receptors",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "The low-pressure side of the baroreflex: atrial stretch receptors adapting to right atrial pressure, and their feedback on to antidiuretic hormone and on to the autonomic drive.",
+      "states": [
+        "AHY"
+      ],
+      "file": "models/published/control/MODEL0909931851.xml",
+      "sha256": "c97e209127f723bc3325dd2bb42ba5e56bbe49003103e018cb772c75fabcff26",
+      "units": {
+        "time": "second",
+        "defined": [
+          "substance",
+          "time"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [],
+        "all_dimensionless": false
+      }
+    },
+    "heart_rate_stroke_volume": {
+      "model_id": "MODEL0911270006",
+      "title": "Heart rate and stroke volume",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "How autonomic drive and atrial pressure set heart rate and stroke volume. Algebraic throughout: this submodel has no state of its own.",
+      "states": [],
+      "file": "models/published/control/MODEL0911270006.xml",
+      "sha256": "2eaa4ad173b04e39515c76ed22fc74d86cfd1e59b952e6c52a21920c6b5819a8",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [],
+        "parameter_unit_ids": [
+          "dimensionless"
+        ],
+        "dangling_unit_ids": [],
+        "all_dimensionless": true
+      }
+    },
+    "capillary_dynamics": {
+      "model_id": "MODEL0912160000",
+      "title": "Capillary dynamics and interstitial fluid",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Starling exchange across the capillary wall, the interstitial gel and free fluid, protein distribution between plasma and interstitium, and lymph return. The largest of the seventeen.",
+      "states": [
+        "PC",
+        "VP",
+        "PRP",
+        "VTS2",
+        "TSP"
+      ],
+      "file": "models/published/control/MODEL0912160000.xml",
+      "sha256": "ab58bdda560905d686da81a75cf0c497f8c38482685cd52eb1d6766119e87afd",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [],
+        "parameter_unit_ids": [
+          "dimensionless"
+        ],
+        "dangling_unit_ids": [],
+        "all_dimensionless": true
+      }
+    },
+    "antidiuretic_hormone": {
+      "model_id": "MODEL0911309080",
+      "title": "Antidiuretic hormone",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Secretion driven by osmolality and by atrial receptors, clearance, and the effect on renal water reabsorption.",
+      "states": [
+        "ADHC"
+      ],
+      "file": "models/published/control/MODEL0911309080.xml",
+      "sha256": "97af0a708ad85cadc5dbb037c641f4d1715d892e71f512e55f768f565f25a5ce",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "thirst_salt_appetite": {
+      "model_id": "MODEL0910846879",
+      "title": "Thirst, drinking and salt appetite",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Intake as a regulated variable rather than a constant: drinking driven by cellular dehydration and by angiotensin, and salt appetite.",
+      "states": [
+        "TVD"
+      ],
+      "file": "models/published/control/MODEL0910846879.xml",
+      "sha256": "4aadfd9285d156b5b0680dc86eeb532f7db8d20297f26f27955f9d0e6d322cd4",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "atrial_natriuretic_peptide": {
+      "model_id": "MODEL0911272039",
+      "title": "Atrial natriuretic peptide",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Secretion from atrial stretch, clearance, and the natriuretic and vasodilator effects. A hormone EVA had no mechanism for.",
+      "states": [
+        "ANPC"
+      ],
+      "file": "models/published/control/MODEL0911272039.xml",
+      "sha256": "b6a4713ed25a0d69b8d3df429f4f6d8c8b98e45f8b43c92ee0a8835fd44ea396",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "pulmonary_fluid": {
+      "model_id": "MODEL0911091440",
+      "title": "Pulmonary fluid dynamics",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Fluid exchange in the lung: pulmonary capillary pressure, interstitial fluid volume and the protein that holds it, and the threshold at which alveolar flooding begins.",
+      "states": [
+        "VPF1",
+        "PPR1"
+      ],
+      "file": "models/published/control/MODEL0911091440.xml",
+      "sha256": "7f2d4fceea4db4b19829841cb53300e4ee9a68ad912c4a20d95d5fd7105e14cd",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "electrolytes": {
+      "model_id": "MODEL0912160001",
+      "title": "Electrolytes and body water",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Extracellular sodium, total body potassium, and the division of body water between the intracellular and extracellular compartments, with the osmotic coupling between them. This is the potassium regulation the renal reference left as a constant.",
+      "states": [
+        "NAE",
+        "KTOT",
+        "VIC",
+        "VTW"
+      ],
+      "file": "models/published/control/MODEL0912160001.xml",
+      "sha256": "5944857d04b62f4d954eefc022566a89478c5af67ff99a30b3f0b249ba0d97d5",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [],
+        "parameter_unit_ids": [
+          "dimensionless"
+        ],
+        "dangling_unit_ids": [],
+        "all_dimensionless": true
+      }
+    },
+    "angiotensin": {
+      "model_id": "MODEL0911342562",
+      "title": "Angiotensin",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Renin-driven angiotensin formation, clearance, and the separate vascular and renal effects.",
+      "states": [
+        "ANX1",
+        "ANC"
+      ],
+      "file": "models/published/control/MODEL0911342562.xml",
+      "sha256": "a579fbdcec12e3ff7c00627c8b8f7ad22a1200a699b9f801d9a945b69b168223",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "aldosterone": {
+      "model_id": "MODEL0911376350",
+      "title": "Aldosterone",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Secretion from angiotensin and plasma potassium, clearance, and the effect on distal sodium and potassium handling.",
+      "states": [
+        "AMC"
+      ],
+      "file": "models/published/control/MODEL0911376350.xml",
+      "sha256": "ffa22782ffcc09c312de635a01dc63151736f7b01bd69100cc71add2ba7082d4",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "muscle_blood_flow": {
+      "model_id": "MODEL0911202318",
+      "title": "Muscle blood flow autoregulation",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Short-term and long-term metabolic autoregulation of skeletal muscle vascular conductance.",
+      "states": [
+        "AMM1T",
+        "AMM2"
+      ],
+      "file": "models/published/control/MODEL0911202318.xml",
+      "sha256": "303fbbc563925a1fcb0e42ca82e0e9372c06cda216a9e2e58cc573dc8aaccb0f",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "non_muscle_blood_flow": {
+      "model_id": "MODEL0911169699",
+      "title": "Non-muscle blood flow autoregulation",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "The same autoregulation for the rest of the systemic circulation, across three time scales.",
+      "states": [
+        "AR1T",
+        "AR2T",
+        "AR3T"
+      ],
+      "file": "models/published/control/MODEL0911169699.xml",
+      "sha256": "d09a222f88cc6991e9ec21736a6942a0efe9b241d82f3b8c38919f997ef35c06",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "heart_hypertrophy": {
+      "model_id": "MODEL0911231713",
+      "title": "Cardiac hypertrophy and deterioration",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Ventricular pumping capacity adapting to its own workload, and deteriorating under hypoxia.",
+      "states": [
+        "HPL",
+        "HPR",
+        "HMD1"
+      ],
+      "file": "models/published/control/MODEL0911231713.xml",
+      "sha256": "2b8202f18f7325eca54c38718640d7ab1e9c0ae51a88664c6b5efdba6879e932",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "stress_relaxation": {
+      "model_id": "MODEL0910896131",
+      "title": "Vascular stress relaxation",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "The slow give of the venous wall under sustained pressure, over two time scales. No assignment rules: two rate rules and nothing else.",
+      "states": [
+        "VV7",
+        "VV6"
+      ],
+      "file": "models/published/control/MODEL0910896131.xml",
+      "sha256": "4a7929cc88ccee95f94bd36f7341f68d022e3441d8a4bed99667ad0ab02afc60",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "red_cells": {
+      "model_id": "MODEL0910928451",
+      "title": "Red cells and blood viscosity",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Red cell mass from erythropoietic drive and destruction, haematocrit, and the viscosity that follows from it.",
+      "states": [
+        "VRC"
+      ],
+      "file": "models/published/control/MODEL0910928451.xml",
+      "sha256": "bc45eadb0f3c3c38f76826b211704c5c7a50445c29a4edc75d68b0a109e80955",
+      "units": {
+        "time": "not defined in this file",
+        "defined": [
+          "substance"
+        ],
+        "parameter_unit_ids": [
+          "dimensionless",
+          "time"
+        ],
+        "dangling_unit_ids": [
+          "time"
+        ],
+        "all_dimensionless": false
+      }
+    },
+    "pulmonary_oxygen": {
+      "model_id": "MODEL0911047946",
+      "title": "Pulmonary oxygen uptake",
+      "citation": "Guyton AC, Coleman TG, Granger HJ. Circulation: overall regulation. Annu Rev Physiol 1972;34:13-46.",
+      "pubmed": 4334846,
+      "curation_status": "NON_CURATED",
+      "covers": "Alveolar ventilation, oxygen uptake and arterial oxygen saturation, with the oxygen deficit that drives the autonomic ischaemic response.",
+      "states": [
+        "OVA",
+        "O2VAD1"
+      ],
+      "file": "models/published/control/MODEL0911047946.xml",
+      "sha256": "236827b19dfec717dd25d36c6f8cfc55cb9358a0f0309542950233457759540e",
+      "units": {
+        "time": "minute",
+        "defined": [
+          "L_mL_per_minute_per_mmHg",
+          "L_per_minute",
+          "L_per_minute_per_mmHg",
+          "litre2_per_monovalent_mEq_per_minute",
+          "mL",
+          "mL_per_L",
+          "mL_per_L_per_minute",
+          "mL_per_minute",
+          "mL_per_minute_per_mmHg",
+          "minute",
+          "mmHg",
+          "mmHg3",
+          "mmHg_per_mL",
+          "monovalent_mEq",
+          "monovalent_mEq_per_litre",
+          "monovalent_mEq_per_litre_per_minute",
+          "monovalent_mEq_per_minute",
+          "per_minute",
+          "per_mmHg",
+          "per_mmHg2",
+          "time"
+        ],
+        "parameter_unit_ids": [
+          "L_mL_per_minute_per_mmHg",
+          "L_per_minute",
+          "dimensionless",
+          "litre",
+          "mL_per_L",
+          "mL_per_L_per_minute",
+          "mL_per_minute",
+          "mL_per_minute_per_mmHg",
+          "mmHg",
+          "per_minute"
+        ],
+        "dangling_unit_ids": [],
+        "all_dimensionless": false
+      }
+    }
+  }
+}

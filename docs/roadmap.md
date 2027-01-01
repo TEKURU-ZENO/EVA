@@ -32,7 +32,8 @@ which work packages have been worked, not what their results establish.
 | WP-05 | Respiratory physiology | Complete — six modules against CellML pinned by commit |
 | WP-06 | Complete renal physiology | Complete — the 28 equations the SBML deposit omits, restored from the authors' repository and swapped into the system; acid-base, tubular secretion and potassium handling declared absent |
 | WP-07 | Endocrine regulation expansion | Complete — three axes pinned and partitioned into 19 organs (hypothalamic-pituitary-adrenal, growth hormone, calcium/phosphate/bone); all 42 organs assemble in one engine; thyroid hormones and catecholamines declared absent, with the reason each is unpinnable; see [docs/endocrine-partition.md](endocrine-partition.md) |
-| WP-08 … WP-24 | — | Not started |
+| WP-08 | Systemic control and homeostasis | Complete — Guyton 1972's control layer pinned whole (17 submodels, 209 rules) and partitioned into the 9 organs its own cross-link graph forces; electrolyte homeostasis now has a mechanism; one structural defect in the deposit found and repaired from the reference itself; thermoregulation, acid-base, the absent circulatory plant, the unsettled clock and the missing trajectory all declared, each with its reason; see [docs/control-partition.md](control-partition.md) |
+| WP-09 … WP-24 | — | Not started |
 
 Gaps inside the finished packages, each declared in the registry rather than
 hidden: acid-base balance, venous gas mixing, the carotid body, a coupled

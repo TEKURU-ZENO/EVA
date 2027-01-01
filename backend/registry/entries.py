@@ -13,7 +13,7 @@ from __future__ import annotations
 from backend.organs.respiratory import CITATION as RESPIRATORY_CITATION
 from backend.pharmacology.intervention import METFORMIN_PD_COMPONENT
 from backend.registry.coverage import CoverageEntry, EvidenceTier
-from backend.simulation.standards import endocrine_reference
+from backend.simulation.standards import control_reference, endocrine_reference
 
 __all__ = ["REGISTRY", "entry_for"]
 
@@ -46,6 +46,21 @@ def _endocrine(axis: str) -> str:
     return (
         f"{entry.citation} BioModels {entry.model_id} "
         f"({entry.curation_status}), PMID {entry.pubmed}."
+    )
+
+
+def _guyton() -> str:
+    """The pinned citation for the control layer, with its curation bound."""
+    one = control_reference.submodel("electrolytes")
+    every = ", ".join(
+        sorted(
+            control_reference.submodel(key).model_id
+            for key in control_reference.SUBMODELS
+        )
+    )
+    return (
+        f"{one.citation} BioModels {every} (all {one.curation_status}), "
+        f"PMID {one.pubmed}."
     )
 
 
@@ -546,6 +561,185 @@ REGISTRY: list[CoverageEntry] = [
         "to the cardiovascular, renal or metabolic equations. The axes "
         "therefore compose with those simulators without acting on them, and "
         "the gains are left absent rather than invented.",
+    ),
+    CoverageEntry(
+        component="systemic control layer (Guyton 1972, seventeen submodels)",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_guyton(),
+        notes=(
+            "WP-08's reference, pinned whole: seventeen submodels, 176 "
+            "assignment rules, 33 rate rules, 406 parameters, every one of "
+            "which parses and loads. Each submodel's derivatives reproduce "
+            "roadrunner's at the reference's own initial state to a relative "
+            "1e-12, with its cross-links left frozen exactly as the file has "
+            "them. Three properties were checked before the seventeen were "
+            "merged rather than assumed: no quantity is computed by two of "
+            "them, so every name has one owner; the eleven constants carried "
+            "by more than one file agree on their value; and the union's 176 "
+            "assignment rules admit a topological order, so the loops in this "
+            "reference are state-to-state and not algebraic. The formulas are "
+            "read from the committed files and compiled, never retyped. "
+            "BOUNDS: NON_CURATED throughout -- BioModels has not certified "
+            "any of the seventeen against the paper. Four declare every "
+            "quantity dimensionless, including the sodium mass, the potassium "
+            "mass and the body-water volumes; fifteen never define the time "
+            "unit they name; one says that unit is seconds and one says "
+            "minutes. What is reproduced is the file, not a measured "
+            "physiology, and no absolute rate from this set is citable in "
+            "physical units."
+        ),
+    ),
+    CoverageEntry(
+        component="electrolyte homeostasis (sodium, potassium, body water)",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_guyton(),
+        notes=(
+            "The gap WP-06 recorded as 'potassium regulation', now carried by "
+            "a mechanism: extracellular sodium, total body potassium, and the "
+            "division of body water between the intracellular and "
+            "extracellular compartments with the osmotic coupling between "
+            "them. Plasma potassium was a constant in the renal reference's "
+            "aldosterone stimulus; here it is a state with a balance behind "
+            "it, and the aldosterone that responds to it reaches back. "
+            "BOUNDS: this is the submodel with no units at all -- every "
+            "quantity in it is declared dimensionless -- so its shapes and "
+            "ratios may meet data and its absolute values may not, even "
+            "though they start at values right for a 70 kg adult."
+        ),
+        modules=["body_fluid_control"],
+    ),
+    CoverageEntry(
+        component="the control layer partitioned into nine EVA organs",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_guyton(),
+        notes=(
+            "The partition is forced, not chosen: the nine organs are the "
+            "strongly-connected components of the reference's own cross-link "
+            "graph, and a component is the smallest group that cannot be "
+            "split without cutting a feedback loop. Eight submodels stand "
+            "alone; nine of them -- aldosterone, the antidiuretic hormone, "
+            "the autonomic drive, capillary dynamics, electrolytes, pulmonary "
+            "fluid, pulmonary oxygen, red cells, and thirst and salt appetite "
+            "-- mutually determine one another over nineteen states. "
+            "Body-fluid control cannot be cut into independent pieces, and "
+            "that is the finding. Condensing by components always gives an "
+            "acyclic graph, so the nine assemble in an engine that refuses a "
+            "cycle in the signal graph, and the engine's own order puts every "
+            "producer before its consumer. Seventeen of the reference's "
+            "twenty-one cross-links stay inside one organ; only four cross a "
+            "boundary, carrying three signals -- which is the measurement "
+            "behind calling body-fluid control irreducible rather than merely "
+            "large. The "
+            "nine organs exchanging signals compute the same floats, exactly, "
+            "as one undivided evaluation of the same 176 rules."
+        ),
+        modules=[
+            "body_fluid_control",
+            "angiotensin_control",
+            "atrial_natriuretic_peptide_control",
+            "cardiac_adaptation",
+            "heart_rate_and_stroke_volume",
+            "muscle_flow_autoregulation",
+            "non_muscle_flow_autoregulation",
+            "vascular_stress_relaxation",
+            "atrial_volume_receptors",
+        ],
+    ),
+    CoverageEntry(
+        component="the baroreflex switch the deposited reference leaves off",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_guyton(),
+        notes=(
+            "One structural defect in the deposit, found by restoring the "
+            "cross-links and repaired from the reference itself. "
+            "`PA1 = piecewise(PA - EXE, CRRFLX > 1e-7, CRRFLX)`, and the "
+            "autonomics file leaves CRRFLX at zero, so PA1 -- the pressure "
+            "the baroreceptors see, read by ADHPA, AUB, AUC and AUN -- is "
+            "zero. As deposited, that submodel's baroreflex sees no pressure "
+            "at all, and the antidiuretic hormone's derivative is 144 against "
+            "a state near 1. The repair is not a guess: the "
+            "antidiuretic-hormone file, frozen at the same operating point, "
+            "carries PA1 = 103.525, and PA - EXE in the merged set is 103.525 "
+            "to every digit, so the reference says which branch was intended. "
+            "One flag is moved above its own threshold and nothing else. With "
+            "it, the hormone's derivative lands within two percent of what "
+            "the pinned file computes, and the autonomic adaptation states "
+            "fall from driving hard to near equilibrium -- which is the "
+            "evidence that the repair is right rather than merely tidier."
+        ),
+    ),
+    _absent(
+        "thermoregulation",
+        "No skin, no heat balance, no body temperature as a regulated "
+        "variable. Not for want of looking: BioModels searches for "
+        "thermoregulation, body temperature, heat production, fever and "
+        "hypothermia return an interleukin-21 PK/PD study in monkeys and two "
+        "cellular thermal-dose models, and the Physiome Model Repository "
+        "returns the same monkey study. The Physiome module library carries a "
+        "thermal_volume component under CC0 -- one well-mixed volume of given "
+        "heat capacity -- but its own citation file marks it unpublished, "
+        "with a note to replace the reference when one exists. HumMod has "
+        "thermoregulation and its licence reserves modification and "
+        "redistribution to the licensee, and partitioning a model is "
+        "modification. Physiomodel (BSD-3) and the Pulse Physiology Engine "
+        "(Apache-2.0) are openly licensed and both carry thermoregulation, "
+        "but one is acausal Modelica and the other a C++ engine, and EVA can "
+        "load neither without a solver layer it has not built. Transcribing "
+        "Stolwijk or Fiala by hand is the one route left, and this project "
+        "does not retype formulas.",
+    ),
+    _absent(
+        "acid-base control",
+        "No whole-body acid-base regulation. The BioModels and Physiome "
+        "matches for acid-base, bicarbonate and pH regulation are epithelial "
+        "transport models of the rat distal tubule and outer medullary "
+        "collecting duct (Weinstein 1998, 2000; Chang and Fujita 2001) and a "
+        "pancreatic duct secretion model: tubule-level, mostly rat, and not "
+        "human whole-body regulation. Guyton 1972 has no acid-base submodel "
+        "of its own, so pinning its control layer did not bring one.",
+    ),
+    _absent(
+        "the circulation the control layer regulates",
+        "The seventeen submodels are Guyton's control layer deposited "
+        "without his circulatory core. Every pressure the loops act on is a "
+        "constant in these files: systemic arterial at 103.525, right atrial "
+        "at 0.0085, left atrial at 2, pulmonary arterial at 15.64, each read "
+        "by several rules and computed by none. The control layer regulates "
+        "constants. Searching for the restored union's steady state reduces "
+        "the residual by three orders of magnitude and does not reach zero, "
+        "drifting to a plasma volume of 10.3 litres against a physiological "
+        "3.0 -- which is what a controller with no plant does. EVA has that "
+        "plant in its cardiovascular partition; joining them is the next step "
+        "and is barred today by the clock, recorded separately.",
+    ),
+    _absent(
+        "a settled clock for the control layer",
+        "The seventeen disagree about what one unit of time means: "
+        "volume_receptors defines `time` as seconds, pulmonary_oxygen as "
+        "minutes, eleven name a `time` unit they never define, and four "
+        "define no units at all. `tu`, frozen at 1 in eleven files and "
+        "dividing a time constant in seventeen rate rules, looks like the "
+        "knob that would move this model on to another clock; it is not one. "
+        "It never reaches the other sixteen rate rules, even through an "
+        "assignment, so setting it would rescale half the system's time "
+        "constants and leave the rest -- and the result would integrate "
+        "without complaint while no longer being the reference. Until the "
+        "clock is settled against the paper, the control layer runs on the "
+        "reference's own time axis and cannot be joined to a simulator that "
+        "knows what a second is.",
+    ),
+    _absent(
+        "the restored control layer as a running trajectory",
+        "The nine organs assemble and every derivative is reproduced, but "
+        "the restored union is not integrated over a span. Its stiffness "
+        "ratio at the reference's own start is 9.8e10 -- the fastest state "
+        "has a time constant of 3.4e-04 and the slowest 3.3e07 -- and one "
+        "state begins at zero with a negative derivative, so the submodels' "
+        "own initial values are not a consistent state for the coupled "
+        "system. A consistent one cannot be found while the plant is absent "
+        "and the clock unsettled, both recorded above. What is claimed here "
+        "is the right-hand side, checked against roadrunner, and not a "
+        "trajectory.",
     ),
     _absent(
         "respiratory composition with the cardiovascular partition",

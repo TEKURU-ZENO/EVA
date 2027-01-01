@@ -82,6 +82,12 @@ def test_reproduced_entry_cites_a_model_pinned_on_disk():
         Path("models/published/endocrine/manifest.json").read_text(encoding="utf-8")
     )
     pinned |= {axis["model_id"] for axis in endocrine["axes"].values()}
+
+    # The seventeen Guyton 1972 control submodels, pinned as one set.
+    control = json.loads(
+        Path("models/published/control/manifest.json").read_text(encoding="utf-8")
+    )
+    pinned |= {one["model_id"] for one in control["submodels"].values()}
     reproduced = [e for e in REGISTRY if e.tier is EvidenceTier.REPRODUCED]
 
     assert reproduced, "nothing claims to be reproduced"
@@ -117,12 +123,25 @@ def test_a_non_curated_reference_says_so_wherever_it_is_cited():
     endocrine = json.loads(
         Path("models/published/endocrine/manifest.json").read_text(encoding="utf-8")
     )
-    unchecked = {"MODEL2202160001"} | {
-        axis["model_id"]
-        for axis in endocrine["axes"].values()
-        if axis["curation_status"] != "CURATED"
-    }
-    assert len(unchecked) == 3, sorted(unchecked)
+    control = json.loads(
+        Path("models/published/control/manifest.json").read_text(encoding="utf-8")
+    )
+    unchecked = (
+        {"MODEL2202160001"}
+        | {
+            axis["model_id"]
+            for axis in endocrine["axes"].values()
+            if axis["curation_status"] != "CURATED"
+        }
+        | {
+            one["model_id"]
+            for one in control["submodels"].values()
+            if one["curation_status"] != "CURATED"
+        }
+    )
+    # One cardiovascular, two of the three endocrine axes, and all
+    # seventeen of the control submodels.
+    assert len(unchecked) == 20, sorted(unchecked)
 
     for entry in REGISTRY:
         for identifier in unchecked:
