@@ -28,7 +28,8 @@ EXPECTED_ABSENT = (
     "nervous",
     "immune",
     "musculoskeletal",
-    "adipose",
+    # "adipose" was here until WP-09 gave it six states of its own; the
+    # guard below keeps it from quietly returning.
     "lymphatic",
     "reproductive",
     "integumentary",
@@ -88,6 +89,12 @@ def test_reproduced_entry_cites_a_model_pinned_on_disk():
         Path("models/published/control/manifest.json").read_text(encoding="utf-8")
     )
     pinned |= {one["model_id"] for one in control["submodels"].values()}
+
+    # The nine WP-09 metabolism deposits.
+    metabolic = json.loads(
+        Path("models/published/metabolic/manifest.json").read_text(encoding="utf-8")
+    )
+    pinned |= {one["model_id"] for one in metabolic["deposits"].values()}
     reproduced = [e for e in REGISTRY if e.tier is EvidenceTier.REPRODUCED]
 
     assert reproduced, "nothing claims to be reproduced"
@@ -139,9 +146,18 @@ def test_a_non_curated_reference_says_so_wherever_it_is_cited():
             if one["curation_status"] != "CURATED"
         }
     )
-    # One cardiovascular, two of the three endocrine axes, and all
-    # seventeen of the control submodels.
-    assert len(unchecked) == 20, sorted(unchecked)
+    metabolic = json.loads(
+        Path("models/published/metabolic/manifest.json").read_text(encoding="utf-8")
+    )
+    unchecked |= {
+        one["model_id"]
+        for one in metabolic["deposits"].values()
+        if one["curation_status"] != "CURATED"
+    }
+    # One cardiovascular, two of the three endocrine axes, all seventeen
+    # control submodels, and three of the nine metabolism deposits -- six of
+    # those nine carry BioModels' own check.
+    assert len(unchecked) == 23, sorted(unchecked)
 
     for entry in REGISTRY:
         for identifier in unchecked:
@@ -162,9 +178,14 @@ def test_unimplemented_organs_listed_explicitly():
 
     missing = [name for name in EXPECTED_ABSENT if name not in absent]
     assert not missing, f"not declared absent: {missing}"
-    # "cardiovascular" left this list when the partition landed, and
-    # "respiratory" when gas exchange did. Anything else leaving it should be
+    # "cardiovascular" left this list when the partition landed,
+    # "respiratory" when gas exchange did, and "adipose" when WP-09 made it
+    # an organ with six states of its own. Anything else leaving it should be
     # a deliberate edit here, not a side effect.
+    assert "adipose" not in absent, (
+        "adipose is declared absent again; if the organ was removed, its "
+        "registry entry and this test should say so together"
+    )
     assert "cardiovascular" not in absent, (
         "cardiovascular is declared absent again; if the partition was "
         "removed, its registry entry and this test should say so together"

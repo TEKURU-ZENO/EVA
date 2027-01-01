@@ -19,6 +19,7 @@ from pathlib import Path
 from backend.registry import cardiovascular_traceability as cardiovascular
 from backend.registry import control_traceability as control
 from backend.registry import endocrine_traceability as endocrine
+from backend.registry import metabolic_traceability as metabolic
 from backend.registry import renal_traceability as renal
 from backend.registry import respiratory_traceability as respiratory
 from backend.registry.traceability import (
@@ -94,6 +95,18 @@ def main() -> int:
         newline="",
     )
     print(f"wrote {control_path} ({len(control_rows)} rows)")
+
+    # The lipid half of Sips 2015 and the two arms it reaches the glucose
+    # organs with.
+    metabolic_path = Path("research/literature/metabolic_equation_traceability.csv")
+    metabolic_rows = metabolic.equation_rows()
+    metabolic_path.parent.mkdir(parents=True, exist_ok=True)
+    metabolic_path.write_text(
+        metabolic.render_csv(metabolic.EQUATION_HEADER, metabolic_rows),
+        encoding="utf-8",
+        newline="",
+    )
+    print(f"wrote {metabolic_path} ({len(metabolic_rows)} rows)")
     return 0
 
 

@@ -135,7 +135,12 @@ class Liver(OrganSimulator):
         """
         return EvidenceTier.REPRODUCED
 
-    def __init__(self, suppression_signal: str | None = None) -> None:
+    def __init__(
+        self,
+        suppression_signal: str | None = None,
+        nefa_signal: str | None = None,
+        nefa_coefficient: float = 0.0,
+    ) -> None:
         """`suppression_signal`, if given, names a signal carrying a
         fractional reduction of endogenous glucose production.
 
@@ -143,8 +148,19 @@ class Liver(OrganSimulator):
         exactly what it was before any drug existed: an untreated subject
         requires no pharmacology signal, and the equivalence test still sees
         the published model.
+
+        `nefa_signal` names the delayed fatty-acid signal adipose tissue
+        publishes, and `nefa_coefficient` the gain it enters production
+        with. Sips 2015 writes endogenous glucose production as Dalla Man's
+        expression plus `parameter_3 * species_5`, so a fatty-acid load
+        raises hepatic glucose output: this is the adipose-to-liver arm
+        WP-09 asks for. It is optional for the same reason the suppression
+        signal is -- with it left out this organ is the published Dalla Man
+        liver, and Reference Experiment 001 still sees that model.
         """
         self._suppression_signal = suppression_signal
+        self._nefa_signal = nefa_signal
+        self._nefa_coefficient = float(nefa_coefficient)
         self._outputs: dict[str, float] = {
             "egp": 0.0,
             "hepatic_extraction": 0.0,
@@ -163,6 +179,8 @@ class Liver(OrganSimulator):
         signals = {PLASMA_INSULIN_CONCENTRATION}
         if self._suppression_signal is not None:
             signals.add(self._suppression_signal)
+        if self._nefa_signal is not None:
+            signals.add(self._nefa_signal)
         return frozenset(signals)
 
     def required_signal_units(self) -> dict[str, str]:
@@ -173,7 +191,14 @@ class Liver(OrganSimulator):
         be this module guessing on another's behalf, which is the mismatch
         the check exists to find.
         """
-        return {PLASMA_INSULIN_CONCENTRATION: "pmol/L"}
+        units = {PLASMA_INSULIN_CONCENTRATION: "pmol/L"}
+        if self._nefa_signal is not None:
+            # The deposit declares no unit for the fatty-acid signal, and
+            # adipose tissue publishes it as dimensionless for that reason.
+            # Declaring anything else here would fail the boundary check on
+            # a disagreement this module invented.
+            units[self._nefa_signal] = "dimensionless"
+        return units
 
     def initial_state(self) -> OrganState:
         """The two insulin delay stages, at the published basal insulin."""
@@ -216,12 +241,18 @@ class Liver(OrganSimulator):
         delay_1 = state.variables["I_1"]
         delayed_insulin = state.variables["I_d"]
 
+        fatty_acid_drive = (
+            self._nefa_coefficient * signals[self._nefa_signal]
+            if self._nefa_signal is not None
+            else 0.0
+        )
         production = max(
             0.0,
             k_p1
             - k_p2 * plasma_glucose
             - k_p3 * delayed_insulin
-            - k_p4 * portal_insulin,
+            - k_p4 * portal_insulin
+            + fatty_acid_drive,
         )
 
         extraction_fraction = -m_5 * secretion + m_6

@@ -13,7 +13,11 @@ from __future__ import annotations
 from backend.organs.respiratory import CITATION as RESPIRATORY_CITATION
 from backend.pharmacology.intervention import METFORMIN_PD_COMPONENT
 from backend.registry.coverage import CoverageEntry, EvidenceTier
-from backend.simulation.standards import control_reference, endocrine_reference
+from backend.simulation.standards import (
+    control_reference,
+    endocrine_reference,
+    metabolic_reference,
+)
 
 __all__ = ["REGISTRY", "entry_for"]
 
@@ -61,6 +65,38 @@ def _guyton() -> str:
     return (
         f"{one.citation} BioModels {every} (all {one.curation_status}), "
         f"PMID {one.pubmed}."
+    )
+
+
+def _metabolic(key: str) -> str:
+    """The pinned citation for one WP-09 deposit, with its curation bound."""
+    entry = metabolic_reference.deposit(key)
+    return f"{entry.citation} BioModels {entry.model_id} ({entry.curation_status})."
+
+
+def _metabolic_set() -> str:
+    """Every WP-09 deposit by id, so no pinned file sits unclaimed.
+
+    Read from the manifest rather than retyped, and carrying the curation
+    split because six of the nine are CURATED and the three that are not
+    are the three EVA leans on hardest.
+    """
+    curated = sorted(
+        metabolic_reference.deposit(key).model_id
+        for key in metabolic_reference.DEPOSITS
+        if metabolic_reference.deposit(key).is_curated
+    )
+    rest = sorted(
+        metabolic_reference.deposit(key).model_id
+        for key in metabolic_reference.DEPOSITS
+        if not metabolic_reference.deposit(key).is_curated
+    )
+    return (
+        "BioModels "
+        + ", ".join(curated)
+        + " (CURATED) and "
+        + ", ".join(rest)
+        + " (NON_CURATED)."
     )
 
 
@@ -376,10 +412,149 @@ REGISTRY: list[CoverageEntry] = [
     ),
     _absent("immune", "No innate or adaptive immunity, and no inflammation."),
     _absent("musculoskeletal", "No muscle mechanics, bone or exercise response."),
+    CoverageEntry(
+        component="adipose tissue",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_metabolic("glucose_nefa"),
+        notes=(
+            "The absence WP-09 was asked to close. This registry used to say "
+            "of adipose: 'No adipose tissue as a compartment. Fat's "
+            "contribution appears only inside lumped peripheral glucose "
+            "uptake.' It is now an organ with six states of its own -- a "
+            "three-stage insulin delay chain, a second slower insulin state, "
+            "the plasma non-esterified fatty-acid pool with insulin-dependent "
+            "and insulin-independent clearance and basal lipolysis, and the "
+            "delayed fatty-acid signal through which the pool acts on the "
+            "rest of the body. The equations are compiled from the pinned "
+            "deposit and reproduce it exactly: bit-for-bit, on every one of "
+            "sixty points across a seven-hour postprandial window, against "
+            "roadrunner. The pool starts at 410 in the file's units, a "
+            "fasting plasma NEFA in micromoles per litre, falls to a nadir "
+            "as insulin suppresses lipolysis, and rebounds as insulin does. "
+            "BOUNDS: NON_CURATED, and the deposit declares no unit for any "
+            "quantity, so what is reproduced is the file. The fatty-acid "
+            "pool is a module state and not an EVA pool, because the liver "
+            "and periphery read the delayed signal rather than the pool, and "
+            "a delay is a signal and not a compartment."
+        ),
+        modules=["adipose_tissue"],
+    ),
+    CoverageEntry(
+        component="adipose tissue coupled to hepatic and muscular metabolism",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_metabolic("glucose_nefa"),
+        notes=(
+            "WP-09's named priority, and both arms are in the reference "
+            "rather than invented here. Endogenous glucose production takes "
+            "the delayed fatty-acid signal additively with gain "
+            "`parameter_3`, so a fatty-acid load raises hepatic glucose "
+            "output; the maximal insulin-dependent uptake rate divides its "
+            "remote-insulin term by the same signal scaled by `parameter_4`, "
+            "so a load lowers the ceiling on glucose disposal. Both gains "
+            "are read from the deposit at assembly time and neither is "
+            "retyped. That the coupled system assembles is itself the "
+            "structural claim: adipose reads plasma insulin as a pool and "
+            "publishes the signal the liver and periphery consume, so the "
+            "loop closes through the blood and not through the signal graph, "
+            "which the engine requires to be acyclic. Eight modules, "
+            "eighteen states -- the same eighteen the deposit carries. "
+            "Wiring it in changes the glucose trajectory in the direction "
+            "the physiology predicts: while the pool is suppressed, disposal "
+            "improves and glucose runs below the uncoupled model; once it "
+            "rebounds, glucose runs above it."
+        ),
+        modules=["adipose_tissue", "liver", "periphery"],
+    ),
+    CoverageEntry(
+        component="metabolism beyond glucose (nine pinned deposits)",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_metabolic_set(),
+        notes=(
+            "WP-09's reference set, covering seven of its ten named areas: "
+            "lipid metabolism and adipose (Sips 2015), energy expenditure "
+            "with fat and lean mass (Chow and Hall 2008), meal composition "
+            "(E-DES 1.0), adipose at the cellular scale in a normal and a "
+            "diabetic variant (Brannmark 2013), glycogen synthesis and "
+            "degradation (Bulik 2016), fatty-acid oxidation (van Eunen "
+            "2013), integrated glucose and lipid dynamics (Rozendaal 2018) "
+            "and whole-body energy pools (Sengupta 2015). Every one parses, "
+            "loads, integrates and has a derivative for every state it "
+            "declares, and all nine verify against their manifest digests. "
+            "Six of the nine are CURATED, which is a better provenance than "
+            "WP-08's set, where BioModels had certified nothing. Two "
+            "conventions had to be established against the files rather than "
+            "assumed: a reaction network answers a named derivative "
+            "selection, while a rate-rule deposit holds its states as "
+            "boundary species and answers that selection with a column "
+            "literally named ERROR, so those go through `getRatesOfChange` "
+            "paired with `getRateRuleSymbols` -- an ordering checked against "
+            "central differences of each deposit's own trajectory."
+        ),
+    ),
     _absent(
-        "adipose",
-        "No adipose tissue as a compartment. Fat's contribution appears only "
-        "inside lumped peripheral glucose uptake.",
+        "six of the nine deposits as EVA organs",
+        "Pinned, verified and reproduced as references, but not partitioned "
+        "into organs: Brannmark 2013's adipocyte signalling, Bulik 2016's "
+        "glycogen, van Eunen 2013's fatty-acid oxidation, Rozendaal 2018's "
+        "lipid-glucose integration and Sengupta 2015's energy pools. These "
+        "are reaction networks of 23 to 240 species, and a network is not "
+        "partitioned the way a rate-rule model is -- the calcium network of "
+        "WP-07 is carried as a reference for the same reason. What is "
+        "claimed for them is that each loads, integrates and reproduces its "
+        "own derivatives; what is not claimed is an organ. Chow and Hall "
+        "2008 is a rate-rule deposit and could be partitioned, and is not "
+        "yet: energy expenditure has no consumer in EVA until body mass "
+        "feeds back into a metabolic rate, which nothing here does.",
+    ),
+    _absent(
+        "a quantitative reproduction of Sips 2015 end to end",
+        "The coupled system is structurally faithful and numerically mixed, "
+        "and this is the entry that keeps that from passing for a result. "
+        "Ten of Sips's twelve glucose rate rules are byte-identical to Dalla "
+        "Man 2007 and the other two gain clamps, but at least twenty-two "
+        "shared parameters were refit, several by orders of magnitude: "
+        "k_abs from 0.057 to 16.75, k_p3 from 0.009 to 1.6e-11, part from "
+        "0.2 to 0. EVA's glucose organs carry Dalla Man's values, because "
+        "Reference Experiment 001 pins them to that model at 1.7e-09, while "
+        "adipose carries Sips's. So the coupled assembly runs the mechanism "
+        "of Sips on the numbers of Dalla Man. Reproducing Sips would need "
+        "its refit glucose parameters as a second parameter set, deliberately "
+        "chosen rather than blended, and that is not built.",
+    ),
+    _absent(
+        "ketone metabolism",
+        "No ketone bodies, no ketogenesis, no beta-hydroxybutyrate. "
+        "BioModels searches for all four of those terms return one match "
+        "between them, Karlstaedt 2012 CardioNet, which is a genome-scale "
+        "cardiac reconstruction and not a kinetic model of ketone turnover. "
+        "Chow and Hall 2008 carries a ketone term inside its energy balance, "
+        "but as a fraction of fat oxidation rather than a pool with its own "
+        "kinetics.",
+    ),
+    _absent(
+        "gut hormones and the incretin effect",
+        "No GLP-1, no GIP, no enteroendocrine secretion. Searches for "
+        "'GLP-1', 'glucagon-like peptide' and 'incretin GLP-1' return no "
+        "models at all. The incretin effect reaches EVA only as whatever of "
+        "it is already fitted into the Dalla Man secretion parameters, which "
+        "is not separable from them.",
+    ),
+    _absent(
+        "whole-body protein and amino-acid turnover",
+        "No protein synthesis or breakdown, no amino-acid pools, no "
+        "nitrogen balance. Searches for 'protein turnover', 'amino acid "
+        "metabolism' and 'muscle protein synthesis' return a rat vitamin-A "
+        "model, microbial and yeast genome-scale networks, and "
+        "intracellular kinase cascades. Chow and Hall 2008 divides body mass "
+        "into fat and lean and so carries lean-mass change, but a lean mass "
+        "is not a protein balance.",
+    ),
+    _absent(
+        "leptin and adipose endocrine signalling",
+        "A BioModels search for 'leptin' returns no models. The adipocyte "
+        "deposits pinned here carry insulin signalling into the fat cell, "
+        "not adipokine secretion out of it, so adipose tissue in EVA is a "
+        "metabolic organ and not yet an endocrine one.",
     ),
     _absent("lymphatic", "No lymphatic transport or drainage."),
     _absent("reproductive", "No reproductive endocrinology or pregnancy."),

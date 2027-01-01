@@ -1,0 +1,18 @@
+deposit,biomodels_id,curation_status,kind,reference_symbol,reference_name,eva_organ,eva_state_or_signal
+glucose_nefa,MODEL1806080001,NON_CURATED,rate,species_1,I_d4,adipose_tissue,adipose_tissue.species_1
+glucose_nefa,MODEL1806080001,NON_CURATED,rate,species_2,I_d5,adipose_tissue,adipose_tissue.species_2
+glucose_nefa,MODEL1806080001,NON_CURATED,rate,species_3,I_d6,adipose_tissue,adipose_tissue.species_3
+glucose_nefa,MODEL1806080001,NON_CURATED,rate,species_4,NEFA,adipose_tissue,adipose_tissue.species_4
+glucose_nefa,MODEL1806080001,NON_CURATED,rate,species_5,N_d1,adipose_tissue,nefa_delayed_signal
+glucose_nefa,MODEL1806080001,NON_CURATED,rate,species_6,I_d7,adipose_tissue,adipose_tissue.species_6
+glucose_nefa,MODEL1806080001,NON_CURATED,assignment,I,I,adipose_tissue,internal to the organ
+glucose_nefa,MODEL1806080001,NON_CURATED,assignment,parameter_20,parameter_20,adipose_tissue,internal to the organ
+glucose_nefa,MODEL1806080001,NON_CURATED,assignment,parameter_22,parameter_22,adipose_tissue,internal to the organ
+glucose_nefa,MODEL1806080001,NON_CURATED,assignment,parameter_23,parameter_23,adipose_tissue,internal to the organ
+glucose_nefa,MODEL1806080001,NON_CURATED,assignment,parameter_24,parameter_24,adipose_tissue,internal to the organ
+glucose_nefa,MODEL1806080001,NON_CURATED,assignment,parameter_25,parameter_25,adipose_tissue,internal to the organ
+glucose_nefa,MODEL1806080001,NON_CURATED,assignment,parameter_26,parameter_26,adipose_tissue,internal to the organ
+glucose_nefa,MODEL1806080001,NON_CURATED,assignment,parameter_27,parameter_27,adipose_tissue,internal to the organ
+glucose_nefa,MODEL1806080001,NON_CURATED,assignment,parameter_28,parameter_28,adipose_tissue,internal to the organ
+glucose_nefa,MODEL1806080001,NON_CURATED,coupling,EGP,reads the delayed fatty-acid signal,liver,nefa_delayed_signal
+glucose_nefa,MODEL1806080001,NON_CURATED,coupling,V_mmax,reads the delayed fatty-acid signal,periphery,nefa_delayed_signal

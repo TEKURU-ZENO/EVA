@@ -108,7 +108,23 @@ class Periphery(OrganSimulator):
         """
         return EvidenceTier.REPRODUCED
 
-    def __init__(self) -> None:
+    def __init__(
+        self, nefa_signal: str | None = None, nefa_coefficient: float = 0.0
+    ) -> None:
+        """`nefa_signal`, if given, names the delayed fatty-acid signal.
+
+        Sips 2015 writes the maximal insulin-dependent uptake rate as
+        `(1 - part) * (V_m0 + parameter_4 * X / species_5)`: the remote
+        insulin term is *divided* by the fatty-acid signal, so a fatty-acid
+        load lowers the ceiling on glucose uptake. This is the
+        adipose-to-muscle arm WP-09 asks for, and it is optional so that
+        with it left out this organ is the published Dalla Man periphery.
+        """
+        self._nefa_signal = nefa_signal
+        self._nefa_coefficient = float(nefa_coefficient)
+        self.__post_init_baseline()
+
+    def __post_init_baseline(self) -> None:
         self._outputs: dict[str, float] = {
             "insulin_dependent_utilization": 0.0,
             "insulin_independent_utilization": 0.0,
@@ -124,10 +140,18 @@ class Periphery(OrganSimulator):
         return frozenset({"plasma_glucose", "tissue_glucose", "plasma_insulin"})
 
     def required_signals(self) -> frozenset[str]:
-        return frozenset({PLASMA_INSULIN_CONCENTRATION})
+        signals = {PLASMA_INSULIN_CONCENTRATION}
+        if self._nefa_signal is not None:
+            signals.add(self._nefa_signal)
+        return frozenset(signals)
 
     def required_signal_units(self) -> dict[str, str]:
-        return {PLASMA_INSULIN_CONCENTRATION: "pmol/L"}
+        units = {PLASMA_INSULIN_CONCENTRATION: "pmol/L"}
+        if self._nefa_signal is not None:
+            # Dimensionless because the deposit declares no unit for it and
+            # adipose tissue publishes it that way.
+            units[self._nefa_signal] = "dimensionless"
+        return units
 
     def initial_state(self) -> OrganState:
         """The remote insulin compartment starts empty, as published."""
@@ -157,7 +181,24 @@ class Periphery(OrganSimulator):
         insulin = signals[PLASMA_INSULIN_CONCENTRATION]
         remote_insulin = state.variables["X"]
 
-        maximum_rate = max(0.0, (1 - part) * (v_m0 + v_mx * remote_insulin))
+        if self._nefa_signal is not None:
+            # Sips 2015 divides the remote-insulin term by the delayed
+            # fatty-acid signal, so a fatty-acid load lowers the ceiling on
+            # insulin-dependent uptake. A zero signal would make that term
+            # infinite, which is a state the reference never reaches and
+            # this organ refuses rather than returns.
+            fatty_acid_signal = signals[self._nefa_signal]
+            if fatty_acid_signal <= 0.0:
+                raise ValueError(
+                    f"{self.name}: the delayed fatty-acid signal is "
+                    f"{fatty_acid_signal}, and the published uptake ceiling "
+                    f"divides by it. Sips 2015 holds it strictly positive, "
+                    f"so this is refused rather than returned as infinite."
+                )
+            insulin_term = self._nefa_coefficient * remote_insulin / fatty_acid_signal
+        else:
+            insulin_term = v_mx * remote_insulin
+        maximum_rate = max(0.0, (1 - part) * (v_m0 + insulin_term))
         insulin_dependent = maximum_rate * tissue_glucose / (k_m0 + tissue_glucose)
 
         self._outputs = {
