@@ -25,8 +25,17 @@ from backend.digital_human.state.schema import OrganState
 
 __all__ = ["EventEffect", "StateEvent"]
 
-#: `(t, pools, state) -> value`. The event is where this crosses zero.
-EventTrigger = Callable[[float, Mapping[str, float], OrganState], float]
+#: `(t, pools, state, signals) -> value`. The event is where this crosses zero.
+#:
+#: `signals` holds the signals this module declared it requires, plus the ones
+#: it publishes itself, evaluated at the probed instant. It is there because
+#: the cardiovascular reference's crossings are between *pressures*, and a
+#: pressure in that model is an assignment rule owned by a compartment, not a
+#: state variable. A trigger restricted to pools would have to recompute
+#: another module's equation to find its own event.
+EventTrigger = Callable[
+    [float, Mapping[str, float], OrganState, Mapping[str, float]], float
+]
 
 
 @dataclass(frozen=True)
@@ -49,6 +58,14 @@ class StateEvent:
     note: str
     direction: float = 0.0
     terminal: bool = False
+    #: The identifier of the published event this reproduces, where it
+    #: reproduces one. Declared rather than inferred: a reference's events
+    #: are often named by position and two of the cardiovascular reference's
+    #: share a trigger exactly, so matching them by trigger shape would be
+    #: guesswork, and an event silently dropped from a partition changes a
+    #: trajectory without failing anything that names it. Empty for an event
+    #: EVA defines itself.
+    reproduces: str = ""
 
     def __post_init__(self) -> None:
         if not self.name:
@@ -62,6 +79,15 @@ class StateEvent:
             raise ValueError(
                 f"event {self.name!r}: direction must be -1, 0 or +1, "
                 f"got {self.direction}"
+            )
+        if self.terminal and self.direction == 0.0:
+            raise ValueError(
+                f"event {self.name!r} is terminal and declares no direction. "
+                f"A terminal event is disarmed when it fires and re-arms when "
+                f"its trigger has become false again, and the direction is "
+                f"what says which side of zero false is. Without it an event "
+                f"whose effect does not clear its own trigger re-fires at the "
+                f"same instant for ever."
             )
 
 

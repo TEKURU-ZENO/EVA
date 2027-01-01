@@ -1,0 +1,999 @@
+{
+  "source": "https://gitlab.sirius-web.org/virtual-patient/blood-pressure-regulation.git",
+  "commit": "8bc280307a715d4ca767c676c66430cdfa30672a",
+  "citation": "Kutumova E, Kiselev I, Sharipov R, Lifshits G, Kolpakov F. Thoroughly Calibrated Modular Agent-Based Model of the Human Cardiovascular and Renal Systems for Blood Pressure Regulation in Health and Disease. Front Physiol. 2021;12:746300. doi:10.3389/fphys.2021.746300",
+  "licence": "No licence file is present in the repository, so its files are not redistributed here. The formulas recorded below are the published model equations (Supplementary Appendix Table A2 of the cited paper, CC-BY) and are attributed to it.",
+  "why_this_source": "BioModels MODEL2202160001 is an SBML export of this model and omits twenty-eight of its equations, leaving twenty-eight variables declared and never ruled. This repository has them.",
+  "notation": {
+    "log": "base ten",
+    "ln": "natural",
+    "^": "exponentiation",
+    "piecewise": "piecewise(condition => value; ...; default) -- the condition comes first"
+  },
+  "diagram_checksums": {
+    "Aldosterone": "c79f45b6ccaf5d832a71334ede36f9c3caae9f9e2e0fa0c6a6288f807e1c478f",
+    "Angiotensin": "609a9dc7a5ea036c57af87a90048f2a3354711b8665840765211a0a29a17c900",
+    "Body fluids": "4bf6101ed45eb2c8863964d629fee66480c73c2d2765a2b7a2897bed4c7c2718",
+    "Coordination of LV and RV systolic time intervals": "7baeaa1d0c0d19625da8e3d6c7d376c0286f2b5eec478edd10489822c5538db7",
+    "CVS model": "1e295767c36898f8394802b715a7b77da6e54a9db7c0173b490ef1e9eadb0f41",
+    "CVS model flat": "358c8b02627d454fea873fff7f7fe5c6864d17195e4ac4e2c2e1dcff2cd4185a",
+    "Diuresis": "9476b8a1b8788692d0cf0276fe6d849cac09906f2896be004f494268b4b4038b",
+    "Glomerular filtration": "929f2e48f7d8ff51e9a0f986811b1f2997c2609c5a68e6c84146e152e76443a1",
+    "Hormonal system": "1ba15c5f3dfaebde8818bf991b6eaa95acd2fa3b558cf854ddc353c87614e9e7",
+    "Left ventricle": "3e37f95670d219bcf8a4780eee4a7f9d413d8e75790c38adc2594b7b743bc01c",
+    "Nervous system": "abd6b708ae1964704d0eb430ab3920471d1923581ac55510bcc9267cf01660c8",
+    "Neurohumoral control": "596dcbffc12e767cc1cbfe3a6ce30c848dc343f256f6154e5745bd7ab47b280e",
+    "Pulmonary arteries": "4d630f1a195efd0c228ba5391c4ce6b205d55a481d8cb79acaa62067c56e6874",
+    "Pulmonary microvessels": "092a71ca8de86eac5b8f6ec6a41f83affbe0f1daec827dcabfbdc590e2cf6460",
+    "Pulmonary veins": "afce7e2169dd91ef63b04b534ec384e230858b6feb2a32df58a18e884c3affb6",
+    "Renin": "7e99a006b5cdefbbee2013dd7a508d789d049c9968622ff43ba2a144c93928ed",
+    "Right ventricle": "67b598afe59a5cb7cdabd71d129b2d7e07d242b6521bcd21f27034eb110371d3",
+    "Sodium": "13d2cb58a0a2f5811d8d2ab1fe9b85263511a147f5ab930a6c771ecfe56cac6c",
+    "Systemic arteries": "fe6792b587ac44a75948fbc9e3030c3cc0d13624b4a0d7ded19825d6392831c2",
+    "Systemic microvessels": "59fcfad7046a30f79f7e4cb00e05137f5991dd50522d68dce24483ab93c0987e",
+    "Systemic veins": "c6a902d4ad3e5274fcf5530e456e93e59bed13a6657aa5718cd1d916e864fa3a",
+    "Tissue metabolism": "49deebfa4a7aa84e7d8db83d4b903f688d2616521d5f16dbd0fad8621add082e"
+  },
+  "equation_count": 137,
+  "equations": [
+    {
+      "module": "Aldosterone",
+      "variable": "C_al",
+      "kind": "scalar",
+      "formula": "C_al_norm*N_al",
+      "source_file": "Aldosterone"
+    },
+    {
+      "module": "Aldosterone",
+      "variable": "N_al",
+      "kind": "rate",
+      "formula": "(N_als - N_al)/T_al",
+      "source_file": "Aldosterone"
+    },
+    {
+      "module": "Aldosterone",
+      "variable": "N_als",
+      "kind": "scalar",
+      "formula": "ksi_k_sod*ksi_map*ksi_at",
+      "source_file": "Aldosterone"
+    },
+    {
+      "module": "Aldosterone",
+      "variable": "ksi_at",
+      "kind": "scalar",
+      "formula": "0.4 + 2.4/(1 + exp(2.82 - 1.5*log(AT1_ANGII)/0.8))",
+      "source_file": "Aldosterone"
+    },
+    {
+      "module": "Aldosterone",
+      "variable": "ksi_k_sod",
+      "kind": "scalar",
+      "formula": "2^(C_K - 4.5)",
+      "source_file": "Aldosterone"
+    },
+    {
+      "module": "Angiotensin",
+      "variable": "ANG17",
+      "kind": "rate",
+      "formula": "c_nep*ANGI + c_ACE2*ANGII - ln(2)/h_ANG17*ANG17",
+      "source_file": "Angiotensin"
+    },
+    {
+      "module": "Angiotensin",
+      "variable": "ANGI",
+      "kind": "rate",
+      "formula": "PRA - (c_ACE + c_chym + c_nep)*ANGI - ln(2)/h_ANGI*ANGI",
+      "source_file": "Angiotensin"
+    },
+    {
+      "module": "Angiotensin",
+      "variable": "ANGII",
+      "kind": "rate",
+      "formula": "(c_ACE + c_chym)*ANGI - (c_ACE2 + c_ANGII_ANGIV + c_AT1 + c_AT2)*ANGII - ln(2)/h_ANGII*ANGII",
+      "source_file": "Angiotensin"
+    },
+    {
+      "module": "Angiotensin",
+      "variable": "ANGIV",
+      "kind": "rate",
+      "formula": "c_ANGII_ANGIV*ANGII - ln(2)/h_ANGIV*ANGIV",
+      "source_file": "Angiotensin"
+    },
+    {
+      "module": "Angiotensin",
+      "variable": "AT1_ANGII",
+      "kind": "rate",
+      "formula": "c_AT1*ANGII - ln(2)/h_AT1*AT1_ANGII",
+      "source_file": "Angiotensin"
+    },
+    {
+      "module": "Angiotensin",
+      "variable": "AT2_ANGII",
+      "kind": "rate",
+      "formula": "c_AT2*ANGII - ln(2)/h_AT2*AT2_ANGII",
+      "source_file": "Angiotensin"
+    },
+    {
+      "module": "Angiotensin",
+      "variable": "PRA",
+      "kind": "scalar",
+      "formula": "PRC*X_PRC_PRA",
+      "source_file": "Angiotensin"
+    },
+    {
+      "module": "Body_fluids",
+      "variable": "Fi_win",
+      "kind": "scalar",
+      "formula": "Fi_win_norm*(0.25 + 1.5/(1 + exp(2 - 2*C_adh/C_adh_norm)))",
+      "source_file": "Body fluids"
+    },
+    {
+      "module": "Body_fluids",
+      "variable": "TBW",
+      "kind": "rate",
+      "formula": "Fi_win - Fi_u",
+      "source_file": "Body fluids"
+    },
+    {
+      "module": "Body_fluids",
+      "variable": "V",
+      "kind": "scalar",
+      "formula": "111.5*TBW + 650",
+      "source_file": "Body fluids"
+    },
+    {
+      "module": "Body_fluids",
+      "variable": "V_ecf",
+      "kind": "scalar",
+      "formula": "0.37*TBW + 2.7",
+      "source_file": "Body fluids"
+    },
+    {
+      "module": "Coordination_of_LV_and_RV_systolic_time_intervals",
+      "variable": "Systole",
+      "kind": "scalar",
+      "formula": "piecewise( (Systole_L == 0) && (Systole_R == 0) => 0; 1 )",
+      "source_file": "Coordination of LV and RV systolic time intervals"
+    },
+    {
+      "module": "Diuresis",
+      "variable": "Fi_t_wreab",
+      "kind": "scalar",
+      "formula": "eta_pt_sodreab*GFR + (1 - eta_pt_sodreab)*GFR*mu_adh",
+      "source_file": "Diuresis"
+    },
+    {
+      "module": "Diuresis",
+      "variable": "Fi_u",
+      "kind": "scalar",
+      "formula": "GFR - Fi_t_wreab",
+      "source_file": "Diuresis"
+    },
+    {
+      "module": "Diuresis",
+      "variable": "mu_adh",
+      "kind": "scalar",
+      "formula": "piecewise( C_adh <= 0.765 => 0.0; (C_adh > 0.765) && (C_adh <= 3.0) => 0.383*C_adh - 0.293; (C_adh > 3.0) && (C_adh <= 5.0) => -0.0383*C_adh^2 + 0.364*C_adh + 0.109; C_adh > 5.0 => 0.0012*C_adh + 0.9653 )",
+      "source_file": "Diuresis"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "C_M",
+      "kind": "scalar",
+      "formula": "0.1*TP/FF*ln(1/(1 - FF))",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "FF",
+      "kind": "scalar",
+      "formula": "GFR/RPF",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "GFR",
+      "kind": "scalar",
+      "formula": "K_FG*(P_gh - P_B - P_go)",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "K_FG",
+      "kind": "scalar",
+      "formula": "K_FG_0*(sl_KFG*(AT1_ANGII_norm/AT1_ANGII)+1-sl_KFG)",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "P_gh",
+      "kind": "scalar",
+      "formula": "MAP - RBF*R_a",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "P_go",
+      "kind": "rate",
+      "formula": "5*(C_M - 2) - P_go",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "Psi_AT1_aa",
+      "kind": "scalar",
+      "formula": "A_AT1_aa + B_AT1_aa*AT1_ANGII - C_AT1_aa/AT1_ANGII",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "Psi_AT1_ea",
+      "kind": "scalar",
+      "formula": "A_AT1_ea + B_AT1_ea*AT1_ANGII - C_AT1_ea/AT1_ANGII",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "Psi_AT1_preglom",
+      "kind": "scalar",
+      "formula": "A_AT1_preglom + B_AT1_preglom*AT1_ANGII - C_AT1_preglom/AT1_ANGII",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "RBF",
+      "kind": "scalar",
+      "formula": "(MAP - P_v + K_FG*R_e*(MAP - P_B - P_go))/(R_a + R_e + R_v + K_FG*R_e*R_a)",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "RPF",
+      "kind": "scalar",
+      "formula": "RBF*(1 - Hct/100)",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "RVR",
+      "kind": "scalar",
+      "formula": "R_a + (RBF - GFR)/RBF*R_e + R_v",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "R_a",
+      "kind": "scalar",
+      "formula": "R_aa/N_nephrons + R_preglom",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "R_a_dyne",
+      "kind": "scalar",
+      "formula": "79.68*R_a",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "R_aa",
+      "kind": "scalar",
+      "formula": "R_aa_0*beta_rsna*sigma_tgf*sigma_myo*Psi_AT1_aa",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "R_aa_0",
+      "kind": "scalar",
+      "formula": "1.25E8*128*Vis*L_aa/(pi*d_aa^4)",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "R_e",
+      "kind": "scalar",
+      "formula": "R_ea/N_nephrons",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "R_e_dyne",
+      "kind": "scalar",
+      "formula": "79.68*R_e",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "R_ea",
+      "kind": "scalar",
+      "formula": "R_ea_0*Psi_AT1_ea",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "R_ea_0",
+      "kind": "scalar",
+      "formula": "1.25E8*128*Vis*L_ea/(pi*d_ea^4)",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "R_preglom",
+      "kind": "scalar",
+      "formula": "R_preglom_0*beta_rsna*sigma_myo*Psi_AT1_preglom",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "Vis",
+      "kind": "scalar",
+      "formula": "1.23*(1 - Hct/99)^(-1.7 - 9.86*exp(-0.0607*Hct))",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "beta_rsna",
+      "kind": "scalar",
+      "formula": "1.5*(RSNA - 1) + 1",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "sigma_myo",
+      "kind": "rate",
+      "formula": "sl_Pgh*(P_gh/P_gh_norm) + 1 - sl_Pgh - sigma_myo",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Glomerular_filtration",
+      "variable": "sigma_tgf",
+      "kind": "rate",
+      "formula": "0.3408 + 3.449/(3.88 + exp((Fi_md_sod - 3.859)/(-0.9617))) - sigma_tgf",
+      "source_file": "Glomerular filtration"
+    },
+    {
+      "module": "Hormonal_system",
+      "variable": "C_adh",
+      "kind": "scalar",
+      "formula": "max(0, 0.23*(osmolality - 271))",
+      "source_file": "Hormonal system"
+    },
+    {
+      "module": "Hormonal_system",
+      "variable": "C_anp",
+      "kind": "scalar",
+      "formula": "C_anp_norm*(7.427 - 6.554/(1 + exp(P_ra - 3.762)))",
+      "source_file": "Hormonal system"
+    },
+    {
+      "module": "Hormonal_system",
+      "variable": "osmolality",
+      "kind": "scalar",
+      "formula": "1.86*C_sod + glucose + urea + 9",
+      "source_file": "Hormonal system"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "CO",
+      "kind": "scalar",
+      "formula": "SV*Heart_Rate/1000",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "Cycle_Time",
+      "kind": "rate",
+      "formula": "1",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "DTS_L",
+      "kind": "scalar",
+      "formula": "Systole_L - Systole_L_Exp",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "EF",
+      "kind": "scalar",
+      "formula": "SV/V_HL_KD*100",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "F_HLAL",
+      "kind": "scalar",
+      "formula": "valve(P_HL, P_AL, K_HLAL, mass_conductivity(Y_HLAL, m))",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "F_VRHL",
+      "kind": "scalar",
+      "formula": "valve(P_VR, P_HL, K_VRHL, Y_VRHL)",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "Heart_Rate",
+      "kind": "scalar",
+      "formula": "60/Cycle_Length",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "K_L",
+      "kind": "scalar",
+      "formula": "K_L0 + 0.25*nH*(sigm(20*(K_L0 - 0.4)) - sigm(20*(K_L0 - 0.7)))",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "LA_PULSE",
+      "kind": "scalar",
+      "formula": "atrium_pulse(Cycle_Length, Systole_Length_L, P_AL, Cycle_Time)",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "MAP",
+      "kind": "scalar",
+      "formula": "(P_S+ 2*P_D)/3",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "P_HL",
+      "kind": "scalar",
+      "formula": "(Systole - Systole_L)*P_AL + (1 - Systole)*P_HL_D + P_HL_S*Systole_L",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "P_HL_D",
+      "kind": "scalar",
+      "formula": "mass_elasticity(G_HL, m)*(V_HL - w_HL)",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "P_HL_S",
+      "kind": "rate",
+      "formula": "A_5*DTS_L",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "Systole_L_Exp",
+      "kind": "scalar",
+      "formula": "piecewise( Cycle_Time >= Systole_Length_L_Exp => 0; 1 )",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "TPR",
+      "kind": "scalar",
+      "formula": "MAP/CO",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "V_HL",
+      "kind": "rate",
+      "formula": "F_VRHL - F_HLAL",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Left_ventricle",
+      "variable": "Y_VRHL",
+      "kind": "scalar",
+      "formula": "mass_conductivity(Y_VRHL0 + A_16*P_VR, m)",
+      "source_file": "Left ventricle"
+    },
+    {
+      "module": "Nervous_system",
+      "variable": "P_ra",
+      "kind": "scalar",
+      "formula": "0.2787*exp(0.2281*CO)",
+      "source_file": "Nervous system"
+    },
+    {
+      "module": "Nervous_system",
+      "variable": "RSNA",
+      "kind": "scalar",
+      "formula": "N_rsna*alpha_map*alpha_rap",
+      "source_file": "Nervous system"
+    },
+    {
+      "module": "Nervous_system",
+      "variable": "alpha_map",
+      "kind": "scalar",
+      "formula": "0.5 + 1.1/(1 + exp((MAP - 100)/15))",
+      "source_file": "Nervous system"
+    },
+    {
+      "module": "Nervous_system",
+      "variable": "alpha_rap",
+      "kind": "scalar",
+      "formula": "1 - 0.008*P_ra",
+      "source_file": "Nervous system"
+    },
+    {
+      "module": "Neurohumoral_control",
+      "variable": "H",
+      "kind": "rate",
+      "formula": "A_12*(3.2*min(r_plus(2, 18, nSum, 0), 1) - H)",
+      "source_file": "Neurohumoral control"
+    },
+    {
+      "module": "Neurohumoral_control",
+      "variable": "nB",
+      "kind": "scalar",
+      "formula": "min(r_minus(0.07, 30, P_AL, 50*psi_AT1_Baro), 1)",
+      "source_file": "Neurohumoral control"
+    },
+    {
+      "module": "Neurohumoral_control",
+      "variable": "nD",
+      "kind": "scalar",
+      "formula": "min(r_plus(0.1, 10, DO_2, 0), 1)",
+      "source_file": "Neurohumoral control"
+    },
+    {
+      "module": "Neurohumoral_control",
+      "variable": "nH",
+      "kind": "scalar",
+      "formula": "piecewise( H < 0 => 0; (1 - exp(-3*H))/(1 + 100*exp(-3*H)) )",
+      "source_file": "Neurohumoral control"
+    },
+    {
+      "module": "Neurohumoral_control",
+      "variable": "nS",
+      "kind": "scalar",
+      "formula": "min(r_plus(10, 50, st*psi_AT1_Stress, 0), 1)",
+      "source_file": "Neurohumoral control"
+    },
+    {
+      "module": "Neurohumoral_control",
+      "variable": "nSum",
+      "kind": "scalar",
+      "formula": "Heart_Baro*nB + Heart_Stress*nS + Heart_Oxygen*nD + Heart_VO2*nV + Heart_Base",
+      "source_file": "Neurohumoral control"
+    },
+    {
+      "module": "Neurohumoral_control",
+      "variable": "nV",
+      "kind": "scalar",
+      "formula": "min(r_minus(30, 30, VO_2, 0), 1)",
+      "source_file": "Neurohumoral control"
+    },
+    {
+      "module": "Neurohumoral_control",
+      "variable": "psi_AT1_Baro",
+      "kind": "scalar",
+      "formula": "sl_baro*(AT1_ANGII/AT1_ANGII_norm) + 1 - sl_baro",
+      "source_file": "Neurohumoral control"
+    },
+    {
+      "module": "Neurohumoral_control",
+      "variable": "psi_AT1_Stress",
+      "kind": "scalar",
+      "formula": "sl_stress*(AT1_ANGII/AT1_ANGII_norm) + 1 - sl_stress",
+      "source_file": "Neurohumoral control"
+    },
+    {
+      "module": "Pulmonary_arteries",
+      "variable": "F_ARVR",
+      "kind": "scalar",
+      "formula": "Y_ARVR/(Vis/Vis_norm)*(P_AR - P_VR)",
+      "source_file": "Pulmonary arteries"
+    },
+    {
+      "module": "Pulmonary_arteries",
+      "variable": "G_AR",
+      "kind": "scalar",
+      "formula": "mass_elasticity(G_AR0 + A_19*H, m)",
+      "source_file": "Pulmonary arteries"
+    },
+    {
+      "module": "Pulmonary_arteries",
+      "variable": "P_AR",
+      "kind": "scalar",
+      "formula": "G_AR*(V_AR - w_AR)",
+      "source_file": "Pulmonary arteries"
+    },
+    {
+      "module": "Pulmonary_arteries",
+      "variable": "V_AR",
+      "kind": "rate",
+      "formula": "F_HRAR - F_ARVR",
+      "source_file": "Pulmonary arteries"
+    },
+    {
+      "module": "Pulmonary_arteries",
+      "variable": "w_AR",
+      "kind": "scalar",
+      "formula": "w_AR_nom - mass_volume(A_18, m)*H",
+      "source_file": "Pulmonary arteries"
+    },
+    {
+      "module": "Pulmonary_microvessels",
+      "variable": "Y_ARVR",
+      "kind": "scalar",
+      "formula": "mass_conductivity(Y_ARVR0 - A_13*H + A_14*DO_2, m)",
+      "source_file": "Pulmonary microvessels"
+    },
+    {
+      "module": "Pulmonary_veins",
+      "variable": "G_VR",
+      "kind": "scalar",
+      "formula": "mass_elasticity(G_VR0 + A_11*H, m)",
+      "source_file": "Pulmonary veins"
+    },
+    {
+      "module": "Pulmonary_veins",
+      "variable": "P_VR",
+      "kind": "scalar",
+      "formula": "P_0 + LA_PULSE + G_VR*(V_VR - w_VR)",
+      "source_file": "Pulmonary veins"
+    },
+    {
+      "module": "Pulmonary_veins",
+      "variable": "V_VR",
+      "kind": "rate",
+      "formula": "F_ARVR - F_VRHL",
+      "source_file": "Pulmonary veins"
+    },
+    {
+      "module": "Renin",
+      "variable": "PRC",
+      "kind": "rate",
+      "formula": "R_sec - ln(2)/h_renin*PRC",
+      "source_file": "Renin"
+    },
+    {
+      "module": "Renin",
+      "variable": "R_sec",
+      "kind": "scalar",
+      "formula": "ln(2)/h_renin*PRC_nom*v_MD_sod*v_RSNA*v_AT1_ANGII",
+      "source_file": "Renin"
+    },
+    {
+      "module": "Renin",
+      "variable": "v_AT1_ANGII",
+      "kind": "scalar",
+      "formula": "(AT1_ANGII_norm/AT1_ANGII)^slope_AT1_PRC",
+      "source_file": "Renin"
+    },
+    {
+      "module": "Renin",
+      "variable": "v_MD_sod",
+      "kind": "scalar",
+      "formula": "exp(-tau_MD_renin*(Fi_md_sod - Fi_md_sod_0))",
+      "source_file": "Renin"
+    },
+    {
+      "module": "Renin",
+      "variable": "v_RSNA",
+      "kind": "scalar",
+      "formula": "1.89 - 2.056/(1.358 + exp(RSNA - 0.8667))",
+      "source_file": "Renin"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "Cycle_Time",
+      "kind": "rate",
+      "formula": "1",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "DTS_R",
+      "kind": "scalar",
+      "formula": "Systole_R - Systole_R_Exp",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "F_HRAR",
+      "kind": "scalar",
+      "formula": "valve(P_HR, P_AR, K_HRAR, mass_conductivity(Y_HRAR, m))",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "F_VLHR",
+      "kind": "scalar",
+      "formula": "valve(P_VL, P_HR, K_VLHR, Y_VLHR)",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "K_R",
+      "kind": "scalar",
+      "formula": "K_R0 + 0.25*nH*(sigm(20*(K_R0 - 0.4)) - sigm(20*(K_R0 - 0.7)))",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "P_HR",
+      "kind": "scalar",
+      "formula": "Systole_R*P_HR_S + P_AR*(Systole - Systole_R) + (1 - Systole)*P_HR_D",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "P_HR_D",
+      "kind": "scalar",
+      "formula": "mass_elasticity(G_HR, m)*(V_HR - w_HR)",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "P_HR_S",
+      "kind": "rate",
+      "formula": "A_15*DTS_R",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "RA_PULSE",
+      "kind": "scalar",
+      "formula": "atrium_pulse(Cycle_Length, Systole_Length_R, P_AL, Cycle_Time)",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "Systole_R_Exp",
+      "kind": "scalar",
+      "formula": "piecewise( Cycle_Time >= Systole_Length_R_Exp => 0; 1 )",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "V_HR",
+      "kind": "rate",
+      "formula": "F_VLHR - F_HRAR",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Right_ventricle",
+      "variable": "Y_VLHR",
+      "kind": "scalar",
+      "formula": "mass_conductivity(Y_VLHR0 + P_VL*A_6 + RO_20*A_7 - P_HR_S*A_10, m)",
+      "source_file": "Right ventricle"
+    },
+    {
+      "module": "Sodium",
+      "variable": "C_sod",
+      "kind": "scalar",
+      "formula": "1.03*(M_sod - 410)/TBW - 0.29*glucose + 78.44",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "Fi_cd_sodreab",
+      "kind": "scalar",
+      "formula": "Fi_dt_sod*eta_cd_sodreab",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "Fi_dt_sod",
+      "kind": "scalar",
+      "formula": "Fi_md_sod - Fi_dt_sodreab",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "Fi_dt_sodreab",
+      "kind": "scalar",
+      "formula": "Fi_md_sod*eta_dt_sodreab",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "Fi_filsod",
+      "kind": "scalar",
+      "formula": "GFR*C_sod",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "Fi_md_sod",
+      "kind": "scalar",
+      "formula": "Fi_filsod - Fi_pt_sodreab",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "Fi_pt_sodreab",
+      "kind": "scalar",
+      "formula": "Fi_filsod*eta_pt_sodreab",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "Fi_u_sod",
+      "kind": "scalar",
+      "formula": "Fi_dt_sod - Fi_cd_sodreab",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "M_sod",
+      "kind": "rate",
+      "formula": "Fi_sodin - Fi_u_sod",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "eta_cd_sodreab",
+      "kind": "scalar",
+      "formula": "min(1, n_eta_cd*lambda_dt*lambda_anp)",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "eta_dt_sodreab",
+      "kind": "scalar",
+      "formula": "min(1, n_eps_dt*psi_al)",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "eta_pt_sodreab",
+      "kind": "scalar",
+      "formula": "min(1, n_eta_pt*gamma_filsod*gamma_at*gamma_rsna)",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "gamma_at",
+      "kind": "scalar",
+      "formula": "0.95 + 0.12/(1 + exp(2.6 - 1.8*log(AT1_ANGII)))",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "gamma_filsod",
+      "kind": "scalar",
+      "formula": "0.8 + 0.3/(1 + exp(Fi_filsod - 14)/138)",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "gamma_rsna",
+      "kind": "scalar",
+      "formula": "0.5 + 0.7/(1 + exp(1 - RSNA)/2.18)",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "lambda_anp",
+      "kind": "scalar",
+      "formula": "-0.1*C_anp/C_anp_norm + 1.1199",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "lambda_dt",
+      "kind": "scalar",
+      "formula": "0.82 + 0.39/(1 + exp((Fi_dt_sod - 1.6)/2))",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Sodium",
+      "variable": "psi_al",
+      "kind": "scalar",
+      "formula": "0.17 + 0.94/(1 + exp((0.48 - 1.2*log(C_al))/0.88))",
+      "source_file": "Sodium"
+    },
+    {
+      "module": "Systemic_arteries",
+      "variable": "F_ALVL",
+      "kind": "scalar",
+      "formula": "Y_ALVL/(Vis/Vis_norm)*(1/psi_AT1_ALVL)*(P_AL - P_VL)",
+      "source_file": "Systemic arteries"
+    },
+    {
+      "module": "Systemic_arteries",
+      "variable": "G_AL",
+      "kind": "scalar",
+      "formula": "mass_elasticity(G_AL0 + A_9*H, m)",
+      "source_file": "Systemic arteries"
+    },
+    {
+      "module": "Systemic_arteries",
+      "variable": "P_AL",
+      "kind": "scalar",
+      "formula": "G_AL*(V_AL - w_AL)",
+      "source_file": "Systemic arteries"
+    },
+    {
+      "module": "Systemic_arteries",
+      "variable": "V_AL",
+      "kind": "rate",
+      "formula": "F_HLAL - F_ALVL",
+      "source_file": "Systemic arteries"
+    },
+    {
+      "module": "Systemic_arteries",
+      "variable": "Vis",
+      "kind": "scalar",
+      "formula": "1.23*(1 - Hct/99)^(-1.7 - 9.86*exp(-0.0607*Hct))",
+      "source_file": "Systemic arteries"
+    },
+    {
+      "module": "Systemic_arteries",
+      "variable": "psi_AT1_ALVL",
+      "kind": "scalar",
+      "formula": "A_AT1_ALVL + B_AT1_ALVL*AT1_ANGII - C_AT1_ALVL/AT1_ANGII",
+      "source_file": "Systemic arteries"
+    },
+    {
+      "module": "Systemic_arteries",
+      "variable": "w_AL",
+      "kind": "scalar",
+      "formula": "w_AL_nom - mass_volume(A_8, m)*H",
+      "source_file": "Systemic arteries"
+    },
+    {
+      "module": "Systemic_microvessels",
+      "variable": "Y_ALVL",
+      "kind": "scalar",
+      "formula": "mass_conductivity(Y_ALVL0 - A_3*H + A_4*DO_2, m)",
+      "source_file": "Systemic microvessels"
+    },
+    {
+      "module": "Systemic_veins",
+      "variable": "G_VL",
+      "kind": "scalar",
+      "formula": "mass_elasticity(G_VL0 + A_11*H, m)",
+      "source_file": "Systemic veins"
+    },
+    {
+      "module": "Systemic_veins",
+      "variable": "P_VL",
+      "kind": "scalar",
+      "formula": "P_0 + RA_PULSE + G_VL*(V_VL - w_VL)",
+      "source_file": "Systemic veins"
+    },
+    {
+      "module": "Systemic_veins",
+      "variable": "V_VL",
+      "kind": "scalar",
+      "formula": "V - V_AL - V_AR - V_HL - V_HR - V_VR",
+      "source_file": "Systemic veins"
+    },
+    {
+      "module": "Tissue_metabolism",
+      "variable": "AO_2",
+      "kind": "scalar",
+      "formula": "He*C_H*SpO_2/1000",
+      "source_file": "Tissue metabolism"
+    },
+    {
+      "module": "Tissue_metabolism",
+      "variable": "DO_2",
+      "kind": "rate",
+      "formula": "sgn(DO_2, A_2*(RO_2 - gO_2))",
+      "source_file": "Tissue metabolism"
+    },
+    {
+      "module": "Tissue_metabolism",
+      "variable": "VO_2",
+      "kind": "rate",
+      "formula": "A_1*(gO_2 - RO_2)",
+      "source_file": "Tissue metabolism"
+    },
+    {
+      "module": "Tissue_metabolism",
+      "variable": "gO_2",
+      "kind": "scalar",
+      "formula": "F_ALVL*min(AO_2 - VO_2, 1)",
+      "source_file": "Tissue metabolism"
+    }
+  ]
+}

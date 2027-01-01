@@ -25,8 +25,6 @@ from backend.simulation.core.contracts import OrganSimulator
 #: Organ systems and scales the vision names and this slice does not build.
 #: Declared here, so the registry must satisfy the list rather than define it.
 EXPECTED_ABSENT = (
-    "cardiovascular",
-    "respiratory",
     "nervous",
     "immune",
     "musculoskeletal",
@@ -51,13 +49,88 @@ def test_registry_has_an_entry_at_each_populated_tier():
     assert EvidenceTier.NOT_IMPLEMENTED in tiers
 
 
-def test_reproduced_entry_cites_the_demonstration():
+def test_reproduced_entry_cites_a_model_pinned_on_disk():
+    """A reproduction claim must name a file whose bytes cannot drift.
+
+    Checked against the manifests rather than a literal identifier, so adding
+    a third reference does not require editing this test, and so a claim that
+    cites a model EVA does not actually pin fails here. Both pinned models
+    must also be claimed by something: a reference acquired and then never
+    reproduced is a gap worth failing on.
+    """
+    import json
+    from pathlib import Path
+
+    # A reference is identified by whatever pins its bytes. For the two
+    # BioModels files that is an accession; for the respiratory CellML
+    # library there is no accession at all, and the thing that fixes the
+    # bytes is the commit the modules were fetched at. Both are read from
+    # the manifests, so adding a reference does not mean editing this test.
+    pinned = {
+        json.loads(Path(path).read_text(encoding="utf-8"))["biomodels_id"]
+        for path in (
+            "models/published/manifest.json",
+            "models/published/cardiovascular/manifest.json",
+        )
+    }
+    respiratory = json.loads(
+        Path("models/published/respiratory/manifest.json").read_text(encoding="utf-8")
+    )
+    pinned.add(respiratory["library_commit"][:7])
+    # The three endocrine axes, each pinned as its own file under its own key.
+    endocrine = json.loads(
+        Path("models/published/endocrine/manifest.json").read_text(encoding="utf-8")
+    )
+    pinned |= {axis["model_id"] for axis in endocrine["axes"].values()}
     reproduced = [e for e in REGISTRY if e.tier is EvidenceTier.REPRODUCED]
 
     assert reproduced, "nothing claims to be reproduced"
+    cited: set[str] = set()
     for entry in reproduced:
         assert entry.citation, f"{entry.component} claims reproduction with no source"
-        assert "BIOMD0000000379" in entry.citation
+        named = {name for name in pinned if name in entry.citation}
+        assert named, (
+            f"{entry.component} cites {entry.citation!r}, which names none of "
+            f"the pinned models {sorted(pinned)}"
+        )
+        cited |= named
+
+    assert cited == pinned, f"pinned but unclaimed: {sorted(pinned - cited)}"
+
+
+def test_a_non_curated_reference_says_so_wherever_it_is_cited():
+    """BioModels curation is a claim about reproducing published figures.
+
+    MODEL2202160001 has not been through it, nor have two of the three
+    endocrine deposits, so every entry resting on one of those files has to
+    say so where a reader will see it -- in the citation, not in a manifest
+    they would have to go and find. Without this the registry would present
+    two reproduction claims as equally well attested when one rests on a
+    file nobody has checked against its paper.
+
+    The non-curated ids are read from the manifests rather than listed here,
+    so a reference that changes branch cannot leave a stale exemption behind.
+    """
+    import json
+    from pathlib import Path
+
+    endocrine = json.loads(
+        Path("models/published/endocrine/manifest.json").read_text(encoding="utf-8")
+    )
+    unchecked = {"MODEL2202160001"} | {
+        axis["model_id"]
+        for axis in endocrine["axes"].values()
+        if axis["curation_status"] != "CURATED"
+    }
+    assert len(unchecked) == 3, sorted(unchecked)
+
+    for entry in REGISTRY:
+        for identifier in unchecked:
+            if entry.citation and identifier in entry.citation:
+                assert "NON_CURATED" in entry.citation, (
+                    f"{entry.component} cites the non-curated {identifier} "
+                    f"without saying so: {entry.citation!r}"
+                )
 
 
 def test_unimplemented_organs_listed_explicitly():
@@ -70,6 +143,25 @@ def test_unimplemented_organs_listed_explicitly():
 
     missing = [name for name in EXPECTED_ABSENT if name not in absent]
     assert not missing, f"not declared absent: {missing}"
+    # "cardiovascular" left this list when the partition landed, and
+    # "respiratory" when gas exchange did. Anything else leaving it should be
+    # a deliberate edit here, not a side effect.
+    assert "cardiovascular" not in absent, (
+        "cardiovascular is declared absent again; if the partition was "
+        "removed, its registry entry and this test should say so together"
+    )
+    # Respiratory left the list when ventilation, gas exchange, transport
+    # and chemoreceptor control all landed. Two things it does not have must
+    # stay named: without them the entry reads as a whole respiratory system
+    # rather than one with its venous side and its oxygen sensing held fixed.
+    assert any("acid-base" in name for name in absent), (
+        "nothing declares acid-base balance absent; a model that carries "
+        "carbon dioxide invites the assumption that it computes pH"
+    )
+    assert any("carotid body" in name for name in absent), (
+        "nothing declares the carotid body absent; with its firing held at "
+        "nominal the system has no ventilatory response to hypoxia at all"
+    )
 
 
 def test_nothing_unimplemented_claims_a_citation():
@@ -190,6 +282,30 @@ def test_no_module_in_the_baseline_contradicts_the_registry():
     engine = build_baseline(BASELINE_CONFIG)
 
     assert conflicting_evidence(engine) == []
+
+
+def test_every_endocrine_module_an_entry_names_exists():
+    """A registry entry naming an organ that does not exist traces nothing.
+
+    `test_every_baseline_module_is_accounted_for` checks the other
+    direction, and only for the glucose baseline, so an endocrine entry
+    could name a renamed organ and nothing would notice.
+    """
+    from backend.organs.endocrine.system import integrated_modules
+
+    organs = set(integrated_modules())
+    endocrine_entries = [
+        entry
+        for entry in REGISTRY
+        if entry.modules
+        and any(
+            word in entry.component for word in ("adrenal", "growth-hormone", "calcium")
+        )
+    ]
+    assert len(endocrine_entries) == 3, [e.component for e in endocrine_entries]
+    for entry in endocrine_entries:
+        missing = [name for name in entry.modules if name not in organs]
+        assert not missing, f"{entry.component} names absent organs: {missing}"
 
 
 def test_every_baseline_module_is_accounted_for():

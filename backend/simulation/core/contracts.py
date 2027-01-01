@@ -270,12 +270,21 @@ class OrganSimulator(ABC):
         t: float,
         pools: Mapping[str, float],
         state: OrganState,
+        signals: Mapping[str, float],
     ) -> EventEffect:
         """What the terminal event `name` does to the state at time `t`.
 
         Called only for a terminal event this module declared. The returned
         values are absolute and are held to this module's interface: its own
         variables, and only pools it contributes to or transports.
+
+        `signals` carries the signals this module requires and the ones it
+        publishes, evaluated at `t`. An effect may legitimately depend on a
+        derived quantity -- the left ventricle records the systemic arterial
+        pressure at the instant the aortic valve shuts, and that pressure is
+        the arteries' assignment rule, not anybody's state. Undeclared
+        signals are absent, not merely unmentioned: an event is held to the
+        same interface as `step`.
         """
         raise NotImplementedError(
             f"{self.name}: event {name!r} is terminal, so it must say what it "

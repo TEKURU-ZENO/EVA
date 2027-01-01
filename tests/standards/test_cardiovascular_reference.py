@@ -1,11 +1,23 @@
 """The pinned cardiovascular reference, and the caveats it travels with.
 
-The manifest makes three claims that matter more than the bytes: that the
-model is partitioned by organ, that its instantaneous output is not
-reproducible across solver tolerances, and that its cycle-averaged output is.
-Prose in a manifest is an assertion; these tests make them checkable, so a
-future libroadrunner that changes any of them fails here instead of quietly
-invalidating what the manifest says.
+The manifest makes claims that matter more than the bytes: that the model is
+partitioned by organ, how its instantaneous output behaves across solver
+tolerances, and which of its observables are gated and therefore unusable in
+a pointwise criterion. Prose in a manifest is an assertion; these tests make
+them checkable, so a future libroadrunner that changes any of them fails here
+instead of quietly invalidating what the manifest says.
+
+On tolerance, the manifest was initially wrong and the tests below are what
+corrected it. The instantaneous output *is* reproducible across tolerances,
+to about 1e-9, and the appearance that it was not came from reusing one
+`RoadRunner` while reassigning `integrator.relative_tolerance`, which leaves
+the comparison measuring the solver's state rather than the model's. Every
+run here constructs a fresh instance for that reason, and the manifest's
+`measurement_protocol` records it. Had that not been chased down, the
+pointwise equivalence claim in
+`tests/validation/test_cardiovascular_equivalence.py` would have looked
+impossible and the partition would have been held to a weaker,
+cycle-averaged criterion instead.
 """
 
 import json
@@ -191,4 +203,41 @@ def test_the_cycle_average_is_reproducible_across_tolerances():
     assert spread < 1e-2, (
         f"mean aortic flow differed by {spread:.3e} across tolerances; the "
         "manifest claims cycle-averaged quantities are reproducible"
+    )
+
+
+def test_every_reference_event_is_claimed_by_exactly_one_eva_event():
+    """Provenance for the hybrid half of the model, declared not inferred.
+
+    Ten events is small enough that a missing one is easy to overlook and
+    expensive to find: an event that never fires changes a trajectory
+    quietly, and six of these write variables no equation reads, so five of
+    the ten could be dropped with no test failing except the pointwise
+    comparison, which would then be mysterious.
+
+    Matching EVA's events to the reference's by trigger shape would be
+    guesswork -- two of them share a trigger exactly. So each EVA event names
+    the reference event it reproduces, and this test checks the claim is a
+    bijection.
+    """
+    from backend.organs.cardiovascular.system import cardiovascular_modules
+    from backend.registry.cardiovascular_traceability import _model
+
+    model = _model()
+    reference = {model.getEvent(index).getId() for index in range(model.getNumEvents())}
+    assert len(reference) == 10
+
+    claimed: dict[str, str] = {}
+    for key, module in cardiovascular_modules().items():
+        for event in module.events():
+            assert event.reproduces, f"{key}.{event.name} claims no reference event"
+            assert event.reproduces not in claimed, (
+                f"{key}.{event.name} and {claimed[event.reproduces]} both claim "
+                f"{event.reproduces}"
+            )
+            claimed[event.reproduces] = f"{key}.{event.name}"
+
+    assert set(claimed) == reference, (
+        f"unclaimed: {sorted(reference - set(claimed))}; "
+        f"claimed but absent from the reference: {sorted(set(claimed) - reference)}"
     )

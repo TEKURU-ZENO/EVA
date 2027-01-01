@@ -1,0 +1,80 @@
+module_type: efferent_respiratory_effector
+version: Albanese2016_v01
+reviewed: false
+notes: 'Chemoreflex respiratory effector (additive form): respiratory-rate and muscle-pressure changes are first-order responses
+  to central (u_c_resp) and peripheral (u_p_resp) drives, with sign/threshold-switched gains and time constants, then clamped.
+  The muscle-pressure states Delta_P_mus_c, Delta_P_mus_p and their clamped sum Delta_P_mus are pressures (J_per_m3): G_cA
+  and G_pA are in Js_per_m3 and the drives in Hz.
+
+
+  Ports of the versions of efferent_respiratory_effector (the same port types):
+
+  entrance efferent_respiratory_port: Albanese2016_v01 [u_c_resp, u_p_resp]; GeeArgus2026_v01 [u_c_resp, u_p_resp]
+
+  exit respiratory_lung_muscle_pressure_port: Albanese2016_v01 [Delta_P_mus]; GeeArgus2026_v01 [alpha_P_mus]
+
+  exit respiratory_rate_port: Albanese2016_v01 [Delta_RR_resp]; GeeArgus2026_v01 [Delta_RR_resp]'
+reference_proposals:
+  u_c_resp:
+    reference: argus2026circulatory; test operating point (100)
+    sourced: false
+    value: 100.0
+  u_p_resp:
+    reference: argus2026circulatory; test operating point (1)
+    sourced: false
+    value: 1.0
+  G_pA:
+    reference: unreferenced_placeholder; library cites "Bizotto2022" (-120 Pa s, converted from dyne/cm2); no such publication
+      could be identified - owner to give the full reference (possibly albanese2016integrated chemoreflex table)
+    sourced: false
+  G_pf:
+    reference: unreferenced_placeholder; "user_defined"
+    sourced: false
+  tau_pA_min:
+    reference: unreferenced_placeholder; "Bizzotto2022_converted" - source not identified
+    sourced: false
+  tau_pA_max:
+    reference: unreferenced_placeholder; "Bizzotto2022_converted" - source not identified
+    sourced: false
+  tau_pf_min:
+    reference: unreferenced_placeholder; "Bizzotto2022_converted" - source not identified
+    sourced: false
+  tau_pf_max:
+    reference: unreferenced_placeholder; "Bizzotto2022_converted" - source not identified
+    sourced: false
+  G_cA_max:
+    reference: unreferenced_placeholder; "Bizotto2022" - source not identified
+    sourced: false
+  G_cf_max:
+    reference: unreferenced_placeholder; "Bizzotto2022_converted" - source not identified
+    sourced: false
+  tau_cA_min:
+    reference: unreferenced_placeholder; "Bizzotto2022_converted" - source not identified
+    sourced: false
+  tau_cA_max:
+    reference: unreferenced_placeholder; "Bizzotto2022_converted" - source not identified
+    sourced: false
+  tau_cf_min:
+    reference: unreferenced_placeholder; "Bizzotto2022_converted" - source not identified
+    sourced: false
+  tau_cf_max:
+    reference: unreferenced_placeholder; "Bizzotto2022_converted" - source not identified
+    sourced: false
+  u_CO2_c_thresh:
+    reference: unreferenced_placeholder; calibrated ("from_ICUHealthy")
+    sourced: false
+  Delta_RR_resp_max:
+    reference: unreferenced_placeholder; calibrated ("from_ICUHealthy")
+    sourced: false
+  Delta_P_mus_max:
+    reference: unreferenced_placeholder; calibrated ("from_ICUHealthy")
+    sourced: false
+  Delta_RR_resp_min:
+    reference: unreferenced_placeholder; calibrated ("from_ICUHealthy")
+    sourced: false
+  Delta_P_mus_min:
+    reference: unreferenced_placeholder; calibrated ("from_ICUHealthy")
+    sourced: false
+review: reviews/control_review.yaml
+review_scope: The review of the whole control module (18 entries) before the move to versions; only the parts about this version
+  apply.

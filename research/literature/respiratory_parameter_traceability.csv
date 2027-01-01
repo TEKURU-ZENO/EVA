@@ -1,0 +1,111 @@
+module,version,parameter,value,units,sourced,data_reference
+afferent_to_respiratory_efferent,Albanese2016_v01,K_c_resp,1.0,m3_per_Js,no,control_parasymp: to_be_identified
+afferent_to_respiratory_efferent,Albanese2016_v01,K_p_resp,1.0,dimensionless,no,control_parasymp: to_be_identified
+afferent_to_respiratory_efferent,Albanese2016_v01,P_CO2_a,TODO,J_per_m3,no,TODO
+afferent_to_respiratory_efferent,Albanese2016_v01,P_CO2_a_nom,5332.8,J_per_m3,yes,control_parasymp: Magosso2001AndUrsino2000
+afferent_to_respiratory_efferent,Albanese2016_v01,P_O2_a,TODO,J_per_m3,no,TODO
+afferent_to_respiratory_efferent,Albanese2016_v01,f_apc,TODO,per_s,no,TODO
+afferent_to_respiratory_efferent,Albanese2016_v01,f_apc_nom,3.7,per_s,yes,control_parasymp: Magosso2001_changed_from_3.7
+efferent_respiratory_effector,Albanese2016_v01,Delta_P_mus_max,200.0,J_per_m3,no,control_parasymp: from_ICUHealthy_control_parasymp_flat
+efferent_respiratory_effector,Albanese2016_v01,Delta_P_mus_min,-1000.0,J_per_m3,no,control_parasymp: from_ICUHealthy_control_parasymp_flat
+efferent_respiratory_effector,Albanese2016_v01,Delta_RR_resp_max,0.75,per_s,no,control_parasymp: from_ICUHealthy_control_parasymp_flat
+efferent_respiratory_effector,Albanese2016_v01,Delta_RR_resp_min,-0.15,per_s,no,control_parasymp: from_ICUHealthy_control_parasymp_flat
+efferent_respiratory_effector,Albanese2016_v01,G_cA_max,-85.0,Js_per_m3,yes,control_parasymp: Bizotto2022_converted_from_dyne_per_cm2
+efferent_respiratory_effector,Albanese2016_v01,G_cf_max,0.000112,dimensionless,yes,control_parasymp: 1.12e-4_Bizzotto2022_converted
+efferent_respiratory_effector,Albanese2016_v01,G_pA,-120.0,Js_per_m3,yes,control_parasymp: Bizotto2022_converted_from_dyne_per_cm2
+efferent_respiratory_effector,Albanese2016_v01,G_pf,0.014855,dimensionless,no,control_parasymp: 0.014855_user_defined
+efferent_respiratory_effector,Albanese2016_v01,tau_cA_max,105,second,yes,control_parasymp: Bizzotto2022_converted
+efferent_respiratory_effector,Albanese2016_v01,tau_cA_min,30,second,yes,control_parasymp: Bizzotto2022_converted
+efferent_respiratory_effector,Albanese2016_v01,tau_cf_max,400,second,yes,control_parasymp: Bizzotto2022_converted
+efferent_respiratory_effector,Albanese2016_v01,tau_cf_min,35,second,yes,control_parasymp: Bizzotto2022_converted
+efferent_respiratory_effector,Albanese2016_v01,tau_pA_max,83,second,yes,control_parasymp: Bizzotto2022_converted
+efferent_respiratory_effector,Albanese2016_v01,tau_pA_min,10,second,yes,control_parasymp: Bizzotto2022_converted
+efferent_respiratory_effector,Albanese2016_v01,tau_pf_max,174.78,second,yes,control_parasymp: Bizzotto2022_converted
+efferent_respiratory_effector,Albanese2016_v01,tau_pf_min,17.526,second,yes,control_parasymp: Bizzotto2022_converted
+efferent_respiratory_effector,Albanese2016_v01,u_CO2_c_thresh,41.978074061,per_s,no,control_parasymp: from_ICUHealthy_control_parasymp_flat
+efferent_respiratory_effector,Albanese2016_v01,u_c_resp,TODO,Hz,no,TODO
+efferent_respiratory_effector,Albanese2016_v01,u_p_resp,TODO,Hz,no,TODO
+lung_mechanics,ArgusUNPUBLISHED_v01,C_A,2.04e-05,m6_per_J,yes,control_parasymp: YasuhiroFukui1972_increased_to_get_approx_3L_volume
+lung_mechanics,ArgusUNPUBLISHED_v01,C_b,1.34e-06,m6_per_J,yes,control_parasymp: YasuhiroFukui1972
+lung_mechanics,ArgusUNPUBLISHED_v01,C_l,1.3e-08,m6_per_J,yes,control_parasymp: YasuhiroFukui1972
+lung_mechanics,ArgusUNPUBLISHED_v01,C_pl,2.5e-06,m6_per_J,no,control_parasymp: user_defined_to_be_identified
+lung_mechanics,ArgusUNPUBLISHED_v01,C_t,2.43e-08,m6_per_J,yes,control_parasymp: YasuhiroFukui1972
+lung_mechanics,ArgusUNPUBLISHED_v01,Delta_P_mus,0,J_per_m3,no,control_phys_asd: small_chosen
+lung_mechanics,ArgusUNPUBLISHED_v01,Delta_RR_resp,0,per_s,no,control_phys_asd: small_chosen
+lung_mechanics,ArgusUNPUBLISHED_v01,IE_ratio,0.6,dimensionless,yes,control_parasymp: Bizotto2022
+lung_mechanics,ArgusUNPUBLISHED_v01,P_m,0,J_per_m3,no,control_parasymp: known
+lung_mechanics,ArgusUNPUBLISHED_v01,P_mus_min,-980,J_per_m3,yes,control_parasymp: Albanese2016_-980_in_this_formulation_is_-490_in_Albanese
+lung_mechanics,ArgusUNPUBLISHED_v01,P_plEE,-490,J_per_m3,yes,control_parasymp: WestPulmonaryPhysiology2008
+lung_mechanics,ArgusUNPUBLISHED_v01,R_bA,22000,Js_per_m6,yes,control_parasymp: changed_from_8006_from_Rideout1991
+lung_mechanics,ArgusUNPUBLISHED_v01,R_lt,85000,Js_per_m6,yes,control_parasymp: changed_from_33016_from_Rideout1991
+lung_mechanics,ArgusUNPUBLISHED_v01,R_ml,250000,Js_per_m6,yes,control_parasymp: changed_from_100058_from_Rideout1991
+lung_mechanics,ArgusUNPUBLISHED_v01,R_plwall,10000,Js_per_m6,yes,control_parasymp: changed_from_1.00e+04_fromRideout1991
+lung_mechanics,ArgusUNPUBLISHED_v01,R_tb,80000,Js_per_m6,yes,control_parasymp: changed_from_30017_from_Rideout1991
+lung_mechanics,ArgusUNPUBLISHED_v01,T_resp,5,second,yes,control_parasymp: WestPulmonaryPhysiology2008
+lung_mechanics,ArgusUNPUBLISHED_v01,alpha_LR,1.0,dimensionless,no,control_parasymp: user_defined
+lung_mechanics,ArgusUNPUBLISHED_v01,flag_P_mus_control,1.0,dimensionless,yes,control_parasymp: albanese2016integrated
+lung_mechanics,ArgusUNPUBLISHED_v01,flag_RR_control,1.0,dimensionless,yes,control_parasymp: albanese2016integrated
+lung_mechanics,ArgusUNPUBLISHED_v01,q_A_us,1.26e-06,m3,yes,control_parasymp: Bizotto2022
+lung_mechanics,ArgusUNPUBLISHED_v01,q_D_min,1e-05,m3,no,control_parasymp: user_defined
+lung_mechanics,ArgusUNPUBLISHED_v01,q_b_us,1.87e-05,m3,yes,control_parasymp: YasuhiroFukui1972
+lung_mechanics,ArgusUNPUBLISHED_v01,q_l_us,3.44e-05,m3,yes,control_parasymp: YasuhiroFukui1972
+lung_mechanics,ArgusUNPUBLISHED_v01,q_t_us,6.63e-06,m3,yes,control_parasymp: YasuhiroFukui1972
+thoracic_cavity,Albanese2016_v01,P_pl,TODO,J_per_m3,no,TODO
+respiratory_gas_transport,Albanese2016_v01,F_CO2_A_init,0.04,dimensionless,no,control_parasymp: user_defined
+respiratory_gas_transport,Albanese2016_v01,F_CO2_D_init,0.03,dimensionless,no,control_parasymp: user_defined
+respiratory_gas_transport,Albanese2016_v01,F_CO2_i,0.000421,dimensionless,yes,control_parasymp: WestPulmonaryPhysiology2008
+respiratory_gas_transport,Albanese2016_v01,F_O2_A_init,0.17,dimensionless,no,control_parasymp: user_defined
+respiratory_gas_transport,Albanese2016_v01,F_O2_D_init,0.17,dimensionless,no,control_parasymp: user_defined
+respiratory_gas_transport,Albanese2016_v01,F_O2_i,0.21,dimensionless,yes,control_parasymp: WestPulmonaryPhysiology2008
+respiratory_gas_transport,Albanese2016_v01,K_LOSSES,1,dimensionless,yes,control_parasymp: Changed_from_1.2103_from_WestPulmonaryPhysiology2008
+respiratory_gas_transport,Albanese2016_v01,P_atm,101300,J_per_m3,no,control_parasymp: known
+respiratory_gas_transport,Albanese2016_v01,P_ws,6266.15,J_per_m3,yes,control_parasymp: WestPulmonaryPhysiology2008
+respiratory_gas_transport,Albanese2016_v01,q_A,TODO,m3,no,TODO
+respiratory_gas_transport,Albanese2016_v01,q_D,TODO,m3,no,TODO
+respiratory_gas_transport,Albanese2016_v01,v_bA,TODO,m3_per_s,no,TODO
+respiratory_gas_transport,Albanese2016_v01,v_ml,TODO,m3_per_s,no,TODO
+pulmonary_GE,Albanese2016_v01,C_CO2_p_init,0.48,dimensionless,no,control_parasymp: user_defined
+pulmonary_GE,Albanese2016_v01,C_CO2_sat,1.9564,dimensionless,yes,control_parasymp: spencer1979computational
+pulmonary_GE,Albanese2016_v01,C_O2_p_init,0.2,dimensionless,no,control_parasymp: user_defined
+pulmonary_GE,Albanese2016_v01,C_O2_sat,0.20448,dimensionless,yes,control_parasymp: spencer1979computational
+pulmonary_GE,Albanese2016_v01,alpha_1,0.00024,m3_per_J,yes,control_parasymp: spencer1979computational
+pulmonary_GE,Albanese2016_v01,alpha_2,0.000419,m3_per_J,yes,control_parasymp: spencer1979computational
+pulmonary_GE,Albanese2016_v01,beta_1,6.21e-05,m3_per_J,yes,control_parasymp: spencer1979computational
+pulmonary_GE,Albanese2016_v01,beta_2,0.000244,m3_per_J,yes,control_parasymp: spencer1979computational
+pulmonary_GE,Albanese2016_v01,h_1,0.3836,dimensionless,yes,control_parasymp: spencer1979computational
+pulmonary_GE,Albanese2016_v01,h_2,1.819,dimensionless,yes,control_parasymp: spencer1979computational
+pulmonary_GE,Albanese2016_v01,k_1,1998.5,J_per_m3,yes,control_parasymp: spencer1979computational
+pulmonary_GE,Albanese2016_v01,k_2,25917.4,J_per_m3,yes,control_parasymp: spencer1979computational
+pulmonary_GE,Albanese2016_v01,k_CO2,4.9e-07,m6_per_Js,yes,control_parasymp: albanese2016integrated
+pulmonary_GE,Albanese2016_v01,k_O2,1.7e-08,m6_per_Js,yes,control_parasymp: albanese2016integrated
+pulmonary_GE,Albanese2016_v01,overcap_solubility,10000000000.0,J_per_m3,no,control_parasymp: user_defined_for_numerical_stability
+pulmonary_GE,Albanese2016_v01,q_0,0.002,m3,no,control_parasymp: user_defined
+pulmonary_GE,Albanese2016_v01,saturation_cap,0.9999,dimensionless,no,control_parasymp: user_defined_for_numerical_stability
+pulmonary_GE,Albanese2016_v01,shunt_fraction,0.017,dimensionless,yes,control_parasymp: GuytonAndHall2006
+gas_transport_simple,Albanese2016_v01,C_CO2_in,TODO,dimensionless,no,TODO
+gas_transport_simple,Albanese2016_v01,C_CO2_out_init,0.48,dimensionless,no,control_parasymp: user_defined
+gas_transport_simple,Albanese2016_v01,C_CO2_sat,1.9564,dimensionless,yes,control_parasymp: spencer1979computational
+gas_transport_simple,Albanese2016_v01,C_O2_in,TODO,dimensionless,no,TODO
+gas_transport_simple,Albanese2016_v01,C_O2_out_init,0.2,dimensionless,no,control_parasymp: user_defined
+gas_transport_simple,Albanese2016_v01,C_O2_sat,0.20448,dimensionless,yes,control_parasymp: spencer1979computational
+gas_transport_simple,Albanese2016_v01,alpha_1,0.00024,m3_per_J,yes,control_parasymp: spencer1979computational
+gas_transport_simple,Albanese2016_v01,alpha_2,0.000419,m3_per_J,yes,control_parasymp: spencer1979computational
+gas_transport_simple,Albanese2016_v01,beta_1,6.21e-05,m3_per_J,yes,control_parasymp: spencer1979computational
+gas_transport_simple,Albanese2016_v01,beta_2,0.000244,m3_per_J,yes,control_parasymp: spencer1979computational
+gas_transport_simple,Albanese2016_v01,h_1,0.3836,dimensionless,yes,control_parasymp: spencer1979computational
+gas_transport_simple,Albanese2016_v01,h_2,1.819,dimensionless,yes,control_parasymp: spencer1979computational
+gas_transport_simple,Albanese2016_v01,k_1,1998.5,J_per_m3,yes,control_parasymp: spencer1979computational
+gas_transport_simple,Albanese2016_v01,k_2,25917.4,J_per_m3,yes,control_parasymp: spencer1979computational
+gas_transport_simple,Albanese2016_v01,overcap_solubility,10000000000.0,J_per_m3,no,control_parasymp: user_defined_for_numerical_stability
+gas_transport_simple,Albanese2016_v01,q_0,0.0003,m3,no,control_parasymp: user_defined
+gas_transport_simple,Albanese2016_v01,saturation_cap,0.9999,dimensionless,no,control_parasymp: user_defined_for_numerical_stability
+tissue_GE_simple,Ursino2001_v02,C_CO2_a,TODO,dimensionless,no,TODO
+tissue_GE_simple,Ursino2001_v02,C_CO2_p_init,0.52,dimensionless,no,control_parasymp: user_defined
+tissue_GE_simple,Ursino2001_v02,C_O2_a,TODO,dimensionless,no,TODO
+tissue_GE_simple,Ursino2001_v02,C_O2_p_init,0.15,dimensionless,no,control_parasymp: user_defined
+tissue_GE_simple,Ursino2001_v02,M_CO2,1.4400000000000002e-07,m3_per_s,no,control_parasymp: calc_from_user_assumptions
+tissue_GE_simple,Ursino2001_v02,M_O2,-1.8e-07,m3_per_s,no,control_parasymp: calc_from_user_assumptions
+tissue_GE_simple,Ursino2001_v02,q_0,0.000164,m3,yes,control_parasymp: Ursino2001AnIntegratedModel_divided_into_brain_compartments
+venous_gas_mixing,ArgusUNPUBLISHED_v01,J_CO2,0,m3_per_s,no,definitional; 0 when nothing is connected to this sum: no CO2 from unconnected regions
+venous_gas_mixing,ArgusUNPUBLISHED_v01,J_O2,0,m3_per_s,no,definitional; 0 when nothing is connected to this sum: no O2 from unconnected regions
+venous_gas_mixing,ArgusUNPUBLISHED_v01,v,0,m3_per_s,no,definitional; 0 when nothing is connected to this sum: no flow from unconnected regions (the mixed contents are then 0)

@@ -28,6 +28,7 @@ __all__ = [
     "save_golden",
     "sha256_of",
     "verify_checksum",
+    "worst_deviation",
 ]
 
 
@@ -64,6 +65,33 @@ def verify_checksum(path: Path, manifest: Path) -> None:
             f"reference genuinely changed, revalidate before updating "
             f"{Path(manifest).name}."
         )
+
+
+def worst_deviation(ours: np.ndarray, theirs: np.ndarray) -> float:
+    """The largest disagreement between two trajectories, against their scale.
+
+    The absolute difference at its worst, divided by the reference series'
+    own peak. Plain relative error is the wrong measure for a trajectory that
+    passes through zero: a quantity sitting at 1e-12 on its way up, or
+    resting at zero before a dose arrives, divides a rounding error by almost
+    nothing and reports a disagreement that is not there. Measured this way,
+    a deviation is a fraction of the quantity's own range, which is what a
+    reader of an equivalence claim wants to know.
+
+    A reference series that is everywhere zero has no scale to divide by, so
+    any difference from it is reported as infinite rather than as agreement.
+    """
+    ours = np.asarray(ours, dtype=float)
+    theirs = np.asarray(theirs, dtype=float)
+    if ours.shape != theirs.shape:
+        raise ValueError(
+            f"trajectories differ in shape: {ours.shape} against {theirs.shape}"
+        )
+    peak = float(np.max(np.abs(theirs))) if theirs.size else 0.0
+    difference = float(np.max(np.abs(ours - theirs))) if ours.size else 0.0
+    if peak == 0.0:
+        return 0.0 if difference == 0.0 else float("inf")
+    return difference / peak
 
 
 @dataclass(frozen=True)

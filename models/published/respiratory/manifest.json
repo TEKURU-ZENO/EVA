@@ -1,0 +1,440 @@
+{
+  "library_repo": "physiomelinks/physiome-modules",
+  "library_commit": "09b965a45deed9818d7dee9d679da1bdca326f47",
+  "source_base_url": "https://raw.githubusercontent.com/physiomelinks/physiome-modules/09b965a45deed9818d7dee9d679da1bdca326f47",
+  "retrieved_utc": "2026-12-31T07:38:39Z",
+  "licence": "CC0-1.0",
+  "format": "CellML 1.1",
+  "format_note": "CellML, not SBML. EVA's first two references are SBML and run under libroadrunner; these do not. libcellml parses them (permissive mode -- strict mode rejects them as CellML 1.1) and generates Python, which is how the reference monolith is built. The module file alone does not validate: libcellml reports 28 missing unit references until the companion _units.cellml is merged in and linkUnits() is called. After that it validates with zero errors.",
+  "why_not_biomodels": "BioModels holds no respiratory gas-exchange model. Searched for respiratory gas exchange, oxygen haemoglobin saturation, cardiopulmonary, respiration control and alveolar: the results were macrophage metabolism, SARS-CoV-2 alveolar epithelium, pneumococcal infection and Heldt's orthostatic-stress circulation. Nothing that exchanges a gas. For the cardiovascular reference BioModels at least had a non-curated entry; here it has nothing, so the reference had to come from elsewhere.",
+  "pin_strength": "Pinned by commit, which is a stronger pin than either BioModels entry: those are download URLs whose bytes could change without notice, and the checksum is the only thing that would catch it. A commit hash IS the bytes. Deliberately not a branch -- the library's own runner requires 'libcuflynx @ git+...@master', a moving branch, which is why EVA composes these modules itself rather than using that runner.",
+  "citations": {
+    "albanese2016integrated": "Albanese A, Cheng L, Ursino M, Chbat NW. An integrated mathematical model of the human cardiopulmonary system: model development. Am J Physiol Heart Circ Physiol. 2016;310(7):H899-H921. doi:10.1152/ajpheart.00230.2014",
+    "albanese2014physiology": "Albanese A. Mathematical modeling and simulation of the human cardiopulmonary system. PhD thesis, Columbia University, 2014. doi:10.7916/D8JQ0Z52",
+    "spencer1979computational": "Spencer JL, Firouztale E, Mellins RB. Computational expressions for blood oxygen and carbon dioxide concentrations. Ann Biomed Eng. 1979;7(1):59-66. doi:10.1007/BF02364439",
+    "ursino2001integrated": "Ursino M, Magosso E. Acute cardiovascular response to isocapnic hypoxia. I. A mathematical model. Am J Physiol Heart Circ Physiol. 2000;279(1):H149-H165. Cited by the library as ursino2001integrated; see that module's own references.bib."
+  },
+  "paper_access": "The 2016 paper is paywalled. The thesis it derives from (albanese2014physiology) is open access, and the library's own provenance notes cite the thesis's Table 2-6 for every Spencer constant -- the library preparer records that the journal full text was not accessible to them either (403). So unlike BIOMD0000000379, whose paper EVA still cannot obtain, this reference has an obtainable primary source for its parameter values.",
+  "curation_status": "UNREVIEWED",
+  "curation_note": "Every module in this library carries `reviewed: false` in its own tests.yaml. That is the library's word, not an inference. It is not the same failure as the cardiovascular reference's NON_CURATED status -- there, nobody had certified the encoding against the paper; here the library states per parameter whether it is sourced, and marks the rest `unreferenced_placeholder`. The provenance is better documented and still unreviewed. No claim citing it may be worded as though it were reviewed.",
+  "modifies_the_published_model": "pulmonary_GE adds a finite alveolar-capillary exchange conductance (k_O2, k_CO2) where Albanese assumes instantaneous equilibrium: the library's own note says these are 'NOT in Albanese 2016 (albanese2014physiology eqs A-69/A-70 assume P_capillary = P_alveolar, no conductance)'. The values chosen put it near equilibrium -- k_O2 is about 6x a resting D_LO2 -- so the modules approach the published behaviour rather than contradicting it. Recorded because a reproduction claim against this encoding is a claim about the encoding, not about the paper.",
+  "provenance_per_module": {
+    "pulmonary_GE/Albanese2016_v01": {
+      "role": "alveolar gas exchange",
+      "sourced_parameters": 11,
+      "placeholder_parameters": 7,
+      "cites": [
+        "albanese2016integrated",
+        "spencer1979computational"
+      ]
+    },
+    "GE_capillary/Albanese2016_v01": {
+      "role": "capillary gas exchange, distributed",
+      "sourced_parameters": 13,
+      "placeholder_parameters": 9,
+      "cites": [
+        "albanese2016integrated",
+        "spencer1979computational"
+      ]
+    },
+    "GE_capillary_merge/Albanese2016_v01": {
+      "role": "capillary gas exchange at a confluence",
+      "sourced_parameters": 15,
+      "placeholder_parameters": 10,
+      "cites": [
+        "albanese2016integrated",
+        "spencer1979computational"
+      ]
+    },
+    "gas_transport_simple/Albanese2016_v01": {
+      "role": "oxygen and carbon dioxide transport in a blood compartment",
+      "sourced_parameters": 12,
+      "placeholder_parameters": 5,
+      "cites": [
+        "albanese2016integrated",
+        "spencer1979computational"
+      ]
+    },
+    "respiratory_gas_transport/Albanese2016_v01": {
+      "role": "dead space and alveolar gas transport",
+      "sourced_parameters": 6,
+      "placeholder_parameters": 7,
+      "cites": [
+        "albanese2016integrated",
+        "spencer1979computational"
+      ]
+    },
+    "thoracic_cavity/Albanese2016_v01": {
+      "role": "thoracic to external pressure",
+      "sourced_parameters": 1,
+      "placeholder_parameters": 0,
+      "cites": [
+        "albanese2016integrated",
+        "spencer1979computational"
+      ]
+    },
+    "afferent_to_respiratory_efferent/Albanese2016_v01": {
+      "role": "chemoreceptor drive to respiratory efferent",
+      "sourced_parameters": 0,
+      "placeholder_parameters": 0,
+      "cites": [
+        "albanese2016integrated",
+        "ursino2001integrated"
+      ],
+      "note": "No reference_proposals block at all, so neither sourced nor placeholder: the library has not recorded provenance for this module's parameters. Weaker than a declared placeholder."
+    },
+    "efferent_respiratory_effector/Albanese2016_v01": {
+      "role": "respiratory rate and muscle pressure from efferent drive",
+      "sourced_parameters": 0,
+      "placeholder_parameters": 0,
+      "cites": [
+        "albanese2016integrated",
+        "ursino2001integrated"
+      ],
+      "note": "No reference_proposals block; see the module above."
+    },
+    "tissue_GE_simple/Ursino2001_v02": {
+      "role": "tissue gas exchange and oxygen consumption",
+      "sourced_parameters": 3,
+      "placeholder_parameters": 4,
+      "cites": [
+        "ursino2001integrated",
+        "spencer1979computational"
+      ],
+      "note": "Ursino, not Albanese: a different published source."
+    },
+    "venous_gas_mixing/ArgusUNPUBLISHED_v01": {
+      "role": "venous confluence",
+      "sourced_parameters": 0,
+      "placeholder_parameters": 0,
+      "cites": [
+        "argus2026circulatory"
+      ],
+      "note": "UNPUBLISHED by the library's own version name. Pinned because the loop needs a venous confluence, and flagged so no claim rests on it."
+    },
+    "lung_mechanics/ArgusUNPUBLISHED_v01": {
+      "role": "lung mechanics driven by respiratory muscle pressure",
+      "sourced_parameters": 17,
+      "placeholder_parameters": 2,
+      "cites": [
+        "albanese2016integrated",
+        "argus2026unpublished"
+      ],
+      "note": "UNPUBLISHED version name, but 17 of its 19 parameters are sourced to Albanese. thoracic_cavity/Albanese2016_v01 carries the published pressure relation; this module carries the mechanics around it."
+    }
+  },
+  "port_graph": {
+    "note": "Read off the modules' own _modules_config.json entrance_ports and exit_ports, not inferred. These eleven modules close a loop: ventilation drives alveolar gas, alveolar gas exchanges with pulmonary capillary blood, arterial blood carries it to tissue, tissue consumes oxygen and returns carbon dioxide, the venous confluence returns it to the lung, and arterial partial pressures drive the chemoreceptors that set the ventilation.",
+    "ventilation": [
+      "afferent_to_respiratory_efferent -> efferent_respiratory_port -> efferent_respiratory_effector",
+      "efferent_respiratory_effector -> respiratory_rate_port, respiratory_lung_muscle_pressure_port -> lung_mechanics",
+      "lung_mechanics -> thoracic_pressure_port -> thoracic_cavity",
+      "lung_mechanics -> lung_flow_and_volume_port -> respiratory_gas_transport"
+    ],
+    "exchange": [
+      "respiratory_gas_transport -> gas_volume_rate_and_partial_pressure_port -> pulmonary_GE",
+      "pulmonary_GE -> gas_port -> gas_transport_simple (arterial)"
+    ],
+    "transport": [
+      "gas_transport_simple -> gas_port -> tissue_GE_simple",
+      "tissue_GE_simple -> gas_flux_port -> venous_gas_mixing",
+      "venous_gas_mixing -> gas_port, flow_port -> pulmonary_GE"
+    ],
+    "feedback": [
+      "gas_transport_simple -> partial_pressure_port -> afferent_to_respiratory_efferent"
+    ],
+    "cardiovascular_seam": "pulmonary_GE's entrance flow_port takes blood flow v. EVA's cardiovascular partition already publishes exactly that as pulmonary_capillary_flow from PulmonaryMicrovessels. On the return path, the cardiovascular TissueMetabolism currently computes arterial oxygen content from a CONSTANT SpO_2 of 0.98 (He * C_H * SpO_2 / 1000); the respiratory model's haemoglobin saturation replaces that constant. Those two are the coupling WP-05 asks for, and both ends already exist."
+  },
+  "haemoglobin_binding": {
+    "form": "Spencer (1979) analytic O2 and CO2 dissociation curves, Bohr/Haldane coupled, inverted analytically to get partial pressures from contents. Not a generic pool: content, partial pressure and saturation are distinct quantities related by a published curve, which is what WP-05 requires.",
+    "constants_sourced_to": "albanese2014physiology Table 2-6, which tabulates Spencer's K1=14.99 mmHg, K2=194.4 mmHg, h1=0.3836, h2=1.819, alpha1=0.03198/mmHg, alpha2=0.05591/mmHg, beta1=0.008275/mmHg, beta2=0.03255/mmHg, C_sat,O2=9 mmol/L, C_sat,CO2=86.11 mmol/L. The library preparer did not access Spencer's full text.",
+    "independent_check_available": "Severinghaus (1979) J Appl Physiol 46(3):599-602 gives a one-line fit to the standard human O2 dissociation curve, S = 1 / (23400 / (P^3 + 150 P) + 1) with P in mmHg, stated accurate to +/-0.0055 saturation at 37 C, pH 7.40, PCO2 40 mmHg. This is a second, unrelated published source for the same curve, so EVA's haemoglobin binding can be checked against something other than the encoding it came from.",
+    "known_conversion_uncertainty": "The library flags that C_sat values use 22.72 ml/mmol where the STPD molar volume 22.41 would give 0.2017 rather than 0.20448 ml/ml for oxygen -- a 1.4% difference it marks as 'conversion factor to confirm'. Carried here because it bounds how exactly any absolute oxygen content can be claimed."
+  },
+  "validation_data_pinned_with_it": {
+    "pulmonary_GE_normal_blood_gases.csv": "Constant arterial targets from t=150 to 180 s: P_O2 100 mmHg, P_CO2 40 mmHg, from albanese2014physiology Table 2-12 'Normal Value'. The library's own SOURCES.md notes the thesis attributes these partial pressures to its reference [74], which is a coronary CT paper -- a numbering slip -- and that the values are the standard textbook normals (West, Respiratory Physiology, 8th ed.). Status in the library: 'proposed'.",
+    "severinghaus1979_odc.csv": "Points on the standard O2 dissociation curve computed from Severinghaus's equation. Status 'pending': the library's own harness compares time series and this is an x-y curve, which it records as a framework gap. EVA has no such gap -- it can compare a curve directly."
+  },
+  "files": {
+    "respiratory/pulmonary_GE/Albanese2016_v01/pulmonary_GE_Albanese2016_v01_modules.cellml": {
+      "sha256": "49f11c0fc3867f1ad3a4b2c26a29c1247dbd54e4358ecc50c1fb3ae3feb7edfb",
+      "size_bytes": 20822
+    },
+    "respiratory/pulmonary_GE/Albanese2016_v01/pulmonary_GE_Albanese2016_v01_units.cellml": {
+      "sha256": "fac02e05bab75cdca12e94f663cdddccfa2aeb50ddc822c17a36371c42379e8b",
+      "size_bytes": 993
+    },
+    "respiratory/pulmonary_GE/Albanese2016_v01/pulmonary_GE_Albanese2016_v01_modules_config.json": {
+      "sha256": "6c46ad245999e91241c436f03613f7b17c8ce57c01fc56911dc32abb34eb50bc",
+      "size_bytes": 5527
+    },
+    "respiratory/pulmonary_GE/Albanese2016_v01/pulmonary_GE_Albanese2016_v01_tests.yaml": {
+      "sha256": "e391189fbbf081d5a6afe68e3a4ba6e0c236bcb2cfde24671435942659159a2f",
+      "size_bytes": 4251
+    },
+    "respiratory/pulmonary_GE/Albanese2016_v01/pulmonary_GE_Albanese2016_v01_references.bib": {
+      "sha256": "fb295057b53065e5114c0461fa9254aff9bd864a37bd73526fbe97784985cdfd",
+      "size_bytes": 1096
+    },
+    "respiratory/pulmonary_GE/Albanese2016_v01/parameterisations/default/default_parameters.json": {
+      "sha256": "e2749673c71e87b91796f0297cbacfac723fccda9445a93a891dafdb5b619c0a",
+      "size_bytes": 2496
+    },
+    "respiratory/pulmonary_GE/Albanese2016_v01/parameterisations/pulmonary_GE_normal_blood_gases/pulmonary_GE_normal_blood_gases.csv": {
+      "sha256": "b16ee28452a7e9c5bad50c77c25566d5d63f90cc1e7c503c12dbbc98d86676ff",
+      "size_bytes": 908
+    },
+    "respiratory/pulmonary_GE/Albanese2016_v01/parameterisations/pulmonary_GE_normal_blood_gases/pulmonary_GE_normal_blood_gases_parameters.json": {
+      "sha256": "31a07dec9f57b82783134441dfa39308f0519ca37ab94cfbcdc639acc0521363",
+      "size_bytes": 2695
+    },
+    "respiratory/pulmonary_GE/Albanese2016_v01/parameterisations/pulmonary_GE_normal_blood_gases/SOURCES.md": {
+      "sha256": "347535a99c5617b893d4329ed532e7577735f5a3979f17e7fbb75305c775fede",
+      "size_bytes": 2432
+    },
+    "respiratory/GE_capillary/Albanese2016_v01/GE_capillary_Albanese2016_v01_modules.cellml": {
+      "sha256": "15c2fafe9b3987f76c2d16e5c99fe3bd9806a911e5a8c646b85375af3d49273b",
+      "size_bytes": 44036
+    },
+    "respiratory/GE_capillary/Albanese2016_v01/GE_capillary_Albanese2016_v01_units.cellml": {
+      "sha256": "4e419934f1637d7641b4595f49d3662007057167a384eaf7cd0aaa26bc2bf73c",
+      "size_bytes": 1845
+    },
+    "respiratory/GE_capillary/Albanese2016_v01/GE_capillary_Albanese2016_v01_modules_config.json": {
+      "sha256": "71ec31273d0cabe72154c734fa937329274d0583f82b2031a2d54729e79d42e5",
+      "size_bytes": 7483
+    },
+    "respiratory/GE_capillary/Albanese2016_v01/GE_capillary_Albanese2016_v01_tests.yaml": {
+      "sha256": "0a004db049336a5ef133811034a0704585d41bf9bf89e442d08b82d61646478c",
+      "size_bytes": 6641
+    },
+    "respiratory/GE_capillary/Albanese2016_v01/GE_capillary_Albanese2016_v01_references.bib": {
+      "sha256": "fb295057b53065e5114c0461fa9254aff9bd864a37bd73526fbe97784985cdfd",
+      "size_bytes": 1096
+    },
+    "respiratory/GE_capillary/Albanese2016_v01/parameterisations/default/default_parameters.json": {
+      "sha256": "10d619b02a1302e55766515a0a1dd25569e1d138f802381f53dbde8fe085fa24",
+      "size_bytes": 2371
+    },
+    "respiratory/GE_capillary_merge/Albanese2016_v01/GE_capillary_merge_Albanese2016_v01_modules.cellml": {
+      "sha256": "ed51689d2fa60ffe30e5924ceca9aba0a5d4c891910662c6acc284a9b688d4ad",
+      "size_bytes": 46495
+    },
+    "respiratory/GE_capillary_merge/Albanese2016_v01/GE_capillary_merge_Albanese2016_v01_units.cellml": {
+      "sha256": "4e419934f1637d7641b4595f49d3662007057167a384eaf7cd0aaa26bc2bf73c",
+      "size_bytes": 1845
+    },
+    "respiratory/GE_capillary_merge/Albanese2016_v01/GE_capillary_merge_Albanese2016_v01_modules_config.json": {
+      "sha256": "12744c60c29af737f9f3d1bd120de9a9a41f50fcd908a49ed8bd26296f87d85c",
+      "size_bytes": 8090
+    },
+    "respiratory/GE_capillary_merge/Albanese2016_v01/GE_capillary_merge_Albanese2016_v01_tests.yaml": {
+      "sha256": "5f4e332722d97dc8a0e25bca50cf1f367ad4528eb66761b1286c07258c3da034",
+      "size_bytes": 6285
+    },
+    "respiratory/GE_capillary_merge/Albanese2016_v01/GE_capillary_merge_Albanese2016_v01_references.bib": {
+      "sha256": "fb295057b53065e5114c0461fa9254aff9bd864a37bd73526fbe97784985cdfd",
+      "size_bytes": 1096
+    },
+    "respiratory/GE_capillary_merge/Albanese2016_v01/parameterisations/default/default_parameters.json": {
+      "sha256": "c26a9a78c5c82d7f4ad19dd0b7762e73531026faeae24e193cf501652eea4ae6",
+      "size_bytes": 2494
+    },
+    "respiratory/gas_transport_simple/Albanese2016_v01/gas_transport_simple_Albanese2016_v01_modules.cellml": {
+      "sha256": "15f8e681bdac4e86fd30585c989649bb8ca5946c714ffe1765000a2822be0192",
+      "size_bytes": 16273
+    },
+    "respiratory/gas_transport_simple/Albanese2016_v01/gas_transport_simple_Albanese2016_v01_units.cellml": {
+      "sha256": "93d2bee671f3adc385b315efa96732e82c3ccfca7ee8b1b66c3aeebfacf23733",
+      "size_bytes": 902
+    },
+    "respiratory/gas_transport_simple/Albanese2016_v01/gas_transport_simple_Albanese2016_v01_modules_config.json": {
+      "sha256": "9842df2df37a557bb467ca9eb752320dc25b48b73184748306a981d5865e9253",
+      "size_bytes": 5211
+    },
+    "respiratory/gas_transport_simple/Albanese2016_v01/gas_transport_simple_Albanese2016_v01_tests.yaml": {
+      "sha256": "9be3b8eb68be8499e3295f815d9d77dea6cef4decf77142c77e9ec3638337a6f",
+      "size_bytes": 3506
+    },
+    "respiratory/gas_transport_simple/Albanese2016_v01/gas_transport_simple_Albanese2016_v01_references.bib": {
+      "sha256": "fb295057b53065e5114c0461fa9254aff9bd864a37bd73526fbe97784985cdfd",
+      "size_bytes": 1096
+    },
+    "respiratory/gas_transport_simple/Albanese2016_v01/parameterisations/default/default_parameters.json": {
+      "sha256": "5550c32dd59e4df19e34ebcd0df68d4f277d055919820ddd3834348f6ba58cc6",
+      "size_bytes": 2302
+    },
+    "respiratory/respiratory_gas_transport/Albanese2016_v01/respiratory_gas_transport_Albanese2016_v01_modules.cellml": {
+      "sha256": "16224f064d3bdac1eafffd54188c319224ef0105114f70ad924422d6be61bf7c",
+      "size_bytes": 8924
+    },
+    "respiratory/respiratory_gas_transport/Albanese2016_v01/respiratory_gas_transport_Albanese2016_v01_units.cellml": {
+      "sha256": "cfd8b88f6c7365c4e8971227d92478457694507384b819fe9af55a7e1cb6a87a",
+      "size_bytes": 482
+    },
+    "respiratory/respiratory_gas_transport/Albanese2016_v01/respiratory_gas_transport_Albanese2016_v01_modules_config.json": {
+      "sha256": "94027e193f917b479dff3ecec864d34932f7a8fb07c2e836cc6c3b59be84b02f",
+      "size_bytes": 3571
+    },
+    "respiratory/respiratory_gas_transport/Albanese2016_v01/respiratory_gas_transport_Albanese2016_v01_tests.yaml": {
+      "sha256": "7d9f316ac780ff69647eb58d49a607db146b19ec56b9432b85097e1b775cd895",
+      "size_bytes": 2517
+    },
+    "respiratory/respiratory_gas_transport/Albanese2016_v01/respiratory_gas_transport_Albanese2016_v01_references.bib": {
+      "sha256": "fb295057b53065e5114c0461fa9254aff9bd864a37bd73526fbe97784985cdfd",
+      "size_bytes": 1096
+    },
+    "respiratory/respiratory_gas_transport/Albanese2016_v01/parameterisations/default/default_parameters.json": {
+      "sha256": "a0f544a883c196ece3fb3bba0105b4c6b88dee7a6126b42ee2d19a5f056bdb2f",
+      "size_bytes": 1604
+    },
+    "respiratory/thoracic_cavity/Albanese2016_v01/thoracic_cavity_Albanese2016_v01_modules.cellml": {
+      "sha256": "1ee765e7ef4387503b9d0f212b4477444575561ec95aa363f7da8ec73dc1f1fb",
+      "size_bytes": 653
+    },
+    "respiratory/thoracic_cavity/Albanese2016_v01/thoracic_cavity_Albanese2016_v01_units.cellml": {
+      "sha256": "02e88970c39877a33e0734cedcca9a4618abcf5b26b9fc107232d2ac50109bbd",
+      "size_bytes": 275
+    },
+    "respiratory/thoracic_cavity/Albanese2016_v01/thoracic_cavity_Albanese2016_v01_modules_config.json": {
+      "sha256": "b49011729b6f5211df8fb288fb1731602cdbdc2bdc510ad380c8855ca029e1a7",
+      "size_bytes": 1505
+    },
+    "respiratory/thoracic_cavity/Albanese2016_v01/thoracic_cavity_Albanese2016_v01_tests.yaml": {
+      "sha256": "2be615da70a90bcf47b1a924059157ecd43e3346903df190d1c80b27a995cc43",
+      "size_bytes": 609
+    },
+    "respiratory/thoracic_cavity/Albanese2016_v01/thoracic_cavity_Albanese2016_v01_references.bib": {
+      "sha256": "fddc8d9bbe0d61c9ea52ba7965efb69c657fc0b3977ab15a82fc6f6012ee41dc",
+      "size_bytes": 985
+    },
+    "respiratory/thoracic_cavity/Albanese2016_v01/parameterisations/default/default_parameters.json": {
+      "sha256": "6758b259f4e5d7cd7abff3ca8adc329f44678b0929ceb30cf479d7360c3b6761",
+      "size_bytes": 117
+    },
+    "control/afferent_to_respiratory_efferent/Albanese2016_v01/afferent_to_respiratory_efferent_Albanese2016_v01_modules.cellml": {
+      "sha256": "f415c9e86b582e4b4dbd04db969dee40385d64e9800d829894747b677f92e3a3",
+      "size_bytes": 2093
+    },
+    "control/afferent_to_respiratory_efferent/Albanese2016_v01/afferent_to_respiratory_efferent_Albanese2016_v01_units.cellml": {
+      "sha256": "75e0bd7ca7c2c819e640df6bba1f293f469b8dddf722bbc9ae57927a8b1516ef",
+      "size_bytes": 532
+    },
+    "control/afferent_to_respiratory_efferent/Albanese2016_v01/afferent_to_respiratory_efferent_Albanese2016_v01_modules_config.json": {
+      "sha256": "cd6a1419c2caee6066b22daf9749d2f6da828dc71e7f9dc3bc482bc77679349c",
+      "size_bytes": 2434
+    },
+    "control/afferent_to_respiratory_efferent/Albanese2016_v01/afferent_to_respiratory_efferent_Albanese2016_v01_tests.yaml": {
+      "sha256": "b997d3c180b7d2b771f1c6ef597f52956fb8abb3b3f606fe46027b50febef2e3",
+      "size_bytes": 1593
+    },
+    "control/afferent_to_respiratory_efferent/Albanese2016_v01/afferent_to_respiratory_efferent_Albanese2016_v01_references.bib": {
+      "sha256": "628fa8b8d8bc7768531c5e8b45c41f8b65595e7a843ce6da14f79b63c6d18d15",
+      "size_bytes": 1215
+    },
+    "control/afferent_to_respiratory_efferent/Albanese2016_v01/parameterisations/default/default_parameters.json": {
+      "sha256": "a16dc8e6bbf0eb14774842812a4a3de50f0fc29d5eea47b6858757120e9d48b2",
+      "size_bytes": 845
+    },
+    "control/efferent_respiratory_effector/Albanese2016_v01/efferent_respiratory_effector_Albanese2016_v01_modules.cellml": {
+      "sha256": "468caf9bc98743e4ddda9171667379b756fea59ade4d3dd569bbad97e832edbe",
+      "size_bytes": 11154
+    },
+    "control/efferent_respiratory_effector/Albanese2016_v01/efferent_respiratory_effector_Albanese2016_v01_units.cellml": {
+      "sha256": "9d63432292e94d1a077c702c34c42f9877660060f51816ff1eae87ccce2981d3",
+      "size_bytes": 585
+    },
+    "control/efferent_respiratory_effector/Albanese2016_v01/efferent_respiratory_effector_Albanese2016_v01_modules_config.json": {
+      "sha256": "a399a2f37f0126eca0e51580df435c41d5f4b142997ac35b4240d60f0e8ab609",
+      "size_bytes": 4545
+    },
+    "control/efferent_respiratory_effector/Albanese2016_v01/efferent_respiratory_effector_Albanese2016_v01_tests.yaml": {
+      "sha256": "35566d0649fdae1d2aaec8b4628c1d095fbcba46120e01b5cd88a3b09e62bd23",
+      "size_bytes": 3454
+    },
+    "control/efferent_respiratory_effector/Albanese2016_v01/efferent_respiratory_effector_Albanese2016_v01_references.bib": {
+      "sha256": "628fa8b8d8bc7768531c5e8b45c41f8b65595e7a843ce6da14f79b63c6d18d15",
+      "size_bytes": 1215
+    },
+    "control/efferent_respiratory_effector/Albanese2016_v01/parameterisations/default/default_parameters.json": {
+      "sha256": "ad71d906e68c76858858faebe866e32544bfea20cbeebe448bb6ca740340cc4d",
+      "size_bytes": 2596
+    },
+    "respiratory/tissue_GE_simple/Ursino2001_v02/tissue_GE_simple_Ursino2001_v02_modules.cellml": {
+      "sha256": "eee2d28e95658768a4c19530b6e4c1a5b2ecfa6e95aa6d5297c211628bbe5790",
+      "size_bytes": 3923
+    },
+    "respiratory/tissue_GE_simple/Ursino2001_v02/tissue_GE_simple_Ursino2001_v02_units.cellml": {
+      "sha256": "c243c68649963315d7352642c70705aa92f926098e7bfa5ca1ce6e92031f631d",
+      "size_bytes": 367
+    },
+    "respiratory/tissue_GE_simple/Ursino2001_v02/tissue_GE_simple_Ursino2001_v02_modules_config.json": {
+      "sha256": "d8022850d3b20daa0104da018533a28b008c80cbcda64cb3838f478cc2f51d1f",
+      "size_bytes": 2895
+    },
+    "respiratory/tissue_GE_simple/Ursino2001_v02/tissue_GE_simple_Ursino2001_v02_tests.yaml": {
+      "sha256": "450c9a9d3adefca1b45bc2da81ee5aac2ae63c37f1774d36ada20b897addeedf",
+      "size_bytes": 2362
+    },
+    "respiratory/tissue_GE_simple/Ursino2001_v02/tissue_GE_simple_Ursino2001_v02_references.bib": {
+      "sha256": "0d44bb5079f1f0b3a8ff66ca9b60aa164d2e172a32759467c844dfe31cf33fe6",
+      "size_bytes": 1025
+    },
+    "respiratory/tissue_GE_simple/Ursino2001_v02/parameterisations/default/default_parameters.json": {
+      "sha256": "6dfa637ba23f8c75fad11e39cfb76434636a017e4a03860f203f0c8c6c8f95b0",
+      "size_bytes": 925
+    },
+    "respiratory/venous_gas_mixing/ArgusUNPUBLISHED_v01/venous_gas_mixing_ArgusUNPUBLISHED_v01_modules.cellml": {
+      "sha256": "0e0708a5807cfb9a53a84c9ff1f999f6e92c0af5ea3009332625e0a5971aa11c",
+      "size_bytes": 3425
+    },
+    "respiratory/venous_gas_mixing/ArgusUNPUBLISHED_v01/venous_gas_mixing_ArgusUNPUBLISHED_v01_units.cellml": {
+      "sha256": "c243c68649963315d7352642c70705aa92f926098e7bfa5ca1ce6e92031f631d",
+      "size_bytes": 367
+    },
+    "respiratory/venous_gas_mixing/ArgusUNPUBLISHED_v01/venous_gas_mixing_ArgusUNPUBLISHED_v01_modules_config.json": {
+      "sha256": "86d03a09d62e55f345bc92c1cfebe05c7bf80da61e0fe9a3701b39e9a3745496",
+      "size_bytes": 1965
+    },
+    "respiratory/venous_gas_mixing/ArgusUNPUBLISHED_v01/venous_gas_mixing_ArgusUNPUBLISHED_v01_tests.yaml": {
+      "sha256": "5f2b071820240c48a620b2e6737a247495b2ce0026909d3e7506c728ae651753",
+      "size_bytes": 1047
+    },
+    "respiratory/venous_gas_mixing/ArgusUNPUBLISHED_v01/venous_gas_mixing_ArgusUNPUBLISHED_v01_references.bib": {
+      "sha256": "b718d15c583376a30b540dbc2b1f1d7751df76d329cb0e9f86275972f5f6f341",
+      "size_bytes": 280
+    },
+    "respiratory/venous_gas_mixing/ArgusUNPUBLISHED_v01/parameterisations/default/default_parameters.json": {
+      "sha256": "8ec8a2a0f56a03600759d147cbd7b64760ff24847fe8f53149d50ca748f38ce4",
+      "size_bytes": 562
+    },
+    "respiratory/lung_mechanics/ArgusUNPUBLISHED_v01/lung_mechanics_ArgusUNPUBLISHED_v01_modules.cellml": {
+      "sha256": "89d8e6f34f325bf6e10717e579799395bb732d4137eafef9801f1e54366dd273",
+      "size_bytes": 24429
+    },
+    "respiratory/lung_mechanics/ArgusUNPUBLISHED_v01/lung_mechanics_ArgusUNPUBLISHED_v01_units.cellml": {
+      "sha256": "f482b7e8e0b9095e178dbca9b008839e3903cbf70fd5a0800b60b6268a8dc614",
+      "size_bytes": 840
+    },
+    "respiratory/lung_mechanics/ArgusUNPUBLISHED_v01/lung_mechanics_ArgusUNPUBLISHED_v01_modules_config.json": {
+      "sha256": "855790ae3284ef3dff68485d07e1679cef31d3eeb6ad48545b536801746ff089",
+      "size_bytes": 6901
+    },
+    "respiratory/lung_mechanics/ArgusUNPUBLISHED_v01/lung_mechanics_ArgusUNPUBLISHED_v01_tests.yaml": {
+      "sha256": "3aa8f968f6e0e3299bf815b3af52191306e745f54785ac67b9b078a3cc48101d",
+      "size_bytes": 6759
+    },
+    "respiratory/lung_mechanics/ArgusUNPUBLISHED_v01/lung_mechanics_ArgusUNPUBLISHED_v01_references.bib": {
+      "sha256": "90a471463b69f591b820dcd7eb6442dff663d696917cd9f8bad2d852f4f9533d",
+      "size_bytes": 966
+    },
+    "respiratory/lung_mechanics/ArgusUNPUBLISHED_v01/parameterisations/default/default_parameters.json": {
+      "sha256": "c000fe8234846f740db9e042c5d698749a725cb5c8e1ba304f18bea19a5b899d",
+      "size_bytes": 3335
+    }
+  },
+  "defects_found_in_the_library": {
+    "GE_capillary_merge/Albanese2016_v01": "Cannot be validated or run as published. Its equations read three variables its component never declares -- saturation_cap (twice), C_O2_a_capped and C_CO2_a_capped -- so libcellml reports four 'does not correspond with any variable names' errors and no simulator could execute it. Found by validating every pinned module rather than only the ones the loop needs. Pinned anyway, and excluded from COMPOSABLE_MODULES; its sibling GE_capillary carries the same physics for a single capillary and validates cleanly. Pinned by a test so that a fix in the library shows up as a failure rather than going unnoticed.",
+    "tissue_GE_simple/Ursino2001_v02": "Not a defect but a scope limit that behaves like one. It is parameterised for a BRAIN compartment -- its own q_0 note reads 'Ursino2001AnIntegratedModel_divided_into_brain_compartments' -- with metabolic rates of about 10.8 mL/min oxygen against a whole body's 250. Composed into a closed whole-body loop it is hypocapnic by construction: arterial P_CO2 settles near 16 mmHg because a body's minute ventilation is blowing off a brain's carbon dioxide. This is why the reproduction claim rests on the library's open rig, where the mixed-venous point is held at the thesis's values, and not on the closed loop."
+  }
+}

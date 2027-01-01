@@ -1,0 +1,12 @@
+module_and_version,role,sourced_parameters,placeholder_parameters,reviewed_by_library,runs_in_eva,cites,note
+GE_capillary/Albanese2016_v01,"capillary gas exchange, distributed",13,9,false,true,albanese2016integrated spencer1979computational,
+GE_capillary_merge/Albanese2016_v01,capillary gas exchange at a confluence,15,10,false,false,albanese2016integrated spencer1979computational,
+afferent_to_respiratory_efferent/Albanese2016_v01,chemoreceptor drive to respiratory efferent,0,0,false,true,albanese2016integrated ursino2001integrated,"No reference_proposals block at all, so neither sourced nor placeholder: the library has not recorded provenance for this module's parameters. Weaker than a declared placeholder."
+efferent_respiratory_effector/Albanese2016_v01,respiratory rate and muscle pressure from efferent drive,0,0,false,true,albanese2016integrated ursino2001integrated,No reference_proposals block; see the module above.
+gas_transport_simple/Albanese2016_v01,oxygen and carbon dioxide transport in a blood compartment,12,5,false,true,albanese2016integrated spencer1979computational,
+lung_mechanics/ArgusUNPUBLISHED_v01,lung mechanics driven by respiratory muscle pressure,17,2,false,true,albanese2016integrated argus2026unpublished,"UNPUBLISHED version name, but 17 of its 19 parameters are sourced to Albanese. thoracic_cavity/Albanese2016_v01 carries the published pressure relation; this module carries the mechanics around it."
+pulmonary_GE/Albanese2016_v01,alveolar gas exchange,11,7,false,true,albanese2016integrated spencer1979computational,
+respiratory_gas_transport/Albanese2016_v01,dead space and alveolar gas transport,6,7,false,true,albanese2016integrated spencer1979computational,
+thoracic_cavity/Albanese2016_v01,thoracic to external pressure,1,0,false,true,albanese2016integrated spencer1979computational,
+tissue_GE_simple/Ursino2001_v02,tissue gas exchange and oxygen consumption,3,4,false,true,ursino2001integrated spencer1979computational,"Ursino, not Albanese: a different published source."
+venous_gas_mixing/ArgusUNPUBLISHED_v01,venous confluence,0,0,false,true,argus2026circulatory,"UNPUBLISHED by the library's own version name. Pinned because the loop needs a venous confluence, and flagged so no claim rests on it."

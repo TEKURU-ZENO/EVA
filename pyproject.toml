@@ -5,6 +5,7 @@ description = "EVA — Embodied Virtual Anatomy: multi-scale computational human
 readme = "README.md"
 requires-python = "==3.11.*"
 dependencies = [
+    "libcellml>=0.7.2",
     "libroadrunner>=2.12.0",
     "matplotlib>=3.11.2",
     "numpy>=2.4.6",
@@ -68,8 +69,14 @@ disallow_untyped_defs = true
 disallow_incomplete_defs = true
 
 [[tool.mypy.overrides]]
-# Neither ships type stubs.
-module = ["libsbml.*", "roadrunner.*", "scipy.*", "matplotlib.*"]
+# None of these ship type stubs.
+module = [
+    "libcellml.*",
+    "libsbml.*",
+    "roadrunner.*",
+    "scipy.*",
+    "matplotlib.*",
+]
 ignore_missing_imports = true
 
 [tool.coverage.run]

@@ -23,7 +23,6 @@ from backend.simulation.core.contracts import OrganDerivatives, OrganSimulator
 from backend.simulation.core.events import EventEffect, StateEvent
 from backend.simulation.coupling.blood import BloodCompartment
 from backend.simulation.coupling.engine import CouplingEngine
-from backend.simulation.solvers.integrator import IntegrationFailed
 
 FULL = 100.0
 THRESHOLD = 50.0
@@ -45,14 +44,16 @@ class Tank(OrganSimulator):
         return (
             StateEvent(
                 name="refill",
-                trigger=lambda t, pools, state: state.variables["level"] - THRESHOLD,
+                trigger=lambda t, pools, state, signals: (
+                    state.variables["level"] - THRESHOLD
+                ),
                 direction=-1.0,
                 terminal=True,
                 note="a falling crossing of the half-full mark triggers a refill",
             ),
         )
 
-    def apply_event(self, name, t, pools, state) -> EventEffect:
+    def apply_event(self, name, t, pools, state, signals) -> EventEffect:
         assert name == "refill"
         return EventEffect(state={"level": FULL})
 
@@ -86,14 +87,16 @@ class Watcher(Tank):
         return (
             StateEvent(
                 name="halfway",
-                trigger=lambda t, pools, state: state.variables["level"] - THRESHOLD,
+                trigger=lambda t, pools, state, signals: (
+                    state.variables["level"] - THRESHOLD
+                ),
                 direction=-1.0,
                 terminal=False,
                 note="recorded so a report can say when it happened",
             ),
         )
 
-    def apply_event(self, name, t, pools, state) -> EventEffect:
+    def apply_event(self, name, t, pools, state, signals) -> EventEffect:
         raise AssertionError("a non-terminal event must not be applied")
 
 
@@ -102,7 +105,7 @@ class Trespasser(Tank):
 
     name = "trespasser"
 
-    def apply_event(self, name, t, pools, state) -> EventEffect:
+    def apply_event(self, name, t, pools, state, signals) -> EventEffect:
         return EventEffect(state={"somebody_elses_level": 1.0})
 
 
@@ -111,7 +114,7 @@ class PoolTrespasser(Tank):
 
     name = "pool_trespasser"
 
-    def apply_event(self, name, t, pools, state) -> EventEffect:
+    def apply_event(self, name, t, pools, state, signals) -> EventEffect:
         return EventEffect(pools={"plasma_glucose": 0.0})
 
 
@@ -242,20 +245,26 @@ class Stuck(Tank):
 
     name = "stuck"
 
-    def apply_event(self, name, t, pools, state) -> EventEffect:
+    def apply_event(self, name, t, pools, state, signals) -> EventEffect:
         return EventEffect(state={"level": THRESHOLD})
 
 
-def test_an_event_that_never_clears_is_reported_rather_than_hung():
-    """A hang is a worse failure than an error.
+def test_an_event_that_never_clears_fires_once_and_goes_dormant():
+    """Re-arming, not the firing cap, is the answer to this failure mode.
 
-    A module whose effect leaves its trigger at zero re-fires at the same
-    instant for ever. Without a cap the run never returns and never says
-    why, which is the one outcome worse than a stack trace.
+    A module whose effect leaves its own trigger where it found it has not
+    cleared it, and SBML's rule -- which EVA follows -- is that a trigger
+    fires again only once it has become false. So this fires at the crossing
+    and never again, rather than re-firing at the same instant for ever.
+
+    `MAX_EVENT_FIRINGS` remains as a backstop for an event that does clear
+    its trigger and then re-crosses pathologically often; this case no
+    longer reaches it. See `tests/coupling/test_event_rearming.py`.
     """
     engine = _engine({"stuck": Stuck()})
 
-    with pytest.raises(IntegrationFailed) as excinfo:
-        _run(engine, end=PERIOD * 1.5, samples=51)
+    result = _run(engine, end=PERIOD * 3.0, samples=121)
 
-    assert "stuck.refill" in str(excinfo.value)
+    fired = [when for label, when in result.events if label == "stuck.refill"]
+    assert len(fired) == 1, f"fired {len(fired)} times: {fired}"
+    assert fired[0] == pytest.approx(PERIOD, rel=1e-6)

@@ -10,8 +10,10 @@ what this slice does not do. See ledger Ruling 53.
 
 from __future__ import annotations
 
+from backend.organs.respiratory import CITATION as RESPIRATORY_CITATION
 from backend.pharmacology.intervention import METFORMIN_PD_COMPONENT
 from backend.registry.coverage import CoverageEntry, EvidenceTier
+from backend.simulation.standards import endocrine_reference
 
 __all__ = ["REGISTRY", "entry_for"]
 
@@ -19,6 +21,32 @@ _REFERENCE = (
     "Dalla Man, Rizza & Cobelli (2007), IEEE Trans. Biomed. Eng. "
     "54(10):1740-1749, as encoded in BioModels BIOMD0000000379"
 )
+
+#: The cardiovascular-renal reference. The curation status belongs in the
+#: citation, not a footnote: BioModels curates a model by reproducing its
+#: published figures, and this one has not been through that, so every tier
+#: resting on it rests on EVA's own reproduction of the file and on the
+#: file's agreement with resting human physiology -- not on anyone having
+#: checked the file against the paper.
+_CARDIOVASCULAR_REFERENCE = (
+    "Kutumova, Kiselev, Sharipov, Lifshits & Kolpakov (2021), "
+    "Front. Physiol. 12:746300, doi:10.3389/fphys.2021.746300, as encoded in "
+    "BioModels MODEL2202160001 (NON_CURATED)"
+)
+
+
+def _endocrine(axis: str) -> str:
+    """The pinned citation for one endocrine axis, with its curation bound.
+
+    Read from the manifest rather than retyped, and carrying the curation
+    status because that is the difference between "BioModels certified that
+    this encoding reproduces its paper" and "nobody has checked".
+    """
+    entry = endocrine_reference.axis(axis)
+    return (
+        f"{entry.citation} BioModels {entry.model_id} "
+        f"({entry.curation_status}), PMID {entry.pubmed}."
+    )
 
 
 def _absent(component: str, notes: str) -> CoverageEntry:
@@ -115,13 +143,216 @@ REGISTRY: list[CoverageEntry] = [
         ),
         modules=["pharmacokinetics"],
     ),
-    _absent(
-        "cardiovascular",
-        "No heart, vessels or haemodynamics. The reference model has none, and "
-        "the shared blood pools are a compartment owned by the coupling "
-        "engine, not a circulation.",
+    CoverageEntry(
+        component=(
+            "cardiovascular-renal system (four-chamber heart, two circuits, "
+            "glomerular filtration, renin-angiotensin)"
+        ),
+        tier=EvidenceTier.REPRODUCED,
+        citation=_CARDIOVASCULAR_REFERENCE,
+        notes=(
+            "Twenty-three modules partitioned out of the monolithic encoding "
+            "reproduce it pointwise over eight cardiac cycles: worst relative "
+            "deviation 2.6e-06 across all 40 state variables and 2.8e-05 "
+            "across all 71 derived observables, against a criterion of 1e-4, "
+            "excluding the two gated peak-flow observables the manifest "
+            "excludes. All ten of the reference's events are reproduced, each "
+            "declaring which published event it implements. The residual is "
+            "dominated by event timing, not by the equations: the smooth "
+            "renin-angiotensin chain agrees to 1e-14. The assembled system "
+            "also sits inside resting human ranges on every quantity a "
+            "clinician would read -- 79 beats/min, 90 mmHg mean arterial "
+            "pressure, 4.95 L/min cardiac output, 62% ejection fraction, "
+            "110 mL/min GFR -- which is a plausibility gate and not a "
+            "validation against data. Forty-one of the reference's variables "
+            "are declared dynamic and left without a rule, so the downstream "
+            "renin-angiotensin arm, the distal tubular regulatory layer and "
+            "the thirst arm do not run in these modules, which reproduce the "
+            "encoding as deposited. Twenty-eight of those forty-one are "
+            "restored from the authors' own repository in a separate layer "
+            "that leaves these modules untouched -- see the regulated "
+            "nephron entry below. See docs/cardiovascular-partition.md."
+        ),
+        modules=[
+            "left_ventricle",
+            "right_ventricle",
+            "left_atrium",
+            "right_atrium",
+            "systolic_coordination",
+            "systemic_arteries",
+            "systemic_microvessels",
+            "systemic_veins",
+            "pulmonary_arteries",
+            "pulmonary_microvessels",
+            "pulmonary_veins",
+            "neurohumoral_control",
+            "nervous_system",
+            "tissue_metabolism",
+            "body_fluids",
+            "sodium_distribution",
+            "glomerular_filtration",
+            "tubular_sodium",
+            "diuresis",
+            "renin",
+            "angiotensin",
+            "aldosterone",
+            "hormonal_system",
+        ],
     ),
-    _absent("respiratory", "No gas exchange, ventilation or acid-base balance."),
+    CoverageEntry(
+        component="frozen subsystems of the cardiovascular reference",
+        tier=EvidenceTier.NOT_IMPLEMENTED,
+        citation=None,
+        notes=(
+            "Forty-one variables are declared non-constant in the reference "
+            "and given no rule, so they are constants there and in the "
+            "modules that reproduce it -- which is why those modules still "
+            "reproduce it. Enumerated in "
+            "research/literature/cardiovascular_frozen_variables.csv, "
+            "generated from the file. Twenty-eight of the forty-one are "
+            "restored in the regulated nephron from the authors' own "
+            "repository and are no longer absent; this entry now covers the "
+            "remaining thirteen, which are genuine constants of the model "
+            "rather than omissions: haematocrit, maximum stroke volume, the "
+            "Frank-Starling threshold, the oxygen ratio, the six nominal "
+            "compliance weights, plasma potassium, and the pressure arm of "
+            "aldosterone secretion (ksi_map), which the authors' repository "
+            "also leaves without an equation. Restoring the remaining "
+            "sympathetic terms reaches past the nephron into the baroreflex "
+            "and is WP-08, not this work."
+        ),
+    ),
+    CoverageEntry(
+        component=(
+            "respiratory system (ventilation, gas exchange, gas transport, "
+            "chemoreceptor control)"
+        ),
+        tier=EvidenceTier.REPRODUCED,
+        citation=RESPIRATORY_CITATION,
+        notes=(
+            "Six modules reproducing the generated reference: the "
+            "chemoreceptor afferent and its four-limb efferent, the "
+            "bond-graph airway with its muscle waveform, the dead-space and "
+            "alveolar gas compartments, the alveolar-capillary unit and the "
+            "arterial compartment. Eighteen coupled states, integrated "
+            "together, agree with the reference's own trajectory to 2e-7 "
+            "relative over 180 s -- the limit of two independent LSODA runs "
+            "on breath-synchronous variables, not of the partition, whose "
+            "derivatives match to 1e-9 at shared states. The Spencer (1979) "
+            "dissociation curves are checked against Severinghaus (1979), an "
+            "independent published fit, to within 0.027 saturation at "
+            "20-30 mmHg and 0.007 above 50. Arterial P_O2 lands within 9.1% "
+            "and P_CO2 within 6.2% of Albanese thesis Table 2-12. The "
+            "reference is eleven CellML modules pinned by commit with 69 "
+            "checksums; every one of them is marked reviewed: false by the "
+            "library, and the diffusion conductances k_O2/k_CO2 are the "
+            "library's addition to the paper, so what is reproduced is the "
+            "encoding and not the publication."
+        ),
+    ),
+    CoverageEntry(
+        component=(
+            "regulated nephron (proximal, distal and collecting-duct sodium "
+            "reabsorption, aldosterone, antidiuretic hormone, tubular water)"
+        ),
+        tier=EvidenceTier.REPRODUCED,
+        citation=_CARDIOVASCULAR_REFERENCE,
+        notes=(
+            "The SBML deposit of the cardiovascular-renal reference omits "
+            "twenty-eight of the model's equations, leaving twenty-eight "
+            "variables declared and never ruled; all twenty of its submodels "
+            "together carry 109 rules where the authors' own repository "
+            "carries 137. Those twenty-eight are restored here from that "
+            "repository, pinned by commit 8bc2803 with a checksum per "
+            "diagram, and evaluated as written rather than retyped as "
+            "Python. Each one is checked against the constant the deposit "
+            "froze it at, which is the value its equation takes at the "
+            "deposit's own operating point: nineteen of the twenty-seven "
+            "assignments agree to 1e-09, and the eight on the sympathetic "
+            "chain to 1e-05, limited by the deposit's stored sample of the "
+            "mean arterial pressure -- 3.9e-05 mmHg from the pressure the "
+            "frozen drive implies -- and not by the equations, which are "
+            "exact at that pressure. The one restored rate vanishes there, "
+            "as a steady state requires. Five regulated modules close the "
+            "loops this makes possible (angiotensin to aldosterone to the "
+            "distal tubule; drive and angiotensin to the proximal tubule; "
+            "sodium to osmolality to the hormone to tubular water) and each "
+            "agrees with the pinned module it replaces at the reference "
+            "point. Swapped into the assembled system one for one -- same "
+            "count of modules, one added state -- it builds, which is the "
+            "engine's own check that the restored loops close through the "
+            "pools rather than through a signal cycle, and it lands on the "
+            "pinned system's whole-kidney operating point: identical GFR of "
+            "110 mL/min, aldosterone of 108.2 pg/mL and ADH of 3.27 pg/mL, "
+            "urine flow and urinary sodium within 1e-3 relative, and sodium "
+            "excretion equal to intake. Under a threefold rise in AT1-bound "
+            "angiotensin II the pinned system's aldosterone cannot move at "
+            "all and the regulated kidney retains sodium. The pinned modules "
+            "are not modified, so the twenty-three-module reproduction above "
+            "still holds. What is established is agreement at one operating "
+            "point and the direction of each response, not a trajectory."
+        ),
+        modules=[
+            "regulated_aldosterone",
+            "regulated_glomerular_filtration",
+            "regulated_tubular_sodium",
+            "regulated_diuresis",
+            "regulated_hormonal_system",
+        ],
+    ),
+    _absent(
+        "regulated nephron trajectory validation",
+        "The restored equations are checked pointwise at the reference's "
+        "operating point, which is the only thing the SBML deposit can "
+        "check: the regulated model has dynamics the deposit does not have. "
+        "The authors' own simulation output ships in their COMBINE archive "
+        "as BioUML_simulation.csv and is the reference that could check "
+        "them over time. It has not been compared against. Until it is, no "
+        "claim may be made about how the regulated nephron behaves away "
+        "from the operating point beyond the direction of each response.",
+    ),
+    _absent(
+        "tubular secretion",
+        "Reabsorption only. The reference models sodium and water moving "
+        "from the tubule back into the blood and has no secretion of any "
+        "solute into the tubule: no potassium secretion in the distal "
+        "nephron, no proton or ammonium secretion, and no organic anion or "
+        "cation transport. WP-06 names tubular secretion and nothing here "
+        "implements it, so every claim about drug or solute clearance by "
+        "secretion is out of scope, including the one a reader is most "
+        "likely to assume follows from a working reabsorption model.",
+    ),
+    _absent(
+        "potassium regulation",
+        "Plasma potassium enters the aldosterone stimulus as the constant "
+        "4.5 mEq/L that the reference gives it, so the potassium term of "
+        "aldosterone secretion cannot move. There is no potassium pool, no "
+        "intake, no renal handling and no transcellular shift. WP-06 names "
+        "potassium regulation and this is the part of it that is absent.",
+    ),
+    _absent(
+        "acid-base balance",
+        "No pH, no bicarbonate, no buffering and no compensation, "
+        "respiratory or metabolic. The respiratory system above carries "
+        "carbon dioxide as a content and a partial pressure, which is what "
+        "gas exchange needs, but says nothing about the hydrogen ion that "
+        "carbon dioxide implies. Every acid-base claim is therefore out of "
+        "scope, including the one a reader is most likely to assume follows "
+        "from a working CO2 transport model.",
+    ),
+    _absent(
+        "venous gas mixing and the carotid body",
+        "Two of the respiratory system's three boundary conditions have no "
+        "EVA module behind them. The mixed venous point is held at the "
+        "reference's resting values rather than computed from tissue "
+        "extraction, so systemic oxygen consumption does not reach the lung; "
+        "the carotid body's afferent firing is held at its nominal 3.7/s, "
+        "which makes the peripheral chemoreceptor drive exactly zero, so "
+        "hypoxia produces no ventilatory response. The third, pulmonary "
+        "blood flow, is supplied by the cardiovascular system through "
+        "backend/organs/respiratory/coupling.py. These are declared by "
+        "RespiratoryBoundary, which reports itself as unvalidated.",
+    ),
     _absent(
         "nervous",
         "No central or peripheral nervous system. Insulin-independent glucose "
@@ -138,7 +369,217 @@ REGISTRY: list[CoverageEntry] = [
     _absent("lymphatic", "No lymphatic transport or drainage."),
     _absent("reproductive", "No reproductive endocrinology or pregnancy."),
     _absent("integumentary", "No skin, thermoregulation or wound response."),
-    _absent("haematologic", "No blood cells, haemostasis or oxygen carriage."),
+    _absent(
+        "haematologic",
+        "No blood cells or haemostasis. Haematocrit and arterial oxygen "
+        "content appear in the cardiovascular reference as constants feeding "
+        "blood viscosity and oxygen delivery, which is a carriage coefficient "
+        "and not an erythrocyte population.",
+    ),
+    CoverageEntry(
+        component="hypothalamic-pituitary-adrenal axis",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_endocrine("hpa"),
+        notes=(
+            "Four organs and a stressor, partitioned out of the deposit's four "
+            "rate rules: hypothalamus, anterior pituitary, adrenal cortex, and "
+            "the glucocorticoid receptor whose bound complex -- not cortisol "
+            "itself -- gates the pituitary. Every derivative matches the "
+            "reference's own at its initial state to 1e-12, taken from "
+            "roadrunner rather than restated, and a 24-hour run agrees to "
+            "1.6e-07 of each quantity's range. The five identical daily "
+            "stressors produce five falling cortisol peaks, which is "
+            "habituation, and a model feeding cortisol back directly cannot "
+            "produce it: that result is the receptor's, and it is why this "
+            "deposit was pinned. BOUNDS: the deposit is in BioModels' "
+            "non-curated branch, so nobody has certified that it reproduces "
+            "Gupta 2007; it declares no unit for any of its four states, so "
+            "nothing here is in pg/mL and only shapes and ratios may meet "
+            "data; and its stress schedule has five windows and no period, so "
+            "a run past hour 17 is an unstressed axis. The paper's bistability "
+            "is not demonstrated by reproducing one trajectory and is not "
+            "claimed."
+        ),
+        modules=[
+            "circadian_stressor",
+            "hypothalamus",
+            "anterior_pituitary",
+            "adrenal_cortex",
+            "glucocorticoid_receptor",
+        ],
+    ),
+    CoverageEntry(
+        component="growth-hormone axis",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_endocrine("growth_hormone"),
+        notes=(
+            "Five organs and a secretagogue dose: pituitary somatotrophs, two "
+            "hypothalamic somatostatin nuclei that answer to different inputs "
+            "and restrain different targets, the arcuate releasing-hormone "
+            "neurons they gate together, and the injected bolus compartment. "
+            "Derivatives match the reference's to 1e-12; a 12-hour run at 0.05 "
+            "h agrees to 8.4e-09 of each quantity's range. Units are the "
+            "deposit's own: growth hormone in ng/mL, the neuropeptides in "
+            "pg/mL. BOUNDS: non-curated, and -- the important one -- the "
+            "deposit does NOT reproduce the paper's spontaneous pulsatility. "
+            "It carries no delay, and after the bolus every state is constant "
+            "to 1e-09 for the rest of the run. What it reproduces is one "
+            "secretagogue experiment: 10000 pg/(mL*h) from the second hour for "
+            "0.2 h, peaking near 80.4 ng/mL at t=2.245 h. That peak is sharp "
+            "enough that the output grid decides whether it is seen at all "
+            "(40.04 at 0.5 h, 72.13 at 0.1 h, 80.4 only at 0.05 h or finer), so "
+            "any measurement of it must state its grid."
+        ),
+        modules=[
+            "secretagogue_exposure",
+            "somatotrophs",
+            "periventricular_nucleus",
+            "arcuate_somatostatin_neurons",
+            "arcuate_ghrh_neurons",
+            "ghrh_bolus",
+        ],
+    ),
+    CoverageEntry(
+        component="calcium, phosphate and bone homeostasis",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_endocrine("calcium"),
+        notes=(
+            "The largest partition in EVA: 31 species, 58 reactions, 141 "
+            "assignment rules and 268 parameters, split into eight organs by "
+            "the deposit's own seven anatomical compartments -- parathyroid "
+            "gland, vasculature, gut, bone, osteoblast interior, kidney, an "
+            "intracellular phosphate pool -- plus the teriparatide dose, kept "
+            "separate because it is an intervention and a study should be able "
+            "to leave it out. The formulas are read from the committed file "
+            "rather than retyped: the loader's 31 derivatives are bit-identical "
+            "to roadrunner's, 0.0 relative deviation, and each organ resolves "
+            "only the rules its own reactions reach (12 of 141 for the gland, "
+            "66 for bone). Every reaction is owned exactly once. A 96-hour run "
+            "through three dosing events found by root-finding agrees with the "
+            "reference to 2.1e-08 on parathyroid hormone and 2.3e-08 on plasma "
+            "calcium, with the hormone peaking at 426.58 pg/mL. BOUNDS: curated "
+            "means the encoding reproduces the paper's figure, not that the "
+            "paper is right. The deposit is a drug experiment, not a baseline "
+            "-- three 20 microgram subcutaneous doses at hours 12, 36 and 60 -- "
+            "and sampling coarsely enough to miss the 21-minute peak makes it "
+            "look like homeostasis. Bone mineral moves only 9.1e-05 across the "
+            "run, so its 1.5e-07 deviation is a sixth of a percent of its "
+            "movement. And the species `OB` is inert: no reaction touches it "
+            "and no rule assigns it, so a reader taking it for 'the "
+            "osteoblasts' would be reading a constant; the populations that "
+            "work are OBfast, OBslow and ROB1."
+        ),
+        modules=[
+            "parathyroid_gland",
+            "calcium_vasculature",
+            "calcium_gut",
+            "bone_remodelling",
+            "osteoblast_signalling",
+            "renal_calcitriol",
+            "intracellular_phosphate",
+            "teriparatide_dose",
+        ],
+    ),
+    CoverageEntry(
+        component="endocrine, cardiovascular and renal organs in one engine",
+        tier=EvidenceTier.REPRODUCED,
+        citation=_endocrine("calcium"),
+        notes=(
+            "WP-07's acceptance, and exactly what it is shown to mean. The "
+            "cardiovascular partition with WP-06's regulated nephron, the three "
+            "endocrine axes and the glucose-insulin organs of Reference "
+            "Experiment 001 -- 49 organs over 68 pools and 99 state variables "
+            "-- assemble into one engine, which is itself the claim: the "
+            "engine refuses a pool "
+            "with two producers, a signal with none or two, a unit mismatch at a "
+            "boundary and a cycle in the signal graph, so a union that builds "
+            "is a union whose interfaces agree. No pool, signal or organ name "
+            "collides across the three endocrine axes or with the "
+            "cardiovascular and renal partition. Inside the union, with the "
+            "heart beating, every endocrine pool follows its standalone "
+            "trajectory to 1.1e-08 over eight seconds and 5.0e-08 over sixty, "
+            "so composition perturbs nothing. The fluid-regulatory hormones "
+            "WP-07 lists are in the union from the cardiovascular and renal "
+            "reference, not from these three axes. The respiratory partition "
+            "is the one that does not join; see its own absence entry. BOUNDS: "
+            "this is composition, "
+            "not coupling. No hormone from the three axes acts on the "
+            "circulation or on metabolism here, because no pinned deposit "
+            "carries a coefficient for it; see the absence entries."
+        ),
+        modules=[],
+    ),
+    _absent(
+        "thyroid axis",
+        "No thyrotropin, thyroxine or triiodothyronine, and no thyroid gland. "
+        "Not for want of looking: BioModels searches for thyroid, TSH, "
+        "thyroxine, levothyroxine, 'T3 T4 thyroid axis', 'Eisenberg thyroid' "
+        "and 'Bangsgaard' returned nothing pinnable, and the four hits for "
+        "'thyroid' are one adrenal-axis model, one cancer-signalling model "
+        "and two genome-scale metabolic reconstructions of thyroid tissue -- "
+        "no hypothalamic-pituitary-thyroid axis at all. MODEL1006230060 "
+        "carries three inconsistent attributions: its catalogue publication "
+        "is the hypothalamic-pituitary-thyroid axis (Li, Liu and Liu 1995, "
+        "PMID 7772725), its catalogue name is Liu1999_PulsatileSecretion, and "
+        "the deposited file's own notes describe the pulsatile secretion of "
+        "the hypothalamo-pituitary-ADRENAL axis by different authors with a "
+        "DOI belonging to neither. Its five states are unannotated x1..x5, so "
+        "nothing in the file settles which axis it encodes, and it was not "
+        "pinned. Thyrosim's hosts do not resolve, and "
+        "its repositories report no licence, so neither is redistributable.",
+    ),
+    _absent(
+        "catecholamines",
+        "No adrenaline or noradrenaline as secreted hormones, and no adrenal "
+        "medulla. A BioModels search for 'catecholamine' returns one model, "
+        "which is not a secretion-and-clearance mechanism. What EVA has "
+        "instead is sympathetic drive as a signal inside the cardiovascular "
+        "reference -- renal sympathetic nerve activity and the chronotropic "
+        "drive -- which is nervous outflow, not a circulating hormone.",
+    ),
+    _absent(
+        "endocrine action on the circulation and on metabolism",
+        "Cortisol raises blood pressure and opposes insulin, growth hormone is "
+        "diabetogenic, and parathyroid hormone acts on the renal tubule. All "
+        "three are real and none is quantified by anything pinned here: the "
+        "three endocrine deposits carry no coefficient linking their hormones "
+        "to the cardiovascular, renal or metabolic equations. The axes "
+        "therefore compose with those simulators without acting on them, and "
+        "the gains are left absent rather than invented.",
+    ),
+    _absent(
+        "respiratory composition with the cardiovascular partition",
+        "The respiratory organs do not join the integrated system. "
+        "`pulmonary_gas_exchange` publishes the arterial oxygen content and so "
+        "does the cardiovascular partition's `tissue_metabolism`, and the "
+        "engine refuses a signal with two producers. The refusal is right: the "
+        "two compute the same quantity by different routes, one from alveolar "
+        "gas and one from the cardiovascular reference's own equation, and "
+        "choosing between them is a modelling judgement about which is "
+        "authoritative -- the same kind of substitution WP-06 made for the "
+        "nephron, which took a restored equation set to justify. Nothing in "
+        "the union consumes the signal today, so the collision costs nothing "
+        "until it is resolved, and it is not resolved by silently dropping "
+        "one producer.",
+    ),
+    _absent(
+        "multi-scale integration of beat-resolved circulation with endocrine time",
+        "The cardiovascular partition resolves individual heartbeats, each a "
+        "terminal event the engine stops and restarts at, while the endocrine "
+        "axes run over hours and days. Measured, a day of the union needs tens "
+        "of thousands of event restarts against a guard of 1000, and a "
+        "24-hour attempt spends 461 seconds before being refused. Running the "
+        "union over an endocrine span needs averaging, multi-rate stepping or "
+        "a beat-free circulation model, none of which EVA has.",
+    ),
+    _absent(
+        "endocrine axes against patient data",
+        "All three axes are checked against their deposits and, for calcium, "
+        "against a curated encoding of its paper's figure. None has been "
+        "compared with measured hormone trajectories from people. The HPA "
+        "deposit's quantities are dimensionless, so for that axis such a "
+        "comparison needs a scale the deposit does not supply.",
+    ),
     _absent(
         "molecular scale",
         "No gene expression, protein interaction or signalling networks. "

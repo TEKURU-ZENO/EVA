@@ -49,6 +49,13 @@ class Trajectory:
     #: Empty for a run whose modules declared none, which is every run that
     #: existed before contract V2.
     events: tuple[tuple[str, float], ...] = ()
+    #: `(label, time, state)` for the same firings. The state is the solver's
+    #: own interpolation at the crossing, which is not in `y`: a terminal
+    #: event stops the run between requested output points, so the last
+    #: column of `y` is the last *sample* before the crossing and is earlier
+    #: than it by however coarse the sampling is. An effect computed from
+    #: that state rewinds the state while advancing the clock.
+    event_states: tuple[tuple[str, float, np.ndarray], ...] = ()
 
     def __getitem__(self, name: str) -> np.ndarray:
         try:
@@ -162,6 +169,7 @@ def integrate(
         )
 
     fired: list[tuple[str, float]] = []
+    crossings: list[tuple[str, float, np.ndarray]] = []
     if events is not None:
         labels = list(event_names or [f"event_{i}" for i in range(len(events))])
         if len(labels) != len(events):
@@ -172,6 +180,14 @@ def integrate(
         for label, times in zip(labels, solution.t_events, strict=True):
             fired.extend((label, float(when)) for when in times)
         fired.sort(key=lambda item: item[1])
+        for label, times, states in zip(
+            labels, solution.t_events, solution.y_events, strict=True
+        ):
+            crossings.extend(
+                (label, float(when), np.asarray(row, dtype=float))
+                for when, row in zip(times, states, strict=True)
+            )
+        crossings.sort(key=lambda item: item[1])
 
     stopped_early = bool(fired) and solution.t.size and solution.t[-1] < t_span[1]
     if solution.y.shape[1] != t_eval.size and not stopped_early:
@@ -190,4 +206,10 @@ def integrate(
                     f"wrong, not that the tolerance is too tight."
                 )
 
-    return Trajectory(time=solution.t, y=solution.y, names=names, events=tuple(fired))
+    return Trajectory(
+        time=solution.t,
+        y=solution.y,
+        names=names,
+        events=tuple(fired),
+        event_states=tuple(crossings),
+    )

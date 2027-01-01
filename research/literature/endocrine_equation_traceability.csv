@@ -1,0 +1,73 @@
+axis,biomodels_id,curation_status,kind,reference_symbol,eva_module,eva_pool_or_state,agreement
+hpa,MODEL1006230036,NON_CURATED,rate rule,c,hypothalamus,hypophyseal_portal_crh,derivatives 1e-12; 24 h trajectory 1.6e-07 of range
+hpa,MODEL1006230036,NON_CURATED,rate rule,a,anterior_pituitary,plasma_corticotropin,derivatives 1e-12; 24 h trajectory 1.6e-07 of range
+hpa,MODEL1006230036,NON_CURATED,rate rule,o,adrenal_cortex,plasma_cortisol,derivatives 1e-12; 24 h trajectory 1.6e-07 of range
+hpa,MODEL1006230036,NON_CURATED,rate rule,r,glucocorticoid_receptor,glucocorticoid_receptor,derivatives 1e-12; 24 h trajectory 1.6e-07 of range
+hpa,MODEL1006230036,NON_CURATED,assignment rule,f,circadian_stressor,psychosocial_stress_input,derivatives 1e-12; 24 h trajectory 1.6e-07 of range
+growth_hormone,MODEL0912096133,NON_CURATED,rate rule,GH,somatotrophs,plasma_growth_hormone,derivatives 1e-12; 12 h bolus run 8.4e-09 of range
+growth_hormone,MODEL0912096133,NON_CURATED,rate rule,SRIF_PeV,periventricular_nucleus,periventricular_somatostatin,derivatives 1e-12; 12 h bolus run 8.4e-09 of range
+growth_hormone,MODEL0912096133,NON_CURATED,rate rule,SRIF_ArC,arcuate_somatostatin_neurons,arcuate_somatostatin,derivatives 1e-12; 12 h bolus run 8.4e-09 of range
+growth_hormone,MODEL0912096133,NON_CURATED,rate rule,GHRH,arcuate_ghrh_neurons,hypophyseal_portal_ghrh,derivatives 1e-12; 12 h bolus run 8.4e-09 of range
+growth_hormone,MODEL0912096133,NON_CURATED,rate rule,ghr_GHRH,ghrh_bolus,injected_ghrh,derivatives 1e-12; 12 h bolus run 8.4e-09 of range
+growth_hormone,MODEL0912096133,NON_CURATED,assignment rule,inject,ghrh_bolus,injected_ghrh,derivatives 1e-12; 12 h bolus run 8.4e-09 of range
+growth_hormone,MODEL0912096133,NON_CURATED,assignment rule,F1_GHS,somatotrophs,plasma_growth_hormone,derivatives 1e-12; 12 h bolus run 8.4e-09 of range
+growth_hormone,MODEL0912096133,NON_CURATED,assignment rule,F2_GHS,arcuate_ghrh_neurons,hypophyseal_portal_ghrh,derivatives 1e-12; 12 h bolus run 8.4e-09 of range
+growth_hormone,MODEL0912096133,NON_CURATED,assignment rule (restated derivative; not evaluated),dghr_GHRH_dt,ghrh_bolus,injected_ghrh,derivatives 1e-12; 12 h bolus run 8.4e-09 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),PTH_production,calcium_vasculature,plasma_parathyroid_hormone,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),PTH_administration,teriparatide_dose,plasma_parathyroid_hormone subcutaneous_teriparatide,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),PTH_degradation,calcium_vasculature,plasma_parathyroid_hormone,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (PTH_Gland),PTH_gland_pool_production,parathyroid_gland,calcium_S,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (PTH_Gland),PTH_gland_pool_degradation,parathyroid_gland,calcium_S,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (PTH_Gland),PTH_max_capacity_increase,parathyroid_gland,calcium_PTmax,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (PTH_Gland),PTH_max_capacity_decrease,parathyroid_gland,calcium_PTmax,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),Calcitriol_production,calcium_vasculature,plasma_calcitriol,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),Calcitriol_degradation,calcium_vasculature,plasma_calcitriol,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),SC_in,calcium_vasculature,calcium_SC,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),SC_out,calcium_vasculature,calcium_SC,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Kidney),alpha_hydroxylase_production,renal_calcitriol,renal_alpha_hydroxylase,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Kidney),alpha_hydroxylase_degradation,renal_calcitriol,renal_alpha_hydroxylase,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (transport),Ca_flux_from_Bone,bone_remodelling,calcium_Q plasma_calcium,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (transport),Ca_absorption,calcium_gut,gut_calcium plasma_calcium,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (transport),Ca_flux_to_Bone,bone_remodelling,calcium_Q plasma_calcium,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),Ca_filtration,calcium_vasculature,plasma_calcium,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Gut),Ca_oral_intake,calcium_gut,gut_calcium,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),PO4_transfer_from_bone,calcium_vasculature,extracellular_phosphate,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (transport),PO4_absorption,calcium_gut,extracellular_phosphate gut_phosphate,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (transport),PO4_flux_from_intracellular,intracellular_phosphate,extracellular_phosphate intracellular_phosphate,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),PO4_transfer_to_bone,calcium_vasculature,extracellular_phosphate,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Vasculature),PO4_filtration,calcium_vasculature,extracellular_phosphate,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (transport),PO4_flux_to_intracellular,intracellular_phosphate,extracellular_phosphate intracellular_phosphate,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Gut),PO4_oral_intake,calcium_gut,gut_phosphate,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Gut),Intestinal_calcium_in,calcium_gut,calcium_R,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Gut),Intestinal_calcium_out,calcium_gut,calcium_R,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),HAp_prouction,bone_remodelling,bone_hydroxyapatite,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),HAp_out,bone_remodelling,bone_hydroxyapatite,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),OBfast_fraction,bone_remodelling,calcium_OBfast,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),OBfast_degradation,bone_remodelling,calcium_OBfast,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),OBslow_fraction,bone_remodelling,calcium_OBslow,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),OBslow_degradation,bone_remodelling,calcium_OBslow,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),Osteoclast_production,bone_remodelling,osteoclasts,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),Osteoclast_degradation,bone_remodelling,osteoclasts,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),Responding_Osteoblast_production,bone_remodelling,calcium_ROB1,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),Responding_Osteoblast_degradation,bone_remodelling,calcium_ROB1,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),TGFB_production,bone_remodelling,calcium_TGFB,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),TGFB_activation,bone_remodelling,calcium_TGFB calcium_TGFBact,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),TGFB_degradation,bone_remodelling,calcium_TGFBact,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),RANKL_production,bone_remodelling,calcium_L,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),RANKL_degradation,bone_remodelling,calcium_L,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),RANK_production,bone_remodelling,calcium_RNK,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),RANK_degradation,bone_remodelling,calcium_RNK,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),OPG_production,bone_remodelling,calcium_O,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),OPG_degradation,bone_remodelling,calcium_O,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),RANKLRANKL_association,bone_remodelling,calcium_L calcium_M calcium_RNK,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),RANKLRANKL_dissociation,bone_remodelling,calcium_L calcium_M calcium_RNK,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),OPGRANKL_association,bone_remodelling,calcium_N,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),OPGRANKL_dissociation,bone_remodelling,calcium_N,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),Ca_to_intracellular_transfer,bone_remodelling,calcium_Q calcium_Qbone,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Bone),Ca_to_extracellular_transfer,bone_remodelling,calcium_Q calcium_Qbone,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Osteoblast_Intracellular),RunX2_production,osteoblast_signalling,calcium_RX2,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Osteoblast_Intracellular),RunX2_degradation,osteoblast_signalling,calcium_RX2,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Osteoblast_Intracellular),CREB_production,osteoblast_signalling,calcium_CREB,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Osteoblast_Intracellular),CREB_degradation,osteoblast_signalling,calcium_CREB,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Osteoblast_Intracellular),Bcl2_production,osteoblast_signalling,calcium_BCL2,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range
+calcium,BIOMD0000000613,CURATED,reaction (Osteoblast_Intracellular),Bcl2_degradation,osteoblast_signalling,calcium_BCL2,derivatives bit-exact (0.0); 96 h run 2.1e-08 of range

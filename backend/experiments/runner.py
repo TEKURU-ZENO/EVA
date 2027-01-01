@@ -79,9 +79,17 @@ def _unvalidated_components(
 
     * the coverage registry, for modules in the assembled engine;
     * the scenario's interventions, each listed with its tier;
-    * the scenario's parameter set, if any value in it is marked unsourced --
-      the type 2 diabetes scenario changes no module at all, so inspecting
+    * the scenario's parameter set, one component per unsourced value -- the
+      type 2 diabetes scenario changes no module at all, so inspecting
       modules alone would pass it through unlabelled.
+
+    One component per parameter, rather than one sentence listing them,
+    because `compare_scenarios` unions these lists across runs. A sentence
+    is not a component: two scenarios with overlapping but unequal sets
+    produced two sentences that both survived the union and read as a
+    duplicated caveat, while merging them would have claimed the untreated
+    scenario used the drug's parameters. Named one by one, the union says
+    exactly what is true of at least one run and no more.
     """
     from backend.registry.coverage import unvalidated_components
 
@@ -97,9 +105,9 @@ def _unvalidated_components(
     from backend.experiments.config import effective_parameters
 
     parameters = effective_parameters(config)
-    unsourced = sorted(key for key in parameters.unsourced if key in parameters.values)
-    if unsourced:
-        components.append(f"unsourced parameter values in use: {', '.join(unsourced)}")
+    for key in sorted(parameters.unsourced):
+        if key in parameters.values:
+            components.append(f"unsourced parameter value: {key}")
 
     return components
 

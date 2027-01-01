@@ -134,6 +134,7 @@ name = "eva"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "libcellml" },
     { name = "libroadrunner" },
     { name = "matplotlib" },
     { name = "numpy" },
@@ -152,6 +153,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "libcellml", specifier = ">=0.7.2" },
     { name = "libroadrunner", specifier = ">=2.12.0" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "numpy", specifier = ">=2.4.6" },
@@ -221,6 +223,21 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/f4/ce/a7dc71353dd06a4cbe02222773f52d4a28c81e5a452a75797f8ed113dc99/kiwisolver-1.5.1-pp311-pypy311_pp73-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:5daa1f19e097050b9c4d9a78fcc9263cb96c9dfae08037ddc1b7c4ad1889f2a2", size = 79891, upload-time = "2026-08-28T10:28:22.936Z" },
     { url = "https://files.pythonhosted.org/packages/10/b1/d61c61a84ff85d1a36a99df2c152b59ffedb1d356c598902aba44abcdb60/kiwisolver-1.5.1-pp311-pypy311_pp73-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:cdaeeb6c350106df6bf9d873395973e5f066a9713200b72cd64f55d0a3eafab6", size = 77605, upload-time = "2026-08-28T10:28:24.322Z" },
     { url = "https://files.pythonhosted.org/packages/d3/52/5aef56f21a460a6e43ab3cdfc7697d59d7b87deb0ec97a0f7b91aa4a521b/kiwisolver-1.5.1-pp311-pypy311_pp73-win_amd64.whl", hash = "sha256:17851e5dad4484be0cbccbde3b15331deae036de9aebd45eed964487802b172f", size = 98465, upload-time = "2026-08-28T10:28:25.696Z" },
+]
+
+[[package]]
+name = "libcellml"
+version = "0.7.2"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1f/b7/2b03be82f480fdcff31859d6070b3e44112fc0d35ec743a60ddf793f37db/libcellml-0.7.2-cp310-abi3-macosx_10_9_x86_64.whl", hash = "sha256:354598f92ccd6454aa22a2d9c78067e8bad2c1485b51be0138b706c90adc74a3", size = 1825351, upload-time = "2026-10-20T05:25:28.629Z" },
+    { url = "https://files.pythonhosted.org/packages/73/2d/63e30c971717fba5f4cc497a2e181bf39135d38efc6cf31eee09a845333a/libcellml-0.7.2-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:d3c2c04f56d85c9d5df7bc46216f8f38501cef33affcff268247212ba7168368", size = 1768930, upload-time = "2026-10-20T05:25:30.348Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/c8/95325a420dcda7416cc7f737b2b6d3c8cd4817f0a3f15b0442f57ef58dde/libcellml-0.7.2-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:d293a00a860339e7ba10ebe0747ddf93f29ed805d44ac8241b7cbfe241a23e24", size = 2201056, upload-time = "2026-10-20T05:25:32.055Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/26/9665e3f6760455b75df16f7c60981dc448afc76fa6446c802fda0cb206e5/libcellml-0.7.2-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:a6f6fe7373034b8d4b8ba5f8c5ae3ad219357985f609496b09602d38e14240f9", size = 2363906, upload-time = "2026-10-20T05:25:33.754Z" },
+    { url = "https://files.pythonhosted.org/packages/0a/d9/c8bd20bd72e4fde0471339bbb1b456db3c7f8d3770251e893a1407ce1e2f/libcellml-0.7.2-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:8e38041df3648727f478075166f9bacb139902b512b28f278154bad118b28e92", size = 2201935, upload-time = "2026-10-20T05:25:35.229Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/a4/38a38e163bd93e8434f5573180314b5b4bc2a92dfc38c5d901a6e106f797/libcellml-0.7.2-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:3b6a520a6ad9798549d05a9e97ee870de141c04af0a3f2844e494f1bbe967220", size = 2350592, upload-time = "2026-10-20T05:25:36.735Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/0b/3e6ca405f65832e72966c4c345c6efe678308be8cc0b76d6168ad762e6ad/libcellml-0.7.2-cp310-abi3-win_amd64.whl", hash = "sha256:00384f2ea5b62254fa8132cda6ec63074a5be33e8cad519d3297d7ef150d656d", size = 2287859, upload-time = "2026-10-20T05:25:38.174Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/13/53b5e58dcb5a4ca6a39d33aa2bb47f72e1b6858b85a8d88c5e944f94b33b/libcellml-0.7.2-cp310-abi3-win_arm64.whl", hash = "sha256:9577f690caa5d88d0b737ab297576fb746d5ea89b78aa96b46af95c1824e6d0e", size = 2239361, upload-time = "2026-10-20T05:25:39.632Z" },
 ]
 
 [[package]]

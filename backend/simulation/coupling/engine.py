@@ -69,6 +69,24 @@ MAX_EVENT_FIRINGS = 1000
 IMPLICIT_MAX_SWEEPS = 200
 IMPLICIT_TOLERANCE = 1e-12
 
+#: How close two event roots must be to count as the same instant, as a
+#: multiple of the floating-point spacing at that time. `solve_ivp` brackets
+#: each root with `xtol = 4 * eps`, so two events on one crossing -- both
+#: ventricles recording a peak flow at the start of systole, for instance --
+#: come back as roots differing in the last bit or two. Below this they are
+#: not separable by anything the solver knows.
+COINCIDENT_EVENT_ULPS = 8.0
+
+#: How far a trigger must have travelled towards zero, as a fraction of how
+#: far it had to go, before the engine treats it as having reached zero at
+#: the same instant as another event. The sign of a trigger *at* a crossing
+#: is noise -- it is zero to within the last bit, and whether the last bit
+#: falls above or below decides nothing physical -- so coincidence cannot be
+#: read off the sign. This asks a scale-free question instead, in the
+#: trigger's own units: has it closed all but a billionth of its distance?
+#: A trigger genuinely short of its crossing has closed far less.
+COINCIDENT_TRIGGER_RATIO = 1e-9
+
 #: Prefix marking a signal the engine supplies: the summed derivative of a pool.
 RATE_PREFIX = "rate:"
 
@@ -133,6 +151,20 @@ def _strongly_connected(graph: dict[str, set[str]]) -> list[set[str]]:
     return components
 
 
+def _is_false(event: StateEvent, value: float) -> bool:
+    """Whether `value` puts this event's trigger on its pre-crossing side.
+
+    SBML's rule for when an event may fire again is that its trigger has
+    become false, and the direction is what says which side false is: an
+    event that fires on a rising crossing is false below zero. Zero itself is
+    neither, which is why the caller never asks this question about the value
+    at a crossing without also checking that the effect moved it.
+    """
+    return (event.direction > 0.0 and value < 0.0) or (
+        event.direction < 0.0 and value > 0.0
+    )
+
+
 class SignalCycle(Exception):
     """Module signal dependencies cannot be ordered."""
 
@@ -195,6 +227,17 @@ class CouplingEngine:
             self._organ_variables[key] = list(state.variables)
             self._organ_units[key] = dict(state.units)
             self._initial_values[key] = list(state.variables.values())
+
+        #: Set by `assemble_rhs`; the event paths evaluate through it rather
+        #: than reimplementing the module ordering.
+        self._evaluate_all: (
+            Callable[[float, np.ndarray], tuple[np.ndarray, dict[str, float]]] | None
+        ) = None
+        self._published_cache: tuple[tuple[float, bytes], dict[str, float]] | None = (
+            None
+        )
+        #: False only while an event trigger is being probed off the solution.
+        self._recording = True
 
         self._slices: dict[str, slice] = {}
         offset = len(self._pool_names)
@@ -800,10 +843,11 @@ class CouplingEngine:
                 derivative[self._pool_index[source]] -= rate
                 derivative[self._pool_index[target]] += rate
             published.update(result.signals)
-            for signal, value in result.signals.items():
-                history = self._history.get(signal)
-                if history is not None:
-                    history.record(t, value)
+            if self._recording:
+                for signal, value in result.signals.items():
+                    history = self._history.get(signal)
+                    if history is not None:
+                        history.record(t, value)
 
         def settle(
             group: tuple[str, ...],
@@ -865,7 +909,9 @@ class CouplingEngine:
                     derivative,
                 )
 
-        def rhs(t: float, y: np.ndarray) -> np.ndarray:
+        def evaluate_all(
+            t: float, y: np.ndarray
+        ) -> tuple[np.ndarray, dict[str, float]]:
             derivative = np.zeros(self._width, dtype=float)
             pools = {name: float(y[index]) for name, index in self._pool_index.items()}
             published: dict[str, float] = {}
@@ -883,9 +929,140 @@ class CouplingEngine:
                 else:
                     settle(stage, t, y, pools, published, derivative)
 
-            return derivative
+            return derivative, published
+
+        # Kept so the event paths can ask what the signals were at an
+        # instant the solver probed. They need the same evaluation the
+        # right-hand side performs, and building a second one would be two
+        # implementations of the module ordering.
+        self._evaluate_all = evaluate_all
+        self._published_cache = None
+
+        def rhs(t: float, y: np.ndarray) -> np.ndarray:
+            return evaluate_all(t, y)[0]
 
         return rhs
+
+    # -- signals at an instant ---------------------------------------------
+
+    def _published_at(self, t: float, y: np.ndarray) -> dict[str, float]:
+        """Every signal, as it stood at `(t, y)`.
+
+        Memoised on the exact point, because the solver asks each of the
+        declared triggers in turn at the same probe and a cardiac model
+        declares ten of them. Recording into the delay history is suppressed:
+        a probe is a guess about where the solution goes, and writing it into
+        a history that `SignalHistory.record` then truncates would let a
+        root-find rewrite the past.
+        """
+        if self._evaluate_all is None:
+            raise RuntimeError(
+                "signals were asked for before a right-hand side was built; "
+                "call assemble_rhs() first"
+            )
+        token = (t, y.tobytes())
+        if self._published_cache is not None and self._published_cache[0] == token:
+            return self._published_cache[1]
+
+        self._recording = False
+        try:
+            published = self._evaluate_all(t, np.asarray(y, dtype=float))[1]
+        finally:
+            self._recording = True
+        self._published_cache = (token, published)
+        return published
+
+    def published_signals(self, t: float, y: np.ndarray) -> dict[str, float]:
+        """Every signal the modules publish at one instant of one state.
+
+        The single-point form of `observables`, for a caller that has a state
+        vector rather than a trajectory: a benchmark timing one evaluation, a
+        diagnostic asking why a derivative came out as it did. Returns the
+        values the right-hand side itself computed, not a recomputation.
+        """
+        if self._evaluate_all is None:
+            raise RuntimeError(
+                "published_signals() needs a right-hand side; call run() or "
+                "assemble_rhs() on this engine first"
+            )
+        return dict(self._published_at(float(t), y))
+
+    def observables(self, trajectory: Trajectory) -> dict[str, np.ndarray]:
+        """Every published signal, along a trajectory the engine produced.
+
+        A `Trajectory` carries state and nothing else, which is the right
+        thing for a state vector and leaves out most of what a model says.
+        Of the cardiovascular reference's 109 variables, 85 are assignment
+        rules -- every pressure, every flow, the filtration rate, the whole
+        renal haemodynamic chain -- and none of them is state. A comparison
+        against that reference restricted to state would be a comparison
+        against a quarter of it.
+
+        So the right-hand side is replayed at each output time and the
+        signals are collected. That is not a second implementation of
+        anything: it is the same `evaluate_all` the solver called, which is
+        why the values are what the integration actually used rather than a
+        reconstruction that might differ.
+
+        It costs one right-hand-side evaluation per output point, and it
+        requires that the trajectory came from this engine with this state
+        layout -- a mismatched width raises rather than silently reading the
+        wrong columns.
+        """
+        if self._evaluate_all is None:
+            raise RuntimeError(
+                "observables() needs a right-hand side; call run() or "
+                "assemble_rhs() on this engine first"
+            )
+        if trajectory.y.shape[0] != self._width:
+            raise ValueError(
+                f"trajectory has {trajectory.y.shape[0]} variables, this "
+                f"engine has {self._width}: it came from another system"
+            )
+
+        collected: dict[str, list[float]] = {}
+        for index, moment in enumerate(trajectory.time):
+            published = self._published_at(float(moment), trajectory.y[:, index])
+            for name, value in published.items():
+                collected.setdefault(name, []).append(value)
+
+        expected = len(trajectory.time)
+        for name, values in collected.items():
+            if len(values) != expected:
+                raise RuntimeError(
+                    f"signal {name!r} was published at {len(values)} of "
+                    f"{expected} output times. A signal that appears at some "
+                    f"evaluations and not others means a module returned it "
+                    f"conditionally, which the contract does not allow."
+                )
+        return {
+            name: np.array(values, dtype=float) for name, values in collected.items()
+        }
+
+    def _event_signals(self, key: str, t: float, y: np.ndarray) -> dict[str, float]:
+        """The signals module `key` may see at an event.
+
+        Its declared requirements and its own publications, and nothing else.
+        Handing an event the whole published set would make `required_signals`
+        advisory, and a declared interface nobody enforces tells a reader
+        nothing. `rate:<pool>` requirements are excluded: a pool derivative is
+        not a published signal, and an event that wanted one would be asking
+        what the solution was about to do rather than what it is.
+        """
+        module = self._modules[key]
+        wanted = {
+            name
+            for name in (module.required_signals() | module.provided_signals())
+            if not name.startswith(RATE_PREFIX)
+        }
+        if not wanted:
+            return {}
+        published = self._published_at(t, y)
+        signals = {name: published[name] for name in wanted if name in published}
+        for signal, factor, offset in self._applied_conversions[key]:
+            if signal in signals:
+                signals[signal] = signals[signal] * factor + offset
+        return signals
 
     def _event_specs(
         self,
@@ -912,7 +1089,14 @@ class CouplingEngine:
                 t: float, y: np.ndarray, key: str = key, event: StateEvent = event
             ) -> float:
                 unpacked = self.unpack(y)
-                return float(event.trigger(t, unpacked.pools, unpacked.organs[key]))
+                return float(
+                    event.trigger(
+                        t,
+                        unpacked.pools,
+                        unpacked.organs[key],
+                        self._event_signals(key, t, y),
+                    )
+                )
 
             trigger.terminal = event.terminal  # type: ignore[attr-defined]
             trigger.direction = event.direction  # type: ignore[attr-defined]
@@ -926,17 +1110,28 @@ class CouplingEngine:
         event: StateEvent,
         when: float,
         state: np.ndarray,
+        onto: np.ndarray | None = None,
     ) -> np.ndarray:
         """Ask the module what the crossing does, and hold it to its interface.
 
         The same rule as every other thing a module returns: its own
         variables, and only pools it declared. An event that could write
         anywhere would undo the isolation the whole contract is for.
+
+        `state` is what the module reads and `onto` is what the answer is
+        written to, which differ only when several events fire on the same
+        instant: each is then computed from the crossing state and applied to
+        the running result, so a module's effect never depends on whether
+        another module's effect happened to be applied first.
         """
         unpacked = self.unpack(state)
         module = self._modules[key]
         effect = module.apply_event(
-            event.name, when, unpacked.pools, unpacked.organs[key]
+            event.name,
+            when,
+            unpacked.pools,
+            unpacked.organs[key],
+            self._event_signals(key, when, state),
         )
 
         variables = self._organ_variables[key]
@@ -958,7 +1153,7 @@ class CouplingEngine:
                 f"interface; declare the pool or leave it alone."
             )
 
-        updated = np.array(state, dtype=float, copy=True)
+        updated = np.array(state if onto is None else onto, dtype=float, copy=True)
         offset = self._slices[key].start
         for position, variable in enumerate(variables):
             if variable in effect.state:
@@ -987,6 +1182,19 @@ class CouplingEngine:
         """
         wrapped = self._solver_events(specs)
         labels = [label for label, _key, _event in specs]
+        #: A terminal event is disarmed by firing and re-armed once its
+        #: trigger is back on the far side of zero. Without it, an event
+        #: whose effect does not clear its own trigger -- six of the
+        #: cardiovascular reference's ten, which only record a flow -- is
+        #: re-found at the instant the integration resumes, for ever.
+        #: Non-terminal events are never disarmed: nothing stopped, so
+        #: there is nothing to resume from.
+        armed = dict.fromkeys(labels, True)
+        #: When each terminal event last fired. At that instant its trigger
+        #: is zero to within the last bit, so the sign there is noise and the
+        #: only thing that may re-arm it is its own effect having moved the
+        #: value. At any later restart the ordinary test applies.
+        fired_at: dict[str, float] = {}
 
         state = self.initial_vector()
         remaining = t_eval
@@ -1004,6 +1212,17 @@ class CouplingEngine:
             cursor = left
 
             while True:
+                for index, (label, _key, event) in enumerate(specs):
+                    if armed[label] or fired_at.get(label) == cursor:
+                        continue
+                    armed[label] = _is_false(event, wrapped[index](cursor, state))
+
+                active = [index for index, label in enumerate(labels) if armed[label]]
+
+                # Kept so a coincident crossing can be told from one that
+                # was already true when this segment started.
+                opening = np.array(state, dtype=float, copy=True)
+
                 still_wanted = wanted[wanted >= cursor]
                 sampled = np.unique(np.concatenate([[cursor], still_wanted, [right]]))
                 segment = integrate(
@@ -1012,8 +1231,8 @@ class CouplingEngine:
                     t_span=(cursor, right),
                     t_eval=sampled,
                     names=names,
-                    events=wrapped,
-                    event_names=labels,
+                    events=[wrapped[index] for index in active] or None,
+                    event_names=[labels[index] for index in active] or None,
                     **solver_kwargs,
                 )
 
@@ -1045,12 +1264,75 @@ class CouplingEngine:
                         f"a worse failure than an error."
                     )
 
-                # The earliest: the solver stops at the first terminal
-                # crossing, and if two coincide the earlier one is the one
-                # the solution actually reached.
-                label, when = min(terminal, key=lambda item: item[1])
-                key, event = next((k, e) for lbl, k, e in specs if lbl == label)
-                state = self._apply_event(label, key, event, when, state)
+                # The earliest crossing, and every event that coincides
+                # with it. Applying only one and resuming leaves the others
+                # on the far side of their own triggers with no sign change
+                # left to find, so they would never fire: both ventricles of
+                # the cardiovascular reference record a peak flow on the same
+                # instant, and one of the two recorders would stay at its
+                # initial value for the whole run.
+                when = min(moment for _label, moment in terminal)
+                window = COINCIDENT_EVENT_ULPS * np.spacing(max(1.0, abs(when)))
+                coincident = [
+                    lbl for lbl, moment in terminal if moment - when <= window
+                ]
+                # The solver's interpolation at the crossing, not the last
+                # column of the segment: a terminal event stops the run
+                # between requested samples, so that column is earlier than
+                # the crossing and resuming from it rewinds the state.
+                crossing = next(
+                    row
+                    for lbl, moment, row in segment.event_states
+                    if lbl in coincident and abs(moment - when) <= window
+                )
+                # `solve_ivp` reports the roots of a step only up to the
+                # first terminal one in time order, so a second event on the
+                # same crossing never appears in `segment.events` at all --
+                # clustering the reported roots cannot find it. It is found
+                # here instead, by asking the question directly: which armed
+                # terminal event was false when this segment opened and is
+                # true by the crossing? Those have crossed too, and applying
+                # only the one the solver named would leave them on the far
+                # side of their own triggers with no sign change left to
+                # find. Both ventricles of the cardiovascular reference
+                # record a peak flow on the same instant.
+                for index, (label, _key, event) in enumerate(specs):
+                    if not event.terminal or not armed[label] or label in coincident:
+                        continue
+                    before = wrapped[index](cursor, opening)
+                    if not _is_false(event, before):
+                        continue
+                    at_crossing = wrapped[index](when, crossing)
+                    if not _is_false(event, at_crossing) or abs(at_crossing) <= (
+                        COINCIDENT_TRIGGER_RATIO * abs(before)
+                    ):
+                        coincident.append(label)
+                        # Reported as well as applied: the solver never
+                        # named it, and an event that changed the state
+                        # without appearing in the run's event list would
+                        # be invisible to anything reading the result.
+                        fired.append((label, float(when)))
+
+                state = np.array(crossing, dtype=float, copy=True)
+                for label in coincident:
+                    key, event = next((k, e) for lbl, k, e in specs if lbl == label)
+                    state = self._apply_event(
+                        label, key, event, when, crossing, onto=state
+                    )
+                    armed[label] = False
+                # An event re-arms at the instant it fires only if its own
+                # effect moved its trigger -- compared exactly, not against a
+                # tolerance, because at the crossing the trigger is zero to
+                # within the last bit and its sign there says nothing. A
+                # recorder leaves the value untouched and stays disarmed; a
+                # refill moves it to the far side and is armed again at once.
+                for label in coincident:
+                    index = labels.index(label)
+                    event = specs[index][2]
+                    before = wrapped[index](when, crossing)
+                    after = wrapped[index](when, state)
+                    armed[label] = after != before and _is_false(event, after)
+                    fired_at[label] = float(when)
                 cursor = float(when)
                 wanted = wanted[wanted > when]
                 if cursor >= right:
@@ -1066,7 +1348,7 @@ class CouplingEngine:
             time=np.concatenate(times)[order],
             y=np.concatenate(values, axis=1)[:, order],
             names=names,
-            events=tuple(fired),
+            events=tuple(sorted(fired, key=lambda item: item[1])),
         )
 
     def run(

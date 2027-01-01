@@ -120,3 +120,84 @@ def test_a_treated_run_declares_the_drug_parameters_it_actually_used(tmp_path):
             f"{parameter} was in force and is unsourced, but the record does "
             f"not say so: {record.unvalidated_components}"
         )
+
+
+def test_each_unsourced_parameter_is_its_own_declared_component(tmp_path):
+    """One component per parameter, so a union across scenarios is exact.
+
+    `compare_scenarios` unions the component lists of several runs. When a
+    run declared its unsourced parameters as one prose sentence, two
+    scenarios with overlapping-but-different sets produced two sentences
+    that both survived the union and read as a duplicated caveat:
+
+        - unsourced parameter values in use: F, K, V_d, V_mX, beta, k_a, ...
+        - unsourced parameter values in use: K, V_mX, beta, k_p3
+
+    Both were true and neither was a repeat, but a reader cannot tell that,
+    and merging the two sentences would have claimed the untreated scenario
+    used the drug's parameters. Naming one component per parameter makes the
+    list a set of facts, so the union deduplicates correctly and claims no
+    more than it knows.
+    """
+    from backend.experiments.compare import (
+        build_comparison_scenarios,
+        compare_scenarios,
+    )
+    from backend.experiments.runner import run_experiment
+
+    # `tmp_path`, not a context manager: the records point at trajectory
+    # files on disk and the comparison reads them, so the directory has to
+    # outlive both.
+    records = [
+        run_experiment(scenario, tmp_path)
+        for scenario in build_comparison_scenarios().values()
+    ]
+    report = compare_scenarios(records)
+
+    prose = [
+        component
+        for component in report.unvalidated_components
+        if component.startswith("unsourced parameter values")
+    ]
+    assert not prose, f"still declared as one sentence: {prose}"
+
+    named = [
+        component
+        for component in report.unvalidated_components
+        if component.startswith("unsourced parameter value:")
+    ]
+    assert named, "no run declared an unsourced parameter"
+    assert len(named) == len(set(named)), f"a parameter is declared twice: {named}"
+    for component in named:
+        parameter = component.removeprefix("unsourced parameter value:").strip()
+        assert parameter and " " not in parameter, (
+            f"{component!r} should name exactly one parameter"
+        )
+
+    # The union must be exactly what some run declared, and no more: a merge
+    # that pooled the two scenarios' sets would add the drug's parameters to
+    # a run that never saw them.
+    per_run = {
+        component
+        for record in records
+        for component in record.unvalidated_components
+        if component.startswith("unsourced parameter value:")
+    }
+    assert set(named) == per_run
+
+
+def test_a_scenario_using_only_published_parameters_declares_none():
+    """The other half of the claim: the label is earned, not automatic.
+
+    If every run declared something, the flag would carry no information.
+    The baseline uses the published set unchanged and must come back clean,
+    which is also what makes a flagged scenario worth reading.
+    """
+    from backend.experiments.config import BASELINE_CONFIG, build_baseline
+    from backend.experiments.runner import _unvalidated_components
+
+    components = _unvalidated_components(
+        BASELINE_CONFIG, build_baseline(BASELINE_CONFIG)
+    )
+
+    assert components == []

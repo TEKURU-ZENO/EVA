@@ -1,0 +1,29 @@
+reference_module,reference_symbol,kind,formula,reads,frozen_constant,recomputed,relative_difference,eva_module
+Aldosterone,C_al,scalar,C_al_norm*N_al,C_al_norm N_al,108.20909422518257,108.20909422518257,0.000e+00,regulated_aldosterone
+Aldosterone,N_al,rate,(N_als - N_al)/T_al,N_al N_als T_al,1.273048167355089,1.7200500801450858e-09,n/a (rate; vanishes at steady state),regulated_aldosterone
+Aldosterone,N_als,scalar,ksi_k_sod*ksi_map*ksi_at,ksi_at ksi_k_sod ksi_map,1.2730482189565915,1.2730482189565915,0.000e+00,regulated_aldosterone
+Aldosterone,ksi_at,scalar,0.4 + 2.4/(1 + exp(2.82 - 1.5*log(AT1_ANGII)/0.8)),AT1_ANGII,1.2730482189565915,1.2730482189565915,0.000e+00,regulated_aldosterone
+Aldosterone,ksi_k_sod,scalar,2^(C_K - 4.5),C_K,1.0,1.0,0.000e+00,regulated_aldosterone
+Diuresis,Fi_t_wreab,scalar,eta_pt_sodreab*GFR + (1 - eta_pt_sodreab)*GFR*mu_adh,GFR eta_pt_sodreab mu_adh,0.10876810198579046,0.10876810198579046,0.000e+00,regulated_diuresis
+Diuresis,mu_adh,scalar,piecewise( C_adh <= 0.765 => 0.0; (C_adh > 0.765) && (C_adh <= 3.0) => 0.383*C_adh - 0.293; (C_adh > 3.0) && (C_adh <= 5.0) => -0.0383*C_adh^2 + 0.364*C_adh + 0.109; C_adh > 5.0 => 0.0012*C_adh + 0.9653 ),C_adh,0.8902630330598462,0.8902630330598462,0.000e+00,regulated_diuresis
+Hormonal_system,C_adh,scalar,"max(0, 0.23*(osmolality - 271))",osmolality,3.2745976201969356,3.2745976201969356,0.000e+00,regulated_hormonal_system
+Hormonal_system,osmolality,scalar,1.86*C_sod + glucose + urea + 9,C_sod glucose urea,285.237380957378,285.237380957378,0.000e+00,regulated_hormonal_system
+Nervous_system,RSNA,scalar,N_rsna*alpha_map*alpha_rap,N_rsna alpha_map alpha_rap,1.217923202807005,1.217923202807005,0.000e+00,not wired into a module (see WP-08)
+Nervous_system,alpha_map,scalar,0.5 + 1.1/(1 + exp((MAP - 100)/15)),MAP,1.2263807696487161,1.2263801236965346,5.267e-07,not wired into a module (see WP-08)
+Nervous_system,alpha_rap,scalar,1 - 0.008*P_ra,P_ra,0.9931036370994845,0.9931036370994845,0.000e+00,not wired into a module (see WP-08)
+Renin,R_sec,scalar,ln(2)/h_renin*PRC_nom*v_MD_sod*v_RSNA*v_AT1_ANGII,PRC_nom h_renin v_AT1_ANGII v_MD_sod v_RSNA,1.5823834984873006,1.5823834984873006,0.000e+00,not wired into a module (see WP-08)
+Renin,v_AT1_ANGII,scalar,(AT1_ANGII_norm/AT1_ANGII)^slope_AT1_PRC,AT1_ANGII AT1_ANGII_norm slope_AT1_PRC,1.0424493914664896,1.0424493914664896,0.000e+00,not wired into a module (see WP-08)
+Renin,v_MD_sod,scalar,exp(-tau_MD_renin*(Fi_md_sod - Fi_md_sod_0)),Fi_md_sod Fi_md_sod_0 tau_MD_renin,1.1424622803973434,1.1424622803973434,0.000e+00,not wired into a module (see WP-08)
+Renin,v_RSNA,scalar,1.89 - 2.056/(1.358 + exp(RSNA - 0.8667)),RSNA,1.150113455038551,1.150113455038551,0.000e+00,not wired into a module (see WP-08)
+Sodium,Fi_cd_sodreab,scalar,Fi_dt_sod*eta_cd_sodreab,Fi_dt_sod eta_cd_sodreab,0.8911279910935158,0.8911279910935158,0.000e+00,regulated_tubular_sodium
+Sodium,Fi_dt_sodreab,scalar,Fi_md_sod*eta_dt_sodreab,Fi_md_sod eta_dt_sodreab,0.9835765041870822,0.9835765041870822,0.000e+00,regulated_tubular_sodium
+Sodium,Fi_pt_sodreab,scalar,Fi_filsod*eta_pt_sodreab,Fi_filsod eta_pt_sodreab,13.849612751277878,13.849612751277878,0.000e+00,regulated_glomerular_filtration
+Sodium,eta_cd_sodreab,scalar,"min(1, n_eta_cd*lambda_dt*lambda_anp)",lambda_anp lambda_dt n_eta_cd,0.940380958848329,0.940380958848329,0.000e+00,regulated_tubular_sodium
+Sodium,eta_dt_sodreab,scalar,"min(1, n_eps_dt*psi_al)",n_eps_dt psi_al,0.5093082109745851,0.5093082109745851,0.000e+00,regulated_tubular_sodium
+Sodium,eta_pt_sodreab,scalar,"min(1, n_eta_pt*gamma_filsod*gamma_at*gamma_rsna)",gamma_at gamma_filsod gamma_rsna n_eta_pt,0.8776234868327744,0.8776234868327744,0.000e+00,regulated_glomerular_filtration
+Sodium,gamma_at,scalar,0.95 + 0.12/(1 + exp(2.6 - 1.8*log(AT1_ANGII))),AT1_ANGII,0.9973101637010233,0.9973101637010233,0.000e+00,regulated_glomerular_filtration
+Sodium,gamma_filsod,scalar,0.8 + 0.3/(1 + exp(Fi_filsod - 14)/138),Fi_filsod,1.0876304652789641,1.0876304652789641,0.000e+00,regulated_glomerular_filtration
+Sodium,gamma_rsna,scalar,0.5 + 0.7/(1 + exp(1 - RSNA)/2.18),RSNA,1.0113620220301254,1.0113620220301254,0.000e+00,regulated_glomerular_filtration
+Sodium,lambda_anp,scalar,-0.1*C_anp/C_anp_norm + 1.1199,C_anp C_anp_norm,0.9984170850376596,0.9984170850376596,0.000e+00,regulated_tubular_sodium
+Sodium,lambda_dt,scalar,0.82 + 0.39/(1 + exp((Fi_dt_sod - 1.6)/2)),Fi_dt_sod,1.046524291012395,1.046524291012395,0.000e+00,regulated_tubular_sodium
+Sodium,psi_al,scalar,0.17 + 0.94/(1 + exp((0.48 - 1.2*log(C_al))/0.88)),C_al,1.0186164219491702,1.0186164219491702,0.000e+00,regulated_tubular_sodium

@@ -97,7 +97,9 @@ def test_a_terminal_event_that_says_nothing_about_its_effect_refuses_to_run():
             return None
 
     with pytest.raises(NotImplementedError, match="apply_event"):
-        Forgetful().apply_event("whatever", 0.0, {}, OrganState(variables={}, units={}))
+        Forgetful().apply_event(
+            "whatever", 0.0, {}, OrganState(variables={}, units={}), {}
+        )
 
 
 # -- delays --------------------------------------------------------------------
