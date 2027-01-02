@@ -95,6 +95,15 @@ def test_reproduced_entry_cites_a_model_pinned_on_disk():
         Path("models/published/metabolic/manifest.json").read_text(encoding="utf-8")
     )
     pinned |= {one["model_id"] for one in metabolic["deposits"].values()}
+
+    # WP-11's data collection is pinned on disk under the same discipline --
+    # a digest per file, recorded in a manifest -- so a reproduction claim
+    # may cite one of its releases. These are datasets rather than models,
+    # which is why they are named by release.
+    biological = json.loads(
+        Path("data/reference/manifest.json").read_text(encoding="utf-8")
+    )
+    pinned |= {one["dataset"] for one in biological["sources"].values()}
     reproduced = [e for e in REGISTRY if e.tier is EvidenceTier.REPRODUCED]
 
     assert reproduced, "nothing claims to be reproduced"

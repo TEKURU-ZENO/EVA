@@ -1,0 +1,322 @@
+[
+ {
+  "accession": "P12821",
+  "ensembl_genes": [
+   "ENSG00000159640.18"
+  ],
+  "entry_name": "ACE_HUMAN",
+  "length": 1306,
+  "mass": 149715,
+  "protein_name": "Angiotensin-converting enzyme",
+  "symbol": "ACE"
+ },
+ {
+  "accession": "Q15848",
+  "ensembl_genes": [
+   "ENSG00000181092.11"
+  ],
+  "entry_name": "ADIPO_HUMAN",
+  "length": 244,
+  "mass": 26414,
+  "protein_name": "Adiponectin",
+  "symbol": "ADIPOQ"
+ },
+ {
+  "accession": "P01019",
+  "ensembl_genes": [
+   "ENSG00000135744.9"
+  ],
+  "entry_name": "ANGT_HUMAN",
+  "length": 476,
+  "mass": 52070,
+  "protein_name": "Angiotensinogen",
+  "symbol": "AGT"
+ },
+ {
+  "accession": "P01185",
+  "ensembl_genes": [
+   "ENSG00000101200.5"
+  ],
+  "entry_name": "NEU2_HUMAN",
+  "length": 164,
+  "mass": 17325,
+  "protein_name": "Vasopressin-neurophysin 2-copeptin",
+  "symbol": "AVP"
+ },
+ {
+  "accession": "P31327",
+  "ensembl_genes": [
+   "ENSG00000021826.19"
+  ],
+  "entry_name": "CPSM_HUMAN",
+  "length": 1500,
+  "mass": 164939,
+  "protein_name": "Carbamoyl-phosphate synthase [ammonia], mitochondrial",
+  "symbol": "CPS1"
+ },
+ {
+  "accession": "P19099",
+  "ensembl_genes": [
+   "ENSG00000179142.3"
+  ],
+  "entry_name": "C11B2_HUMAN",
+  "length": 503,
+  "mass": 57560,
+  "protein_name": "Cytochrome P450 11B2, mitochondrial",
+  "symbol": "CYP11B2"
+ },
+ {
+  "accession": "P01588",
+  "ensembl_genes": [
+   "ENSG00000130427.3"
+  ],
+  "entry_name": "EPO_HUMAN",
+  "length": 193,
+  "mass": 21307,
+  "protein_name": "Erythropoietin",
+  "symbol": "EPO"
+ },
+ {
+  "accession": "P35575",
+  "ensembl_genes": [
+   "ENSG00000131482.11"
+  ],
+  "entry_name": "G6PC1_HUMAN",
+  "length": 357,
+  "mass": 40484,
+  "protein_name": "Glucose-6-phosphatase catalytic subunit 1",
+  "symbol": "G6PC1"
+ },
+ {
+  "accession": "P01275",
+  "ensembl_genes": [
+   "ENSG00000115263.15"
+  ],
+  "entry_name": "GLUC_HUMAN",
+  "length": 180,
+  "mass": 20909,
+  "protein_name": "Pro-glucagon",
+  "symbol": "GCG"
+ },
+ {
+  "accession": "P35557",
+  "ensembl_genes": [
+   "ENSG00000106633.18"
+  ],
+  "entry_name": "HXK4_HUMAN",
+  "length": 465,
+  "mass": 52191,
+  "protein_name": "Hexokinase-4",
+  "symbol": "GCK"
+ },
+ {
+  "accession": "P01241",
+  "ensembl_genes": [
+   "ENSG00000259384.7"
+  ],
+  "entry_name": "SOMA_HUMAN",
+  "length": 217,
+  "mass": 24847,
+  "protein_name": "Somatotropin",
+  "symbol": "GH1"
+ },
+ {
+  "accession": "P54840",
+  "ensembl_genes": [
+   "ENSG00000111713.4"
+  ],
+  "entry_name": "GYS2_HUMAN",
+  "length": 703,
+  "mass": 80989,
+  "protein_name": "Glycogen [starch] synthase, liver",
+  "symbol": "GYS2"
+ },
+ {
+  "accession": "P01308",
+  "ensembl_genes": [
+   "ENSG00000254647.7"
+  ],
+  "entry_name": "INS_HUMAN",
+  "length": 110,
+  "mass": 11981,
+  "protein_name": "Insulin",
+  "symbol": "INS"
+ },
+ {
+  "accession": "P41159",
+  "ensembl_genes": [
+   "ENSG00000174697.6"
+  ],
+  "entry_name": "LEP_HUMAN",
+  "length": 167,
+  "mass": 18641,
+  "protein_name": "Leptin",
+  "symbol": "LEP"
+ },
+ {
+  "accession": "Q05469",
+  "ensembl_genes": [
+   "ENSG00000079435.11"
+  ],
+  "entry_name": "LIPS_HUMAN",
+  "length": 1076,
+  "mass": 116598,
+  "protein_name": "Hormone-sensitive lipase",
+  "symbol": "LIPE"
+ },
+ {
+  "accession": "P12883",
+  "ensembl_genes": [
+   "ENSG00000092054.15"
+  ],
+  "entry_name": "MYH7_HUMAN",
+  "length": 1935,
+  "mass": 223097,
+  "protein_name": "Myosin-7",
+  "symbol": "MYH7"
+ },
+ {
+  "accession": "P01160",
+  "ensembl_genes": [
+   "ENSG00000175206.12"
+  ],
+  "entry_name": "ANF_HUMAN",
+  "length": 151,
+  "mass": 16396,
+  "protein_name": "Natriuretic peptides A",
+  "symbol": "NPPA"
+ },
+ {
+  "accession": "P35558",
+  "ensembl_genes": [
+   "ENSG00000124253.12"
+  ],
+  "entry_name": "PCKGC_HUMAN",
+  "length": 622,
+  "mass": 69195,
+  "protein_name": "Phosphoenolpyruvate carboxykinase, cytosolic [GTP]",
+  "symbol": "PCK1"
+ },
+ {
+  "accession": "Q96AD5",
+  "ensembl_genes": [
+   "ENSG00000177666.18"
+  ],
+  "entry_name": "PLPL2_HUMAN",
+  "length": 504,
+  "mass": 55316,
+  "protein_name": "Patatin-like phospholipase domain-containing protein 2",
+  "symbol": "PNPLA2"
+ },
+ {
+  "accession": "P01189",
+  "ensembl_genes": [
+   "ENSG00000115138.12"
+  ],
+  "entry_name": "COLI_HUMAN",
+  "length": 267,
+  "mass": 29424,
+  "protein_name": "Pro-opiomelanocortin",
+  "symbol": "POMC"
+ },
+ {
+  "accession": "P01270",
+  "ensembl_genes": [
+   "ENSG00000152266.7"
+  ],
+  "entry_name": "PTHY_HUMAN",
+  "length": 115,
+  "mass": 12861,
+  "protein_name": "Parathyroid hormone",
+  "symbol": "PTH"
+ },
+ {
+  "accession": "P06737",
+  "ensembl_genes": [
+   "ENSG00000100504.18"
+  ],
+  "entry_name": "PYGL_HUMAN",
+  "length": 847,
+  "mass": 97149,
+  "protein_name": "Glycogen phosphorylase, liver form",
+  "symbol": "PYGL"
+ },
+ {
+  "accession": "P00797",
+  "ensembl_genes": [
+   "ENSG00000143839.16"
+  ],
+  "entry_name": "RENI_HUMAN",
+  "length": 406,
+  "mass": 45057,
+  "protein_name": "Renin",
+  "symbol": "REN"
+ },
+ {
+  "accession": "P11686",
+  "ensembl_genes": [
+   "ENSG00000168484.14"
+  ],
+  "entry_name": "PSPC_HUMAN",
+  "length": 197,
+  "mass": 21013,
+  "protein_name": "Surfactant protein C",
+  "symbol": "SFTPC"
+ },
+ {
+  "accession": "P11168",
+  "ensembl_genes": [
+   "ENSG00000163581.15"
+  ],
+  "entry_name": "GTR2_HUMAN",
+  "length": 524,
+  "mass": 57490,
+  "protein_name": "Solute carrier family 2, facilitated glucose transporter member 2",
+  "symbol": "SLC2A2"
+ },
+ {
+  "accession": "P14672",
+  "ensembl_genes": [
+   "ENSG00000181856.16",
+   "ENSG00000288174.1"
+  ],
+  "entry_name": "GLUT4_HUMAN",
+  "length": 509,
+  "mass": 54787,
+  "protein_name": "Solute carrier family 2, facilitated glucose transporter member 4",
+  "symbol": "SLC2A4"
+ },
+ {
+  "accession": "P13866",
+  "ensembl_genes": [
+   "ENSG00000100170.11"
+  ],
+  "entry_name": "SC5A1_HUMAN",
+  "length": 664,
+  "mass": 73498,
+  "protein_name": "Sodium/glucose cotransporter 1",
+  "symbol": "SLC5A1"
+ },
+ {
+  "accession": "P31639",
+  "ensembl_genes": [
+   "ENSG00000140675.14"
+  ],
+  "entry_name": "SC5A2_HUMAN",
+  "length": 672,
+  "mass": 72897,
+  "protein_name": "Sodium/glucose cotransporter 2",
+  "symbol": "SLC5A2"
+ },
+ {
+  "accession": "P61278",
+  "ensembl_genes": [
+   "ENSG00000157005.4"
+  ],
+  "entry_name": "SMS_HUMAN",
+  "length": 116,
+  "mass": 12736,
+  "protein_name": "Somatostatin",
+  "symbol": "SST"
+ }
+]

@@ -658,6 +658,127 @@ REGISTRY: list[CoverageEntry] = [
         "named in `STILL_HELD` and supplied by a module that declares "
         "itself UNVALIDATED, because a held value is not a model.",
     ),
+    CoverageEntry(
+        component="biological data infrastructure (two modalities, curated)",
+        tier=EvidenceTier.REPRODUCED,
+        citation=(
+            "GTEx Consortium, Science 2020;369:1318-1330, "
+            "doi:10.1126/science.aaz1776, release gtex_v10 (open access); and "
+            "The UniProt Consortium, UniProtKB reviewed human entries "
+            "(CC BY 4.0)"
+        ),
+        notes=(
+            "WP-11's acceptance, met: two modalities ingested, harmonized, "
+            "quality-controlled and queryable with complete provenance. "
+            "Twenty-nine molecules, each the correlate of something EVA "
+            "already models -- the hormone a partition secretes, the "
+            "transporter a flux passes through, the enzyme a rate rule is "
+            "named after -- across twelve organs, 29 reviewed protein "
+            "entries and 1566 tissue medians over 54 tissues. Curated and "
+            "not crawled, as WP-11 asks: 232 KB in total. What is "
+            "reproduced is what the sources served, verified by SHA-256 on "
+            "every read rather than only at fetch time, so a query cannot "
+            "answer from an edited file. Only open-access summary data was "
+            "taken: medians over tissues, never individual-level genotypes "
+            "or donor metadata, which are protected and held in dbGaP. Both "
+            "licences are recorded as fields rather than prose, because "
+            "UniProt asks that its copyright statement travel with each "
+            "copy and the GTEx Portal asks a redistributor to state which "
+            "release it carries."
+        ),
+    ),
+    CoverageEntry(
+        component="identifier harmonization across modalities",
+        tier=EvidenceTier.REPRODUCED,
+        citation=(
+            "Measured across the pinned gtex_v10 and UniProtKB releases in "
+            "data/reference/manifest.json"
+        ),
+        notes=(
+            "The finding that justifies the subpackage. Both sources name a "
+            "gene with an Ensembl accession and a release suffix, and they "
+            "usually disagree on the suffix: joining the two modalities on "
+            "the identifier as given matches 9 of 29 molecules, while "
+            "joining on the accession matches 29 of 29. The failure is "
+            "silent in both directions -- UniProt simply has no row to "
+            "join, and GTEx's expression endpoint answers an unknown "
+            "version with zero rows and an HTTP 200 rather than an error -- "
+            "so a pipeline that got this wrong would report two thirds of "
+            "its genes as unexpressed rather than as unmatched. The rule is "
+            "to join on the accession and keep each source's versioned "
+            "identifier as provenance, since the suffix is what records "
+            "which annotation release a number was computed against. One "
+            "protein in the collection maps to two gene identifiers, which "
+            "is a real case and not a parsing error."
+        ),
+    ),
+    CoverageEntry(
+        component="EVA's organ assignments checked against an external atlas",
+        tier=EvidenceTier.REPRODUCED,
+        citation=("GTEx Consortium, Science 2020;369:1318-1330, release gtex_v10"),
+        notes=(
+            "A falsifiable prediction about EVA's own partition, tested "
+            "against data EVA had no part in producing: if EVA assigns a "
+            "molecule to an organ, that organ's tissue should be where the "
+            "transcript is most abundant. Twenty-three of twenty-nine hold, "
+            "some emphatically -- insulin is 5223-fold higher in pancreas "
+            "than in the next tissue, growth hormone and "
+            "proopiomelanocortin are pituitary at tens of thousands of TPM, "
+            "atrial natriuretic peptide is 29335 TPM in the atrial "
+            "appendage. The six that fail are not reassignments: each is a "
+            "documented limit of bulk tissue transcriptomics, in four "
+            "classes. Rare-cell dilution (SST, GCK, EPO: islets are one to "
+            "two percent of the pancreas, and the fibroblasts that make "
+            "erythropoietin are rarer still). Isoform invisibility (ACE: the "
+            "testis expresses a distinct germinal isoform a gene-level "
+            "median cannot separate). Name against expression (PYGL: liver "
+            "glycogen phosphorylase is named for where its role was "
+            "described, and whole blood ranks first). Atlas coverage (PTH: "
+            "GTEx samples no parathyroid, so its apparent maximum of 0.18 "
+            "TPM is noise). None is a reason to move a molecule in EVA; all "
+            "four are reasons not to let a bulk median arbitrate where a "
+            "molecule acts."
+        ),
+    ),
+    _absent(
+        "the data collection connected to the simulation",
+        "Nothing in EVA reads it yet. The collection is queryable and the "
+        "organ-assignment check compares it against the registry's own "
+        "assignments, but no organ module takes a parameter, an initial "
+        "condition or a rate from it, and no scenario is configured by it. "
+        "That is deliberate at this stage -- a number from a bulk median is "
+        "not a rate constant, and inferring one would be exactly the "
+        "unfounded calibration the evidence tiers exist to prevent -- but it "
+        "does mean WP-11 delivers a data layer beside the simulation rather "
+        "than underneath it.",
+    ),
+    _absent(
+        "per-sample data, and therefore batch-effect analysis",
+        "WP-11 asks for sample metadata, experimental conditions and "
+        "batch-effect analysis. None is possible on what was ingested, and "
+        "saying so is more useful than a batch-correction routine with "
+        "nothing to correct. The transcriptomic modality is medians over "
+        "tissues: one number per gene per tissue, with no donors, no "
+        "batches, no collection sites and no conditions. Per-sample GTEx "
+        "data is protected, held in dbGaP behind an access request, and "
+        "nothing here asks for it. Missingness is tracked at the level the "
+        "data has -- which molecules and which tissues are present -- and "
+        "not at a sample level that does not exist.",
+    ),
+    _absent(
+        "five of WP-11's seven modalities",
+        "Two are ingested. Genomics (NCBI, Ensembl, gnomAD), metabolomics "
+        "(Metabolomics Workbench), single-cell (CELLxGENE), spatial omics "
+        "(HuBMAP) and molecular interactions (Reactome, BioGRID) are not. "
+        "The acceptance criterion asks for at least two, and the curation "
+        "principle WP-11 states -- build a careful collection rather than "
+        "download everything -- argues against adding the rest before "
+        "anything consumes the first two. Single-cell is the one that would "
+        "most change what is here: it is the modality that would resolve "
+        "the rare-cell dilution behind three of the six disagreements "
+        "above, because islet delta cells are only invisible in a "
+        "homogenate.",
+    ),
     _absent(
         "ketone metabolism",
         "No ketone bodies, no ketogenesis, no beta-hydroxybutyrate. "
