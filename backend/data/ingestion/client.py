@@ -19,9 +19,13 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-__all__ = ["USER_AGENT", "fetch_json"]
+__all__ = ["SERVER_ERROR", "TOO_MANY_REQUESTS", "USER_AGENT", "fetch_json"]
 
 USER_AGENT = "EVA-research-client/1.0"
+
+#: The one 4xx worth waiting out, and the floor of the retryable range.
+TOO_MANY_REQUESTS = 429
+SERVER_ERROR = 500
 
 
 def fetch_json(
@@ -45,6 +49,16 @@ def fetch_json(
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as problem:
+            # A 4xx is the server's considered answer, not a hiccup: retrying
+            # it four times with widening backoff only waits to be told the
+            # same thing. 429 is the exception worth waiting out, and a 5xx
+            # may well be transient.
+            if problem.code != TOO_MANY_REQUESTS and problem.code < SERVER_ERROR:
+                raise
+            last = problem
+            if attempt < attempts - 1:
+                time.sleep(2.0 * (attempt + 1))
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as problem:
             last = problem
             if attempt < attempts - 1:

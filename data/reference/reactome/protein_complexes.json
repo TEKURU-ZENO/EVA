@@ -1,0 +1,1212 @@
+{
+ "P00797": [
+  {
+   "displayName": "Renin:Prorenin Receptor [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2022360"
+  },
+  {
+   "displayName": "Prorenin-Prorenin Receptor [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2065393"
+  }
+ ],
+ "P01019": [
+  {
+   "displayName": "AGTR2:AGT(25-32) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-389873"
+  },
+  {
+   "displayName": "Type 1 angiotensin II receptor:Angiotensin II [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-389874"
+  },
+  {
+   "displayName": "AGTR1:AGT(25-32) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-389876"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gi:Heterotrimeric G-protein Gi (active) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749445"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gq/11:Heterotrimeric G-protein Gq (active) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749447"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gq/11:Heterotrimeric G-protein Gq (inactive) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749451"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gi:Heterotrimeric G-protein Gi (inactive) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749455"
+  },
+  {
+   "displayName": "AGT(25-31):MAS1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9944535"
+  }
+ ],
+ "P01160": [
+  {
+   "displayName": "NPPA(124-151):NPR1 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-6784597"
+  },
+  {
+   "displayName": "Amyloid fibrils [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-977084"
+  }
+ ],
+ "P01185": [
+  {
+   "displayName": "AVPR1A,B:AVP(20-28) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-388502"
+  },
+  {
+   "displayName": "AVPR2:AVP(20-28) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-392261"
+  },
+  {
+   "displayName": "AVPR2:AVP:G-alpha(s):GTP:G-beta:G-gamma [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-432187"
+  },
+  {
+   "displayName": "AVPR2:AVP:G-alpha(s):GDP:G-beta:G-gamma [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-432197"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gs:Heterotrimeric G-protein Gs (inactive) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-744885"
+  },
+  {
+   "displayName": "GPCR:ligand complexes that act on Gs:Heterotrimeric G-protein Gs (active) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-744890"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gq/11:Heterotrimeric G-protein Gq (active) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749447"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gq/11:Heterotrimeric G-protein Gq (inactive) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749451"
+  },
+  {
+   "displayName": "p-AVPR2:AVP(20-28) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8866248"
+  },
+  {
+   "displayName": "ARRB:ARRB-binding GPCRs [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8866263"
+  },
+  {
+   "displayName": "ARBBs:ARBB-binding GPCRs:clathrin-coated pit [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8866265"
+  },
+  {
+   "displayName": "PI(4,5)P2:p-T156 AP-2:clathrin:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8867751"
+  },
+  {
+   "displayName": "PI(4,5)P2:p-T156 AP-2:clathrin:FCHO1,2:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8867753"
+  },
+  {
+   "displayName": "PI(4,5)P2:p-T156 AP-2:clathrin:FCHO1,2:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:PIK3C2A [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8868051"
+  },
+  {
+   "displayName": "PI(4,5)P2:p-T156 AP-2:clathrin:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8868232"
+  },
+  {
+   "displayName": "PI(4,5)P2:p-T156 AP-2:clathrin:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers:DNM:GTP [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8868234"
+  },
+  {
+   "displayName": "PI(4)P:p-T156 AP-2:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers:DNM:GDP:SYNJs:auxilin [clathrin-coated endocytic vesicle membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8868620"
+  },
+  {
+   "displayName": "PI(4)P:p-T156 AP-2:clathrin:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers:DNM:GDP:SYNJs [clathrin-coated endocytic vesicle membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8868624"
+  },
+  {
+   "displayName": "PI(4)P:p-T156 AP-2:clathrin:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers:DNM:GDP:SYNJs:auxilin [clathrin-coated endocytic vesicle membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8868626"
+  },
+  {
+   "displayName": "PI(4)P:p-T156 AP-2:clathrin:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers:DNM:GDP:SYNJs:auxilin:HSPA8:ATP [clathrin-coated endocytic vesicle membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8868627"
+  },
+  {
+   "displayName": "PI(4)P:p-T156 AP-2:clathrin:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers:DNM:GTP:SYNJs [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8868629"
+  },
+  {
+   "displayName": "PI(4,5)P2:ITSNs:EPS15:REPS1:clathrin:NECAPs:p-T156 AP-2:SGIP1:CLASP proteins:cargo [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8868632"
+  },
+  {
+   "displayName": "PI(4,5)P2:p-T156 AP-2:clathrin:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers:DNM:GTP:SYNJs [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8868634"
+  },
+  {
+   "displayName": "AVPR2:AVP(20-28) [clathrin-coated endocytic vesicle membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8869176"
+  },
+  {
+   "displayName": "ARRB:ARRB-binding GPCRs [clathrin-coated endocytic vesicle membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8869193"
+  },
+  {
+   "displayName": "PI(4)P:ITSNs:EPS15:REPS1:NECAPs:AP-2:SGIP1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers:DNM:GDP:SYNJs:auxilin [clathrin-coated endocytic vesicle membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8871145"
+  },
+  {
+   "displayName": "PI(4)P:p-T156 AP-2:ITSNs:EPS15:REPS1:SGIP1:NECAPs:AAK1:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers:DNM:GDP:SYNJs:auxilin [clathrin-coated endocytic vesicle membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8871149"
+  },
+  {
+   "displayName": "PI(4)P:p-T156 AP-2:ITSNs:EPS15:REPS1:SGIP1:NECAPs:CLASP proteins:cargo:F-BAR proteins:BAR domain proteins:ARP2/3 complex:WASL:f-actin:HIP dimers:DNM:GDP:SYNJs:auxilinGGC-RAB5:GTP:GAPVD1 [clathrin-coated endocytic vesicle membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8871150"
+  }
+ ],
+ "P01189": [
+  {
+   "displayName": "Opioid:MOR [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-112039"
+  },
+  {
+   "displayName": "Opioid:MOR:G protein-GDP complex [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-167403"
+  },
+  {
+   "displayName": "Opioid:MOR:G protein-GTP complex [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-167426"
+  },
+  {
+   "displayName": "Opioid:MOR:G-protein complex [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-167436"
+  },
+  {
+   "displayName": "Opioid receptor:opioid ligand [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-374302"
+  },
+  {
+   "displayName": "MSH:Melanocortin receptors [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-388602"
+  },
+  {
+   "displayName": "POMC(138-176):MC2R [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-388603"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gs:Heterotrimeric G-protein Gs (inactive) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-744885"
+  },
+  {
+   "displayName": "GPCR:ligand complexes that act on Gs:Heterotrimeric G-protein Gs (active) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-744890"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gi:Heterotrimeric G-protein Gi (active) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749445"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gi:Heterotrimeric G-protein Gi (inactive) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749455"
+  }
+ ],
+ "P01241": [
+  {
+   "displayName": "Growth Hormone: Activated Growth Hormone Receptor-JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1168384"
+  },
+  {
+   "displayName": "Growth Hormone: Activated Growth Hormone Receptor- p(Y1007)-JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1168856"
+  },
+  {
+   "displayName": "Growth Hormone: Tyrosine phosphorylated Growth Hormone Receptor-p(Y1007)-JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1168898"
+  },
+  {
+   "displayName": "Growth Hormone:Tyrosine phosphorylated Growth Hormone Receptor-p(Y1007)-JAK2 dimer:p-STAT5 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1168901"
+  },
+  {
+   "displayName": "Growth Hormone:Tyrosine phosphorylated Growth Hormone Receptor-p(Y1007)-JAK2 dimer:STAT5 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1168902"
+  },
+  {
+   "displayName": "Growth Hormone:Growth Hormone Receptor-JAK2 dimer:LYN [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1168921"
+  },
+  {
+   "displayName": "Growth Hormone: Activated Growth Hormone Receptor:p(Y1007)-JAK2 dimer:STAT1/STAT3 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169146"
+  },
+  {
+   "displayName": "Growth Hormone: Activated Growth Hormone Receptor:p(Y1007)-JAK2 dimer:p(Y701)-STAT1/p(Y705)-STAT3 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169186"
+  },
+  {
+   "displayName": "Growth Hormone: Tyrosine phosphorylated Growth Hormone Receptor-p(Y1007)-JAK2 dimer:SOCS [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169198"
+  },
+  {
+   "displayName": "Growth Hormone: Tyrosine phosphorylated Growth Hormone Receptor-p(Y1007)-JAK2 dimer:CIS/SOCS1-3 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169217"
+  },
+  {
+   "displayName": "Growth Hormone: Tyrosine phosphorylated Growth Hormone Receptor-JAK2 dimer:SHP2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169221"
+  },
+  {
+   "displayName": "Growth Hormone: Tyrosine phosphorylated Growth Hormone Receptor-JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169225"
+  },
+  {
+   "displayName": "Growth Hormone: Tyrosine phosphorylated Growth Hormone Receptor-p(Y1007)-JAK2 dimer:SHP2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169227"
+  },
+  {
+   "displayName": "Growth Hormone:p(Y332,487,627)-Growth Hormone Receptor-p(Y1007)-JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169232"
+  },
+  {
+   "displayName": "Growth Hormone:p(Y332,487,627)-Growth Hormone Receptor-p(Y1007)-JAK2 dimer:SHP2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169233"
+  },
+  {
+   "displayName": "Growth Hormone: Tyrosine phosphorylated Growth Hormone Receptor-JAK2 dimer:SHP1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169239"
+  },
+  {
+   "displayName": "Growth Hormone: Tyrosine phosphorylated Growth Hormone Receptor-p(Y1007)-JAK2 dimer:SHP1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1169243"
+  },
+  {
+   "displayName": "GHBP:GH [extracellular region]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1362492"
+  },
+  {
+   "displayName": "PRLR ligands:p-S349- PRLR:JAK2 dimer:SCF beta-TrCP complex [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1369085"
+  },
+  {
+   "displayName": "PRLR ligands:p-Y611-PRLR:p-Y1007-JAK2:STAT5 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1369095"
+  },
+  {
+   "displayName": "PRLR ligands:p-Y611-PRLR:p-Y1007-JAK2 dimer:SHP2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1369118"
+  },
+  {
+   "displayName": "PRLR ligands:p-Y611-PRLR:p-Y1007-JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1369125"
+  },
+  {
+   "displayName": "PRLR ligands:p-Y611-PRLR:p-Y1007-JAK2 dimer:p-SHP2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1369127"
+  },
+  {
+   "displayName": "PRLR ligands:p-S349- PRLR:JAK2 dimer [endosome lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1370498"
+  },
+  {
+   "displayName": "PRLR ligands:PRLR:JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1671652"
+  },
+  {
+   "displayName": "PRLR ligands:Activated PRLR:p-Y1007-JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1671683"
+  },
+  {
+   "displayName": "PRLR ligands:p-Y611-PRLR:p-Y1007-JAK2 dimer:p-STAT5 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1671696"
+  },
+  {
+   "displayName": "PRLR ligands:Activated PRLR:JAK2 dimer:SH2B1 beta [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1675475"
+  },
+  {
+   "displayName": "PRLR ligands:p-S349-PRLR:JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1977946"
+  },
+  {
+   "displayName": "2xp-S349-PRLR:2xJAK2 [endosome lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2002375"
+  },
+  {
+   "displayName": "PRLR ligands:Activated PRLR:JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-976956"
+  },
+  {
+   "displayName": "Growth Hormone: Growth Hormone Receptor-JAK2 dimer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-982813"
+  }
+ ],
+ "P01270": [
+  {
+   "displayName": "PTH1R,PTH2R:PTH1R,PTH2R ligands [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-420503"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gs:Heterotrimeric G-protein Gs (inactive) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-744885"
+  },
+  {
+   "displayName": "GPCR:ligand complexes that act on Gs:Heterotrimeric G-protein Gs (active) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-744890"
+  }
+ ],
+ "P01275": [
+  {
+   "displayName": "GCGR:GCG(53-81) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-163627"
+  },
+  {
+   "displayName": "GLP-1:GLP-1R [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-381656"
+  },
+  {
+   "displayName": "GLP2R:GCG(146-178) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-420087"
+  },
+  {
+   "displayName": "GLP1:GLP1R:Heterotrimeric G(s):GDP [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-422310"
+  },
+  {
+   "displayName": "GLP-1:GLP-1R:Heterotrimeric G(s):GTP [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-422311"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gs:Heterotrimeric G-protein Gs (inactive) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-744885"
+  },
+  {
+   "displayName": "GPCR:ligand complexes that act on Gs:Heterotrimeric G-protein Gs (active) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-744890"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gq/11:Heterotrimeric G-protein Gq (active) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749447"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gq/11:Heterotrimeric G-protein Gq (inactive) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749451"
+  }
+ ],
+ "P01308": [
+  {
+   "displayName": "GRB10:INSR [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-110010"
+  },
+  {
+   "displayName": "6xProinsulin:2xZn2+:1xCa2+ [Golgi lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-264908"
+  },
+  {
+   "displayName": "6xInsulin:2xZn2+:Ca2+ [secretory granule lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-264931"
+  },
+  {
+   "displayName": "Insulin [secretory granule lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-264998"
+  },
+  {
+   "displayName": "6xProinsulin:2xZn2+:1xCa2+ [secretory granule lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-265073"
+  },
+  {
+   "displayName": "6xInsulin:2xZn2+:Ca2+ (docked granule) [secretory granule lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-386977"
+  },
+  {
+   "displayName": "Insulin_Glargine [extracellular region]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-429348"
+  },
+  {
+   "displayName": "Insulin_Detemir(Levemir) [extracellular region]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-429349"
+  },
+  {
+   "displayName": "Insulin Aspart (Novolog) [extracellular region]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-429352"
+  },
+  {
+   "displayName": "Insulin_Humalog(Lispro) [extracellular region]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-429384"
+  },
+  {
+   "displayName": "Insulin Glulisine (Apidra) [extracellular region]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-429472"
+  },
+  {
+   "displayName": "RAB1:GTP:GBF1:USO1:ARF:GTP:coatomer:ARFGAP1,2,3:PalmC-YKT6:p24 dimers:cargo:spectrin:ankyrin [endoplasmic reticulum-Golgi intermediate compartment membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-6807825"
+  },
+  {
+   "displayName": "RAB1:GTP:USO1:coatomer:PalmC-YKT6:p24 dimers:cargo:spectrin:anykrin [transport vesicle]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-6808903"
+  },
+  {
+   "displayName": "RAB1:GTP:USO1 coatomer:PalmC-YKT6:p24 dimers:cargo:anykrin:spectrin:dynein:dynactin:microtubules [transport vesicle]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-6808904"
+  },
+  {
+   "displayName": "RAB1:GTP:USO1:coatomer:PalmC-YKT6:p24 dimers:cargo:spectrin:anykrin [Golgi membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-6808910"
+  },
+  {
+   "displayName": "RAB1:GTP:USO1:coatomer:PalmC-YKT6:p24 dimers:cargo:spectrin:anykrin:COG complex:GOLGA2:GORASP1:GOLGB1:TMEM115 [Golgi membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-6808912"
+  },
+  {
+   "displayName": "RAB1:GTP:USO1:coatomer:p24 dimers:cargo:spectrin:ankyrin:COG complex:GOLGA2:GORASP1:TMEM115:cis-SNARE complex [Golgi membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-6808913"
+  },
+  {
+   "displayName": "Insulin [extracellular region]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-74674"
+  },
+  {
+   "displayName": "Insulin:p-6Y-Insulin receptor [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-74678"
+  },
+  {
+   "displayName": "Insulin:p-6Y-Insulin receptor:SHC1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-74681"
+  },
+  {
+   "displayName": "Insulin:p-6Y-Insulin receptor:p-Y427-SHC1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-74685"
+  },
+  {
+   "displayName": "p-Y-IRS:Insulin:p-6Y-Insulin receptor [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-74695"
+  },
+  {
+   "displayName": "IRS:Insulin:p-6Y-Insulin receptor [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-74699"
+  },
+  {
+   "displayName": "Insulin:p-6Y-insulin receptor [endosome membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-74702"
+  },
+  {
+   "displayName": "Insulin:Insulin receptor [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-74703"
+  },
+  {
+   "displayName": "insulin [endosome lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-77385"
+  },
+  {
+   "displayName": "2xHC-INS(25-54):4xHC-INS(57-110) [secretory granule lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9023154"
+  },
+  {
+   "displayName": "6x2xHC-INS(25-54):4xHC-INS(57-110):2xZn2+:1xCa2+ [secretory granule lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9023156"
+  },
+  {
+   "displayName": "6x2xHC-INS(25-56):4xHC-INS(57-110):2xZn2+:1xCa2+ [secretory granule lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9023182"
+  },
+  {
+   "displayName": "2xHC-INS(25-56):4xHC-INS(57-110) [secretory granule lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9023188"
+  },
+  {
+   "displayName": "6xInsulin:2xZn2+:Ca2+ (post actin network) [secretory granule lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9023192"
+  },
+  {
+   "displayName": "Amyloid fibrils [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-977084"
+  }
+ ],
+ "P01588": [
+  {
+   "displayName": "EPO:EPOR:JAK2:LYN:IRS2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9006300"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9006301"
+  },
+  {
+   "displayName": "EPO:EPOR:p-Y12-JAK2:LYN:IRS2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9006305"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:STAT5 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9012638"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:p-Y-IRS2:PI3K [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9012639"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-STAT5 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9012641"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:CRKL:RAPGEF1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9024721"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-CRKL:RAPGEF1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9024731"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-Y-GAB1:PI3K [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9027234"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-Y-GAB1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9027235"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-CRKL:RAPGEF1:SHC1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9027236"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:GAB1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9027237"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:p-Y-IRS2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9027242"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:PI3K [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9027263"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:PLCG1,2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9027402"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-CRKL:RAPGEF1:p-Y-SHC1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9029088"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-CRKL:RAPGEF1:p-Y-SHC1:GRB2:SOS1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9029089"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-Y-PLCG1,2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9029094"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-CRKL:RAPGEF1:p-Y-SHC1:GRB2:VAV1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9029110"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-CRKL:RAPGEF1:p-Y-SHC1:GRB2:p-Y-VAV1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9029112"
+  }
+ ],
+ "P06737": [
+  {
+   "displayName": "PYGL dimer b form [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-71581"
+  },
+  {
+   "displayName": "PYGL dimer a form [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-71586"
+  }
+ ],
+ "P11168": [
+  {
+   "displayName": "GLUT2 / SLC2A2 tetramer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-70422"
+  }
+ ],
+ "P11686": [
+  {
+   "displayName": "CSF2RA:CSF2RB:SFTPs [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-5686345"
+  }
+ ],
+ "P12821": [
+  {
+   "displayName": "ACEIs:ACE(30-1232) [extracellular region]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9614931"
+  },
+  {
+   "displayName": "ACE(30-1232):Zn2+ [extracellular region]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9856092"
+  },
+  {
+   "displayName": "ACE(30-1306):Zn2+ [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9856095"
+  }
+ ],
+ "P12883": [],
+ "P13866": [],
+ "P14672": [
+  {
+   "displayName": "SLC2A4:ASPSCR1 [cytoplasmic vesicle membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-1449566"
+  },
+  {
+   "displayName": "GLUT4 / SLC2A4 tetramer [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-70384"
+  }
+ ],
+ "P19099": [],
+ "P31327": [],
+ "P31639": [
+  {
+   "displayName": "SLC5A2:gliflozins [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9728163"
+  }
+ ],
+ "P35557": [
+  {
+   "displayName": "GCK1:GCKR complex [nucleoplasm]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-170804"
+  },
+  {
+   "displayName": "GCK1:GCKR complex [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-170827"
+  }
+ ],
+ "P35558": [],
+ "P35575": [],
+ "P41159": [
+  {
+   "displayName": "LEP:LEPR:JAK2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2586512"
+  },
+  {
+   "displayName": "LEP:LEPR:p-JAK2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2586521"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2586541"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2:p-SHP2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2671749"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2:SHP2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2671758"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2:p-STAT5 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2671835"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2:SH2B1:p-IRS1,2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2671844"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2:SH2B1:IRS1,2 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2671846"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2:SH2B1 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2671848"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2:STAT3 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2671864"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2:STAT5 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2671867"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2:p-STAT3 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2671874"
+  },
+  {
+   "displayName": "LEP:p-LEPR:p-JAK2:SOCS3 [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-2672301"
+  }
+ ],
+ "P54840": [
+  {
+   "displayName": "oligoGlc-GYG2:GYS2-a tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-3321999"
+  },
+  {
+   "displayName": "oligoGlc-GYG2:GYS2-b tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-3322007"
+  },
+  {
+   "displayName": "glycogen-GYG2:GYS2-a tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-3322011"
+  },
+  {
+   "displayName": "GYG2:GYS2-a tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-3322031"
+  },
+  {
+   "displayName": "polyGlc-GYG2:GYS2-a tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-3322056"
+  },
+  {
+   "displayName": "GYG2:GYS2-b tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-3322065"
+  },
+  {
+   "displayName": "PPP1R3C:phosphoglycogen-GYG2:GYS2-a tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-3777094"
+  },
+  {
+   "displayName": "PPP1R3C:glycogen-GYG2:GYS2-a tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-3777104"
+  },
+  {
+   "displayName": "EPM2A:PPP1R3C:glycogen-GYG2:GYS2-a tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-3780991"
+  },
+  {
+   "displayName": "EPM2A:PPP1R3C:phosphoglycogen-GYG2:GYS2-a tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-3781017"
+  },
+  {
+   "displayName": "oligoGlc-GYG2:GYS2 mutant tetramer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-9628616"
+  }
+ ],
+ "P61278": [
+  {
+   "displayName": "Somatostatin receptor:somatostatin [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-374763"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gi:Heterotrimeric G-protein Gi (active) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749445"
+  },
+  {
+   "displayName": "Ligand:GPCR complexes that activate Gi:Heterotrimeric G-protein Gi (inactive) [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-749455"
+  }
+ ],
+ "Q05469": [
+  {
+   "displayName": "phosphorylated HSL dimer [lipid droplet]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-163435"
+  },
+  {
+   "displayName": "phosphorylated HSL dimer [cytosol]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-163513"
+  },
+  {
+   "displayName": "phosphorylated HSL dimer:FABP4 complex [lipid droplet]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-163535"
+  }
+ ],
+ "Q15848": [
+  {
+   "displayName": "ADIPOQ trimer:ADIPOR dimers [plasma membrane]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8848653"
+  },
+  {
+   "displayName": "ADIPOQ trimer [extracellular region]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8849004"
+  }
+ ],
+ "Q96AD5": [
+  {
+   "displayName": "FAM20C:FAM20C substrates [endoplasmic reticulum lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8952321"
+  },
+  {
+   "displayName": "FAM20C:Phosphorylated FAM20C substrates [endoplasmic reticulum lumen]",
+   "inDisease": false,
+   "schemaClass": "Complex",
+   "stId": "R-HSA-8952335"
+  }
+ ]
+}

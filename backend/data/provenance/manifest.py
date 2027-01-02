@@ -115,14 +115,26 @@ def verify(key: str) -> str:
 
 
 def write_manifest(entries: list[SourceRecord], *, note: str) -> None:
-    """Write the manifest, sources sorted so the file is reproducible."""
+    """Write the manifest, merging these sources into whatever is recorded.
+
+    Each fetch script owns its own keys and knows nothing about the others:
+    WP-11 writes the two data modalities, WP-12 writes the Reactome files.
+    A write that replaced the whole sources map would therefore delete
+    whichever modality was fetched least recently, silently, and the loss
+    would surface only as a digest check for a file the manifest no longer
+    mentioned. So sources this call does not name are carried forward, and
+    sources it does name replace their previous entry.
+    """
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
+    merged: dict[str, dict[str, object]] = {}
+    if MANIFEST_PATH.exists():
+        stored = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")).get("sources")
+        if isinstance(stored, dict):
+            merged.update(stored)
+    merged.update({record.key: asdict(record) for record in entries})
     payload = {
         "note": note,
-        "sources": {
-            record.key: asdict(record)
-            for record in sorted(entries, key=lambda one: one.key)
-        },
+        "sources": dict(sorted(merged.items())),
     }
     MANIFEST_PATH.write_text(
         json.dumps(payload, indent=1, sort_keys=True) + "\n", encoding="utf-8"

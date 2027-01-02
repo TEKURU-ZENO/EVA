@@ -740,6 +740,150 @@ REGISTRY: list[CoverageEntry] = [
             "molecule acts."
         ),
     ),
+    CoverageEntry(
+        component="biological knowledge graph (ten levels, evidence-aware)",
+        tier=EvidenceTier.REPRODUCED,
+        citation=(
+            "Reactome current release (CC0), via ContentService; GTEx "
+            "release gtex_v10; UniProtKB reviewed human entries (CC BY 4.0)"
+        ),
+        notes=(
+            "WP-12's acceptance, met: 1421 nodes and 2768 edges over ten of "
+            "the sixteen entity levels WP-12 names, and eight of the nine in "
+            "its hierarchy. A query runs from a gene to a quantity EVA "
+            "computes -- insulin measured at 2898.83 TPM in pancreas, then "
+            "pancreas the organ EVA simulates -- and from a gene to a "
+            "literature citation, insulin to protein P01308 to pathway "
+            "R-HSA-210745 to PubMed 12591178. Every edge carries its source "
+            "and its warrant, and the warrants are not interchangeable: "
+            "1303 measured (a GTEx median, the value carried in the edge), "
+            "1111 curated and 88 electronically inferred (Reactome's own "
+            "distinction, not a guess at it), 254 declared by EVA's module "
+            "contract, and 12 asserted by this project. Those twelve are "
+            "the whole of what the project claims for itself: the step from "
+            "a GTEx tissue to the EVA organ it stands for. Everything below "
+            "that step comes from a database and everything above it from "
+            "EVA's own declarations, which is why the join is marked rather "
+            "than blended in. 263 expression measurements of zero were not "
+            "written as edges, because a measurement of zero is not "
+            "expression."
+        ),
+    ),
+    CoverageEntry(
+        component="regulatory edges taken from EVA's own coupling graph",
+        tier=EvidenceTier.REPRODUCED,
+        citation=f"{_CARDIOVASCULAR_REFERENCE}; and {RESPIRATORY_CITATION}",
+        notes=(
+            "WP-12 asks for regulatory relationship types. EVA already has "
+            "a regulatory structure and it is exact rather than read off the "
+            "literature: 70 edges, one for each case where a module "
+            "publishes a signal another module requires. The coupling "
+            "engine refuses to assemble at all when a required signal has no "
+            "producer or has two, so this is the dependency graph the "
+            "simulation is actually wired on. Self-edges are dropped: a "
+            "module consuming a signal it publishes describes its own state "
+            "rather than regulating anything. The citation names the two "
+            "references the edges mostly express: the circulation and the "
+            "respiratory chain supply the largest share, systemic_arteries "
+            "alone driving ten, with the renal and endocrine partitions "
+            "behind most of the rest."
+        ),
+    ),
+    CoverageEntry(
+        component="two databases, opposite conventions for 'nothing found'",
+        tier=EvidenceTier.REPRODUCED,
+        citation=(
+            "Measured against Reactome current release and GTEx gtex_v10 in "
+            "data/reference/manifest.json"
+        ),
+        notes=(
+            "Between them, WP-11's and WP-12's sources cover both ways a "
+            "lookup can go wrong, and neither convention is guessable from "
+            "the other. GTEx answers a query matching nothing with an HTTP "
+            "200 and an empty body: silent, and it corrupts a naive "
+            "pipeline's data, which is how joining on an Ensembl version "
+            "suffix loses two thirds of a collection without raising "
+            "anything. Reactome answers the same condition with an HTTP 404 "
+            "on every one of its mapping endpoints: loud, and it breaks a "
+            "naive pipeline's run. MYH7 is the real case here -- beta "
+            "myosin heavy chain is in no curated Reactome pathway, reaction "
+            "or complex, and all three endpoints 404. Both are handled, and "
+            "the retry policy was corrected alongside: a 4xx other than 429 "
+            "is the server's considered answer and is no longer retried four "
+            "times with widening backoff."
+        ),
+    ),
+    CoverageEntry(
+        component="versioned graph snapshots",
+        tier=EvidenceTier.REPRODUCED,
+        citation=(
+            "data/knowledge/snapshot.json, pinning Reactome current release, "
+            "gtex_v10 and UniProtKB reviewed human entries as recorded in "
+            "data/reference/manifest.json"
+        ),
+        notes=(
+            "A snapshot records the graph's own digest together with the "
+            "digest of all six files it was built from, so two snapshots "
+            "agree only if the graph and every input agrees. The committed "
+            "export is checked against a fresh build by the suite, which is "
+            "what catches a code change that moves the graph silently. Two "
+            "representations are written: portable JSON, which needs nothing "
+            "installed to read, and Cypher, so a Neo4j instance could "
+            "ingest it."
+        ),
+    ),
+    _absent(
+        "a Neo4j instance",
+        "WP-12 names Neo4j as one practical implementation while asking for "
+        "an exportable representation for interoperability. The exportable "
+        "representation is the one built; the Cypher is generated and "
+        "digested, never executed, and nothing here connects to a database, "
+        "so a successful export is not evidence that the graph loads. "
+        "Reactome itself runs on Neo4j, which is a fair argument that the "
+        "shape suits the data and no argument at all that this project has "
+        "tested it.",
+    ),
+    _absent(
+        "the cell type level, between pathway and tissue",
+        "The one gap in WP-12's nine-level hierarchy, and WP-11 predicted "
+        "it. Resolving which cell in a tissue expresses a transcript needs "
+        "single-cell data, which WP-11 declared absent, and a bulk median "
+        "cannot be disaggregated into cell types after the fact. This is the "
+        "same gap as the rare-cell dilution behind three of WP-11's six "
+        "organ-assignment disagreements, seen from the other side: islet "
+        "delta cells are invisible in a homogenate whether you approach "
+        "them from the transcript or from the tissue.",
+    ),
+    _absent(
+        "five of WP-12's additional entity levels",
+        "Metabolite, disease, drug, receptor and genetic variant, each for "
+        "its own reason and none for want of trying. Metabolites are "
+        "reachable but not reached: they are reaction participants, and "
+        "expanding participants for every reaction multiplies the fetch by "
+        "an order of magnitude. Disease is refused on principle -- Reactome "
+        "marks an event disease-related with a boolean, which names no "
+        "disease, so the flag is carried on the reaction and pathway nodes "
+        "where it is honest and no disease node is invented from it. "
+        "Receptors are not in the curated collection, which is ligands, "
+        "transporters and enzymes, so a receptor node would have nothing "
+        "here to attach to. Variants need the genomics modality WP-11 "
+        "declared absent. Drugs need a pharmacology package keyed to drug "
+        "identifiers, which EVA's is not.",
+    ),
+    _absent(
+        "the graph driving the simulation",
+        "Still true of WP-12 as it was of WP-11, and for a sharper reason. "
+        "The graph now reaches EVA -- a path ends at a quantity a module "
+        "computes -- but an edge is a documented relationship, not a "
+        "parameter, and nothing in the graph sets a rate, an initial "
+        "condition or a gain. That it could is the temptation WP-12 is "
+        "placed to resist: 'GCK is expressed in liver' does not give a "
+        "glucokinase Vmax, and a graph that quietly supplied one would be "
+        "the unfounded calibration the evidence tiers exist to prevent. "
+        "What the graph does give the simulation is an audit trail: for any "
+        "quantity EVA computes, the molecular claims that bear on it, each "
+        "with a source and a warrant.",
+    ),
     _absent(
         "the data collection connected to the simulation",
         "Nothing in EVA reads it yet. The collection is queryable and the "

@@ -1,0 +1,948 @@
+{
+ "P00797": [
+  {
+   "displayName": "Metabolism of Angiotensinogen to Angiotensins",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-2022377"
+  }
+ ],
+ "P01019": [
+  {
+   "displayName": "PPARA activates gene expression",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-1989781"
+  },
+  {
+   "displayName": "Metabolism of Angiotensinogen to Angiotensins",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-2022377"
+  },
+  {
+   "displayName": "Peptide ligand-binding receptors",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-375276"
+  },
+  {
+   "displayName": "G alpha (q) signalling events",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-416476"
+  },
+  {
+   "displayName": "G alpha (i) signalling events",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-418594"
+  }
+ ],
+ "P01160": [
+  {
+   "displayName": "YAP1- and WWTR1 (TAZ)-stimulated gene expression",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-2032785"
+  },
+  {
+   "displayName": "Physiological factors",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5578768"
+  },
+  {
+   "displayName": "Amyloid fiber formation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-977225"
+  }
+ ],
+ "P01185": [
+  {
+   "displayName": "BMAL1:CLOCK,NPAS2 activates circadian expression",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-1368108"
+  },
+  {
+   "displayName": "Vasopressin-like receptors",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-388479"
+  },
+  {
+   "displayName": "G alpha (q) signalling events",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-416476"
+  },
+  {
+   "displayName": "G alpha (s) signalling events",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-418555"
+  },
+  {
+   "displayName": "Vasopressin regulates renal water homeostasis via Aquaporins",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-432040"
+  },
+  {
+   "displayName": "Defective AVP does not bind AVPR1A,B and causes neurohypophyseal diabetes insipidus (NDI)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5619099"
+  },
+  {
+   "displayName": "Organic anion transport by SLCO transporters",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-879518"
+  },
+  {
+   "displayName": "Cargo recognition for clathrin-mediated endocytosis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-8856825"
+  },
+  {
+   "displayName": "Clathrin-mediated endocytosis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-8856828"
+  },
+  {
+   "displayName": "Defective AVP does not bind AVPR2 and causes neurohypophyseal diabetes insipidus (NDI)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9036092"
+  }
+ ],
+ "P01189": [
+  {
+   "displayName": "Opioid Signalling",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-111885"
+  },
+  {
+   "displayName": "Androgen biosynthesis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-193048"
+  },
+  {
+   "displayName": "Glucocorticoid biosynthesis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-194002"
+  },
+  {
+   "displayName": "G-protein activation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-202040"
+  },
+  {
+   "displayName": "Peptide hormone biosynthesis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-209952"
+  },
+  {
+   "displayName": "Endogenous sterols",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-211976"
+  },
+  {
+   "displayName": "Peptide ligand-binding receptors",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-375276"
+  },
+  {
+   "displayName": "G alpha (s) signalling events",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-418555"
+  },
+  {
+   "displayName": "G alpha (i) signalling events",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-418594"
+  },
+  {
+   "displayName": "Defective ACTH causes obesity and POMCD",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5579031"
+  },
+  {
+   "displayName": "Interleukin-4 and Interleukin-13 signaling",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-6785807"
+  },
+  {
+   "displayName": "FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9615017"
+  },
+  {
+   "displayName": "Transcriptional and post-translational regulation of MITF-M expression and activity",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9856649"
+  }
+ ],
+ "P01241": [
+  {
+   "displayName": "Prolactin receptor signaling",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-1170546"
+  },
+  {
+   "displayName": "Synthesis, secretion, and deacylation of Ghrelin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-422085"
+  },
+  {
+   "displayName": "Growth hormone receptor signaling",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-982772"
+  }
+ ],
+ "P01270": [
+  {
+   "displayName": "Class B/2 (Secretin family receptors)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-373080"
+  },
+  {
+   "displayName": "G alpha (s) signalling events",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-418555"
+  }
+ ],
+ "P01275": [
+  {
+   "displayName": "Glucagon signaling in metabolic regulation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-163359"
+  },
+  {
+   "displayName": "Glucagon-like Peptide-1 (GLP1) regulates insulin secretion",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-381676"
+  },
+  {
+   "displayName": "Synthesis, secretion, and inactivation of Glucagon-like Peptide-1 (GLP-1)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-381771"
+  },
+  {
+   "displayName": "G alpha (q) signalling events",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-416476"
+  },
+  {
+   "displayName": "G alpha (s) signalling events",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-418555"
+  },
+  {
+   "displayName": "Glucagon-type ligand receptors",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-420092"
+  },
+  {
+   "displayName": "Synthesis, secretion, and deacylation of Ghrelin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-422085"
+  }
+ ],
+ "P01308": [
+  {
+   "displayName": "Regulation of gene expression in beta cells",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-210745"
+  },
+  {
+   "displayName": "Insulin processing",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-264876"
+  },
+  {
+   "displayName": "Synthesis, secretion, and deacylation of Ghrelin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-422085"
+  },
+  {
+   "displayName": "Regulation of insulin secretion",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-422356"
+  },
+  {
+   "displayName": "COPI-mediated anterograde transport",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-6807878"
+  },
+  {
+   "displayName": "PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-6811558"
+  },
+  {
+   "displayName": "IRS activation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-74713"
+  },
+  {
+   "displayName": "Signal attenuation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-74749"
+  },
+  {
+   "displayName": "Insulin receptor signalling cascade",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-74751"
+  },
+  {
+   "displayName": "Signaling by Insulin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-74752"
+  },
+  {
+   "displayName": "Insulin receptor recycling",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-77387"
+  },
+  {
+   "displayName": "FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9615017"
+  },
+  {
+   "displayName": "NPAS4 regulates expression of target genes",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9768919"
+  },
+  {
+   "displayName": "Amyloid fiber formation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-977225"
+  },
+  {
+   "displayName": "Cotranslational targeting of proteins to the endoplasmic reticulum",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9986646"
+  }
+ ],
+ "P01588": [
+  {
+   "displayName": "Regulation of gene expression by Hypoxia-inducible Factor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-1234158"
+  },
+  {
+   "displayName": "Signaling by Erythropoietin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9006335"
+  },
+  {
+   "displayName": "Erythropoietin activates Phosphoinositide-3-kinase (PI3K)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9027276"
+  },
+  {
+   "displayName": "Erythropoietin activates Phospholipase C gamma (PLCG)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9027277"
+  },
+  {
+   "displayName": "Erythropoietin activates STAT5",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9027283"
+  },
+  {
+   "displayName": "Erythropoietin activates RAS",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9027284"
+  }
+ ],
+ "P06737": [
+  {
+   "displayName": "Neutrophil degranulation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-6798695"
+  },
+  {
+   "displayName": "Glycogen breakdown (glycogenolysis)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-70221"
+  }
+ ],
+ "P11168": [
+  {
+   "displayName": "Cellular hexose transport",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-189200"
+  },
+  {
+   "displayName": "Regulation of gene expression in beta cells",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-210745"
+  },
+  {
+   "displayName": "Regulation of insulin secretion",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-422356"
+  },
+  {
+   "displayName": "Defective SLC2A2 causes Fanconi-Bickel syndrome (FBS)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5619098"
+  },
+  {
+   "displayName": "Intestinal hexose absorption",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-8981373"
+  }
+ ],
+ "P11686": [
+  {
+   "displayName": "Surfactant metabolism",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5683826"
+  },
+  {
+   "displayName": "Defective pro-SFTPC causes SMDP2 and RDS",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5688354"
+  },
+  {
+   "displayName": "Defective CSF2RB causes SMDP5",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5688849"
+  },
+  {
+   "displayName": "Defective CSF2RA causes SMDP4",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5688890"
+  }
+ ],
+ "P12821": [
+  {
+   "displayName": "Metabolism of Angiotensinogen to Angiotensins",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-2022377"
+  }
+ ],
+ "P12883": [],
+ "P13866": [
+  {
+   "displayName": "Cellular hexose transport",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-189200"
+  },
+  {
+   "displayName": "Defective SLC5A1 causes congenital glucose/galactose malabsorption (GGM)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5656364"
+  },
+  {
+   "displayName": "Intestinal hexose absorption",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-8981373"
+  }
+ ],
+ "P14672": [
+  {
+   "displayName": "Translocation of SLC2A4 (GLUT4) to the plasma membrane",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-1445148"
+  },
+  {
+   "displayName": "Cellular hexose transport",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-189200"
+  },
+  {
+   "displayName": "Transcriptional regulation of white adipocyte differentiation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-381340"
+  }
+ ],
+ "P19099": [
+  {
+   "displayName": "Mineralocorticoid biosynthesis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-193993"
+  },
+  {
+   "displayName": "Glucocorticoid biosynthesis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-194002"
+  },
+  {
+   "displayName": "Endogenous sterols",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-211976"
+  },
+  {
+   "displayName": "Defective CYP11B2 causes CMO-1 deficiency",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5579009"
+  }
+ ],
+ "P31327": [
+  {
+   "displayName": "Urea cycle",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-70635"
+  },
+  {
+   "displayName": "CPS1 variants cause CPS1 deficiency",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9955542"
+  },
+  {
+   "displayName": "Negative transcriptional regulation of urea cycle enzymes",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9988426"
+  }
+ ],
+ "P31639": [
+  {
+   "displayName": "Cellular hexose transport",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-189200"
+  },
+  {
+   "displayName": "Defective SLC5A2 causes renal glucosuria (GLYS1)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5658208"
+  }
+ ],
+ "P35557": [
+  {
+   "displayName": "Regulation of Glucokinase by Glucokinase Regulatory Protein",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-170822"
+  },
+  {
+   "displayName": "Regulation of gene expression in beta cells",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-210745"
+  },
+  {
+   "displayName": "Defective GCK causes maturity-onset diabetes of the young 2 (MODY2)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5619073"
+  },
+  {
+   "displayName": "Defective TPR may confer susceptibility towards thyroid papillary carcinoma (TPC)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-5619107"
+  },
+  {
+   "displayName": "Glycolysis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-70171"
+  },
+  {
+   "displayName": "FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9615017"
+  }
+ ],
+ "P35558": [
+  {
+   "displayName": "Abacavir metabolism",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-2161541"
+  },
+  {
+   "displayName": "Transcriptional regulation of white adipocyte differentiation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-381340"
+  },
+  {
+   "displayName": "Gluconeogenesis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-70263"
+  },
+  {
+   "displayName": "FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9615017"
+  },
+  {
+   "displayName": "NR1H2 & NR1H3 regulate gene expression linked to gluconeogenesis ",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9632974"
+  },
+  {
+   "displayName": "Interaction of NuRD complexes with transcription factors",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9940951"
+  }
+ ],
+ "P35575": [
+  {
+   "displayName": "Glycogen storage disease type Ia (G6PC)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-3274531"
+  },
+  {
+   "displayName": "Gluconeogenesis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-70263"
+  },
+  {
+   "displayName": "FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9615017"
+  },
+  {
+   "displayName": "Interaction of NuRD complexes with transcription factors",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9940951"
+  }
+ ],
+ "P41159": [
+  {
+   "displayName": "Signaling by Leptin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-2586552"
+  },
+  {
+   "displayName": "Transcriptional regulation of white adipocyte differentiation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-381340"
+  },
+  {
+   "displayName": "Synthesis, secretion, and inactivation of Glucagon-like Peptide-1 (GLP-1)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-381771"
+  },
+  {
+   "displayName": "Synthesis, secretion, and deacylation of Ghrelin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-422085"
+  }
+ ],
+ "P54840": [
+  {
+   "displayName": "Glycogen synthesis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-3322077"
+  },
+  {
+   "displayName": "Glycogen storage disease type 0 (liver GYS2)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-3858516"
+  },
+  {
+   "displayName": "Glycogen storage disease type IV (GBE1)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-3878781"
+  }
+ ],
+ "P61278": [
+  {
+   "displayName": "Peptide ligand-binding receptors",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-375276"
+  },
+  {
+   "displayName": "G alpha (i) signalling events",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-418594"
+  },
+  {
+   "displayName": "MECP2 regulates transcription of neuronal ligands",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9022702"
+  }
+ ],
+ "Q05469": [
+  {
+   "displayName": "Triglyceride catabolism",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-163560"
+  },
+  {
+   "displayName": "MLL4 and MLL3 complexes regulate expression of PPARG target genes in adipogenesis and hepatic steatosis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9841922"
+  }
+ ],
+ "Q15848": [
+  {
+   "displayName": "AMPK inhibits chREBP transcriptional activation activity",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-163680"
+  },
+  {
+   "displayName": "Transcriptional regulation of white adipocyte differentiation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-381340"
+  },
+  {
+   "displayName": "MLL4 and MLL3 complexes regulate expression of PPARG target genes in adipogenesis and hepatic steatosis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9841922"
+  }
+ ],
+ "Q96AD5": [
+  {
+   "displayName": "Acyl chain remodeling of DAG and TAG",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-1482883"
+  },
+  {
+   "displayName": "Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Proteins (IGFBPs)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-381426"
+  },
+  {
+   "displayName": "Post-translational protein phosphorylation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-8957275"
+  },
+  {
+   "displayName": "MLL4 and MLL3 complexes regulate expression of PPARG target genes in adipogenesis and hepatic steatosis",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Pathway",
+   "stId": "R-HSA-9841922"
+  }
+ ]
+}

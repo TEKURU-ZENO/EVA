@@ -1,5 +1,5 @@
 {
- "note": "The curated biological reference collection for EVA (WP-11). Two modalities, proteomics and transcriptomics, over the molecules EVA already models mechanistically. Open-access summary data only: no individual-level genotypes and no donor metadata. Each entry records the release it came from, because both sources ask a redistributor to say which data it carries.",
+ "note": "The curated biological reference collection for EVA (WP-11) and the Reactome layer of its knowledge graph (WP-12). Open-access summary data only. Each entry records the release it came from, because the sources ask a redistributor to say which data it carries.",
  "sources": {
   "gtex_median_expression": {
    "citation": "GTEx Consortium. The GTEx Consortium atlas of genetic regulatory effects across human tissues. Science 2020;369(6509):1318-1330, doi:10.1126/science.aaz1776. dbGaP accession phs000424. https://gtexportal.org/",
@@ -14,6 +14,62 @@
    "retrieved_at": "2027-01-01T23:11:11+00:00",
    "sha256": "e69183d23d883bf43ee407dacfe9030d4b47db0ffa485186f3b7fdd32570e835",
    "source": "GTEx Portal (open access)"
+  },
+  "reactome_pathway_detail": {
+   "citation": "Milacic M, et al. The Reactome Pathway Knowledgebase. Nucleic Acids Research. https://reactome.org/ -- licence agreement at https://reactome.org/pages/about/license-agreement/",
+   "dataset": "Reactome current release",
+   "endpoint": "https://reactome.org/ContentService",
+   "key": "reactome_pathway_detail",
+   "licence": "CC0 1.0 Universal (public domain dedication) for the data, per Reactome's licence agreement; its illustrations and branding are CC BY 4.0 and its software is Apache 2.0, neither of which is redistributed here. Reactome's download page still carries an older CC BY 3.0 reference, which the licence agreement supersedes. CC0 asks for no attribution; the citation below is recorded as courtesy, not as a condition.",
+   "modality": "molecular interactions",
+   "path": "data/reference/reactome/pathway_detail.json",
+   "query": "data/mapping/UniProt/<accession>/... and data/query/<stId>, species=9606",
+   "records": 91,
+   "retrieved_at": "2027-01-02T01:38:48+00:00",
+   "sha256": "b3532c192896031d4c61ef668dd0534d91afec9f678f6238d224f8f32e1532b9",
+   "source": "Reactome (ContentService)"
+  },
+  "reactome_protein_complexes": {
+   "citation": "Milacic M, et al. The Reactome Pathway Knowledgebase. Nucleic Acids Research. https://reactome.org/ -- licence agreement at https://reactome.org/pages/about/license-agreement/",
+   "dataset": "Reactome current release",
+   "endpoint": "https://reactome.org/ContentService",
+   "key": "reactome_protein_complexes",
+   "licence": "CC0 1.0 Universal (public domain dedication) for the data, per Reactome's licence agreement; its illustrations and branding are CC BY 4.0 and its software is Apache 2.0, neither of which is redistributed here. Reactome's download page still carries an older CC BY 3.0 reference, which the licence agreement supersedes. CC0 asks for no attribution; the citation below is recorded as courtesy, not as a condition.",
+   "modality": "molecular interactions",
+   "path": "data/reference/reactome/protein_complexes.json",
+   "query": "data/mapping/UniProt/<accession>/... and data/query/<stId>, species=9606",
+   "records": 29,
+   "retrieved_at": "2027-01-02T01:38:48+00:00",
+   "sha256": "bdb87fc40c713694c9c22187cb08a4efbf8392b3bc3a337f2dbe978874355c9e",
+   "source": "Reactome (ContentService)"
+  },
+  "reactome_protein_pathways": {
+   "citation": "Milacic M, et al. The Reactome Pathway Knowledgebase. Nucleic Acids Research. https://reactome.org/ -- licence agreement at https://reactome.org/pages/about/license-agreement/",
+   "dataset": "Reactome current release",
+   "endpoint": "https://reactome.org/ContentService",
+   "key": "reactome_protein_pathways",
+   "licence": "CC0 1.0 Universal (public domain dedication) for the data, per Reactome's licence agreement; its illustrations and branding are CC BY 4.0 and its software is Apache 2.0, neither of which is redistributed here. Reactome's download page still carries an older CC BY 3.0 reference, which the licence agreement supersedes. CC0 asks for no attribution; the citation below is recorded as courtesy, not as a condition.",
+   "modality": "molecular interactions",
+   "path": "data/reference/reactome/protein_pathways.json",
+   "query": "data/mapping/UniProt/<accession>/... and data/query/<stId>, species=9606",
+   "records": 29,
+   "retrieved_at": "2027-01-02T01:38:48+00:00",
+   "sha256": "0b25409d4a1e9d613cca438c53f893e22024179a3a13a4512344f3becf48790a",
+   "source": "Reactome (ContentService)"
+  },
+  "reactome_protein_reactions": {
+   "citation": "Milacic M, et al. The Reactome Pathway Knowledgebase. Nucleic Acids Research. https://reactome.org/ -- licence agreement at https://reactome.org/pages/about/license-agreement/",
+   "dataset": "Reactome current release",
+   "endpoint": "https://reactome.org/ContentService",
+   "key": "reactome_protein_reactions",
+   "licence": "CC0 1.0 Universal (public domain dedication) for the data, per Reactome's licence agreement; its illustrations and branding are CC BY 4.0 and its software is Apache 2.0, neither of which is redistributed here. Reactome's download page still carries an older CC BY 3.0 reference, which the licence agreement supersedes. CC0 asks for no attribution; the citation below is recorded as courtesy, not as a condition.",
+   "modality": "molecular interactions",
+   "path": "data/reference/reactome/protein_reactions.json",
+   "query": "data/mapping/UniProt/<accession>/... and data/query/<stId>, species=9606",
+   "records": 29,
+   "retrieved_at": "2027-01-02T01:38:48+00:00",
+   "sha256": "171ce06c5a8e301dcf70a7a3179fdaaa885caa35ff5550dd1b589581395413a2",
+   "source": "Reactome (ContentService)"
   },
   "uniprot_proteins": {
    "citation": "The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nucleic Acids Research. https://www.uniprot.org/",

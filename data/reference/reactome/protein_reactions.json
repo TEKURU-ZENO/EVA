@@ -1,0 +1,2446 @@
+{
+ "P00797": [
+  {
+   "displayName": "Renin:Prorenin Receptor hydrolyzes Angiotensinogen to AGT(25-34) (Angiotensin-(1-10))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022403"
+  },
+  {
+   "displayName": "Renin hydrolyzes Angiotensinogen to AGT(25-34) (Angiotensin-(1-10))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022412"
+  },
+  {
+   "displayName": "Prorenin:Prorenin Receptor hydrolyzes Angiotensinogen to AGT(25-35) (Angiotensin-(1-10))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2065357"
+  }
+ ],
+ "P01019": [
+  {
+   "displayName": "Expression of AGT",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1989774"
+  },
+  {
+   "displayName": "MME:Zn2+ (Neprilysin) hydrolyses AGT(25-33) (Angiotensin-(1-9)) to AGT(25-31) (Angiotensin-(1-7)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022368"
+  },
+  {
+   "displayName": "ACE2(18-805):Zn2+ hydrolyzes AGT(25-34) (Angiotensin-(1-10)) to AGT(25-33) (Angiotensin-(1-9))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022378"
+  },
+  {
+   "displayName": "ACE2(18-805):Zn2+ hydrolyzes AGT(25-32) (Angiotensin-(1-8)) to AGT(25-31) (Angiotensin-(1-7))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022379"
+  },
+  {
+   "displayName": "Cathepsin Z (Cathepsin X) hydrolyzes AGT(25-34) (Angiotensin-(1-10)) to AGT(25-32) (Angiotensin-(1-8))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022381"
+  },
+  {
+   "displayName": "Chymase hydrolyzes AGT(25-34) (Angiotensin-(1-10)) to AGT(25-32) (Angiotensin-(1-8))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022383"
+  },
+  {
+   "displayName": "ANPEP:Zn2+ hydrolyzes AGT(26-32) (Angiotensin-(2-8)) to AGT(27-32) (Angiotensin-(3-8))",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022393"
+  },
+  {
+   "displayName": "MME:Zn2+ (Neprilysin) hydrolyses AGT(25-34) (Angiotensin-(1-10)) to AGT(25-31) (Angiotensin-(1-7))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022396"
+  },
+  {
+   "displayName": "ACE:Zn2+ hydrolyzes AGT(25-33) (Angiotensin-(1-9)) to AGT(25-31) (Angiotensin-(1-7))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022398"
+  },
+  {
+   "displayName": "ENPEP:Zn2+ hydrolyzes AGT(25-32) (Angiotensin-(1-8)) to AGT(26-32) (Angiotensin-(2-8))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022399"
+  },
+  {
+   "displayName": "Renin:Prorenin Receptor hydrolyzes Angiotensinogen to AGT(25-34) (Angiotensin-(1-10))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022403"
+  },
+  {
+   "displayName": "ACE:Zn2+ hydrolyzes AGT(25-34) (Angiotensin-(1-10)) to AGT(25-32) (Angiotensin-(1-8))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022405"
+  },
+  {
+   "displayName": "Cathepsin G hydrolyzes AGT(25-34) (Angiotensin-(1-10)) to AGT(25-32) (Angiotensin-(1-8))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022411"
+  },
+  {
+   "displayName": "Renin hydrolyzes Angiotensinogen to AGT(25-34) (Angiotensin-(1-10))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022412"
+  },
+  {
+   "displayName": "Mast Cell Carboxypeptidase hydrolyzes AGT(25-34) (Angiotensin-(1-10)) to AGT(25-33) (Angiotensin-(1-9))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2028294"
+  },
+  {
+   "displayName": "Secreted ACE:Zn2+ hydrolyzes AGT(25-34) (Angiotensin-(1-10)) to AGT(25-32) (Angiotensin-(1-8))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2065355"
+  },
+  {
+   "displayName": "Prorenin:Prorenin Receptor hydrolyzes Angiotensinogen to AGT(25-35) (Angiotensin-(1-10))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2065357"
+  },
+  {
+   "displayName": "AGT(25-32) binds to AGTR1",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-374173"
+  },
+  {
+   "displayName": "Liganded Gq/11-activating GPCRs act as GEFs for Gq/11",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-379048"
+  },
+  {
+   "displayName": "Liganded Gi-activating GPCR acts as a GEF for Gi",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-380073"
+  },
+  {
+   "displayName": "Liganded Gq-activating GPCRs bind inactive heterotrimeric Gq",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749448"
+  },
+  {
+   "displayName": "The Ligand:GPCR:Gq complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749452"
+  },
+  {
+   "displayName": "The Ligand:GPCR:Gi complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749454"
+  },
+  {
+   "displayName": "Liganded Gi-activating GPCRs bind inactive heterotrimeric G-protein Gi",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749456"
+  },
+  {
+   "displayName": "AGT(25-32) binds to AGTR2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9615348"
+  },
+  {
+   "displayName": "AGT(25-31) is decarboxylated to yield Alamandine",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9944473"
+  },
+  {
+   "displayName": "ACE2:Zn2+ cleaves 1-Ala-AGT(25-32) to yield Alamandine (1-Ala-AGT(25-31)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9944488"
+  },
+  {
+   "displayName": "AGT(25-31) binds MAS1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9944515"
+  },
+  {
+   "displayName": "AGT(25-32) is decarboxylated to yield 1-Ala-AGT(25-32) (des(Asp1)-(Ala1)-Ang II, Angiotensin A)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9944540"
+  },
+  {
+   "displayName": "ANPEP hydrolyzes Angiotensin III to Angiotensin IV",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-NUL-2022369"
+  }
+ ],
+ "P01160": [
+  {
+   "displayName": "Expression of NPPA (ANF)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-2032800"
+  },
+  {
+   "displayName": "CORIN(802-1042) hydrolyses NPPA to form NPPA(124-151)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-5578783"
+  },
+  {
+   "displayName": "NPPA(124-151) binds NPR1",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-6784598"
+  },
+  {
+   "displayName": "Amyloid fibrils have additional components",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-976734"
+  },
+  {
+   "displayName": "Amyloid precursor proteins form ordered fibrils",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Polymerisation",
+   "stId": "R-HSA-977136"
+  }
+ ],
+ "P01185": [
+  {
+   "displayName": "Liganded Gs-activating GPCR acts as a GEF for Gs",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-379044"
+  },
+  {
+   "displayName": "Liganded Gq/11-activating GPCRs act as GEFs for Gq/11",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-379048"
+  },
+  {
+   "displayName": "AVP(20-28) binds AVPR1A,B",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-388468"
+  },
+  {
+   "displayName": "AVP(20-28) binds AVPR2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-392263"
+  },
+  {
+   "displayName": "AVP:AVPR2 Complex binds inactive heterotrimeric G(s) complex",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-432188"
+  },
+  {
+   "displayName": "AVP:AVPR2:heterotrimeric G(s) complex exchanges GDP for GTP",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-432195"
+  },
+  {
+   "displayName": "Defective AVP mutants do not bind AVPR1A,B",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5621425"
+  },
+  {
+   "displayName": "The Ligand:GPCR:Gs complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-744886"
+  },
+  {
+   "displayName": "Liganded Gs-activating GPCRs bind inactive heterotrimeric Gs",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-744887"
+  },
+  {
+   "displayName": "Liganded Gq-activating GPCRs bind inactive heterotrimeric Gq",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749448"
+  },
+  {
+   "displayName": "The Ligand:GPCR:Gq complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749452"
+  },
+  {
+   "displayName": "SLCO3A1 isoform 1 has a broad substrate specificity",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-879584"
+  },
+  {
+   "displayName": "Expression of AVP",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-879782"
+  },
+  {
+   "displayName": "ADBRK1,2 phosphorylate AVPR2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8866268"
+  },
+  {
+   "displayName": "ARRB bind GPCRs",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8866269"
+  },
+  {
+   "displayName": "ARBB recruits GPCRs into clathrin-coated pits",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8866283"
+  },
+  {
+   "displayName": "F- and N- BAR domain proteins bind the clathrin-coated pit",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8867754"
+  },
+  {
+   "displayName": "CLASP proteins and cargo are recruited to the nascent clathrin-coated pit",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8867756"
+  },
+  {
+   "displayName": "Clathrin recruits PIK3C2A",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8868071"
+  },
+  {
+   "displayName": "Clathrin-associated PIK3C2A phosphorylates PI(4)P to PI(3,4)P2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8868072"
+  },
+  {
+   "displayName": "SNX9 recruits components of the actin polymerizing machinery",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8868230"
+  },
+  {
+   "displayName": "BAR domain proteins recruit dynamin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8868236"
+  },
+  {
+   "displayName": "SYNJ hydrolyze PI(4,5)P2 to PI(4)P",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8868648"
+  },
+  {
+   "displayName": "Endophilins recruit synaptojanins to the clathrin-coated pit",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8868651"
+  },
+  {
+   "displayName": "HSPA8-mediated ATP hydrolysis promotes vesicle uncoating",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8868658"
+  },
+  {
+   "displayName": "Clathrin recruits auxilins to the clathrin-coated vesicle",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8868659"
+  },
+  {
+   "displayName": "Auxilin recruits HSPA8:ATP to the clathrin-coated vesicle",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8868660"
+  },
+  {
+   "displayName": "Dynamin-mediated GTP hydrolysis promotes vesicle scission",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8868661"
+  },
+  {
+   "displayName": "Dissociation of clathrin-associated proteins",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-8869438"
+  },
+  {
+   "displayName": "Dissociation of AAK1 and dephosphorylation of AP-2 mu2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-8871193"
+  },
+  {
+   "displayName": "RAB5 and GAPVD1 bind AP-2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8871194"
+  },
+  {
+   "displayName": "Defective AVP mutants do not bind AVPR2",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-9035517"
+  }
+ ],
+ "P01189": [
+  {
+   "displayName": "Opioid binds MOR",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-112042"
+  },
+  {
+   "displayName": "The receptor:G-protein complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-112271"
+  },
+  {
+   "displayName": "The high affinity receptor complex binds to G-protein",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-167408"
+  },
+  {
+   "displayName": "The receptor:G-protein complex releases GDP",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-167419"
+  },
+  {
+   "displayName": "Opioid dissociates from MOR",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-167427"
+  },
+  {
+   "displayName": "The receptor:G-protein complex  binds GTP",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-167429"
+  },
+  {
+   "displayName": "HSD17B3-like proteins reducde ANDST to TEST",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-193064"
+  },
+  {
+   "displayName": "CYP17A1 cleaves 17aHPREG to DHA",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-193070"
+  },
+  {
+   "displayName": "HSD2B1 dimer, HSD3B2 dimer isomerise DHA to ANDST",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-193073"
+  },
+  {
+   "displayName": "CYP11B1 oxidises 11DCORT",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-193997"
+  },
+  {
+   "displayName": "Corticotropin cleavage from POMC",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-265301"
+  },
+  {
+   "displayName": "Opioid receptors bind opioid peptides",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-374298"
+  },
+  {
+   "displayName": "Liganded Gs-activating GPCR acts as a GEF for Gs",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-379044"
+  },
+  {
+   "displayName": "Liganded Gi-activating GPCR acts as a GEF for Gi",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-380073"
+  },
+  {
+   "displayName": "Melanocortin receptors bind melanocortins",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-388596"
+  },
+  {
+   "displayName": "POMC(138-176) binds MC2R",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-388605"
+  },
+  {
+   "displayName": "SRD5A1 dehydrogenates TEST to DHTEST",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-469659"
+  },
+  {
+   "displayName": "Defective ACTH does not bind MCR2",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5603251"
+  },
+  {
+   "displayName": "Expression of STAT3-upregulated extracellular proteins",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-6789615"
+  },
+  {
+   "displayName": "The Ligand:GPCR:Gs complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-744886"
+  },
+  {
+   "displayName": "Liganded Gs-activating GPCRs bind inactive heterotrimeric Gs",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-744887"
+  },
+  {
+   "displayName": "The Ligand:GPCR:Gi complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749454"
+  },
+  {
+   "displayName": "Liganded Gi-activating GPCRs bind inactive heterotrimeric G-protein Gi",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749456"
+  },
+  {
+   "displayName": "POMC gene expression is inhibited by FOXO1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9623072"
+  },
+  {
+   "displayName": "SRD5A2 dehydrogenates TEST to DHTEST",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9705713"
+  },
+  {
+   "displayName": "SRD5A3 dehydrogenates TEST to DHTEST",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9705714"
+  },
+  {
+   "displayName": "p-S133-CREB1 binds MITF promoter",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9824653"
+  }
+ ],
+ "P01241": [
+  {
+   "displayName": "STAT5 association with GHR",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168393"
+  },
+  {
+   "displayName": "STAT5 tyrosine phosphorylation",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168394"
+  },
+  {
+   "displayName": "JAK2 phosphorylation of IRS-1/2",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168423"
+  },
+  {
+   "displayName": "PTP1B binds the GH receptor complex",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168445"
+  },
+  {
+   "displayName": "Growth hormone receptor binds Lyn",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168456"
+  },
+  {
+   "displayName": "Lyn activates ERK",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1168459"
+  },
+  {
+   "displayName": "JAK2 phosphorylates STAT1/STAT3",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168767"
+  },
+  {
+   "displayName": "JAK2 binds STAT1/3",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168768"
+  },
+  {
+   "displayName": "SOCS binding to GHR",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168809"
+  },
+  {
+   "displayName": "SOCS binding to JAK2",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168813"
+  },
+  {
+   "displayName": "SHP1 (PTPN6) binds JAK2 in the receptor complex",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168839"
+  },
+  {
+   "displayName": "p-STAT5A/B dissociates from the Growth Hormone receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1168894"
+  },
+  {
+   "displayName": "SHP1 (PTPN6) dephosphorylates JAK2",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1169188"
+  },
+  {
+   "displayName": "PTP1B dephosphorylates GHR",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1169192"
+  },
+  {
+   "displayName": "PTP1B dephosphorylates JAK2",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1169210"
+  },
+  {
+   "displayName": "Prolactin receptor is internalized",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1170539"
+  },
+  {
+   "displayName": "GHBP binds GH",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1362485"
+  },
+  {
+   "displayName": "Tyrosine phosphorylation of PRLR",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1364043"
+  },
+  {
+   "displayName": "PRLR binds STAT5",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1369080"
+  },
+  {
+   "displayName": "PRLR binds SHP2 (PTPN11)",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1369114"
+  },
+  {
+   "displayName": "SHP2 is phosphorylated",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1369115"
+  },
+  {
+   "displayName": "PRLR binds SCF beta-TrCP complex",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1370500"
+  },
+  {
+   "displayName": "PRLR is phosphorylated at Ser-349",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1370505"
+  },
+  {
+   "displayName": "PRLR activation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1671687"
+  },
+  {
+   "displayName": "PRLR-bound STAT5 is phosphorylated",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1671691"
+  },
+  {
+   "displayName": "SH2B binds JAK2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1675473"
+  },
+  {
+   "displayName": "Acyl Ghrelin and C-Ghrelin are secreted",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-422048"
+  },
+  {
+   "displayName": "Prolactin receptor ligands bind the prolactin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-976991"
+  },
+  {
+   "displayName": "Growth hormone forms dimers and oligomers",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Polymerisation",
+   "stId": "R-HSA-982765"
+  },
+  {
+   "displayName": "GH:GHR:JAK2 complex undergoes a conformational change",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-982768"
+  },
+  {
+   "displayName": "Growth hormone binds the growth hormone receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-982778"
+  },
+  {
+   "displayName": "JAK2 phosphorylation of GHR",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-982807"
+  },
+  {
+   "displayName": "JAK2 phosphorylation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-982810"
+  }
+ ],
+ "P01270": [
+  {
+   "displayName": "Liganded Gs-activating GPCR acts as a GEF for Gs",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-379044"
+  },
+  {
+   "displayName": "Parathyroid hormone receptor can bind parathyroid hormone",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-420489"
+  },
+  {
+   "displayName": "The Ligand:GPCR:Gs complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-744886"
+  },
+  {
+   "displayName": "Liganded Gs-activating GPCRs bind inactive heterotrimeric Gs",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-744887"
+  }
+ ],
+ "P01275": [
+  {
+   "displayName": "Glucagon binds to Glucagon receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-163625"
+  },
+  {
+   "displayName": "Liganded Gs-activating GPCR acts as a GEF for Gs",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-379044"
+  },
+  {
+   "displayName": "Liganded Gq/11-activating GPCRs act as GEFs for Gq/11",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-379048"
+  },
+  {
+   "displayName": "GLP1R binds GLP1",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-381612"
+  },
+  {
+   "displayName": "GLP1R:GLP1 activates G(s)",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-381706"
+  },
+  {
+   "displayName": "PCSK1 hydrolyzes Proglucagon to Glucagon-like Peptide-1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-381798"
+  },
+  {
+   "displayName": "Synthesis of Preproglucagon in intestinal L cells",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-381799"
+  },
+  {
+   "displayName": "Glucagon-like Peptide 1 is secreted from intestinal L cells",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-383313"
+  },
+  {
+   "displayName": "Signal peptidase hydrolyzes preproGLP-1 to proGLP-1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-400459"
+  },
+  {
+   "displayName": "Glucagon-like receptor 2 binds GLP2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-420123"
+  },
+  {
+   "displayName": "Proglucagon translocates from the ER Lumen to secretory granules",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-421416"
+  },
+  {
+   "displayName": "Acyl Ghrelin and C-Ghrelin are secreted",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-422048"
+  },
+  {
+   "displayName": "The Ligand:GPCR:Gs complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-744886"
+  },
+  {
+   "displayName": "Liganded Gs-activating GPCRs bind inactive heterotrimeric Gs",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-744887"
+  },
+  {
+   "displayName": "Liganded Gq-activating GPCRs bind inactive heterotrimeric Gq",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749448"
+  },
+  {
+   "displayName": "The Ligand:GPCR:Gq complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749452"
+  },
+  {
+   "displayName": "Glucagon:GCGR mediates GTP-GDP exchange",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-825631"
+  },
+  {
+   "displayName": "DPP4(39-766) hydrolyzes Glucagon-like Peptide-1 (GLP-1)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9023632"
+  },
+  {
+   "displayName": "DPP4(1-766) hydrolyzes Glucagon-like Peptide-1 (GLP-1)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9023633"
+  }
+ ],
+ "P01308": [
+  {
+   "displayName": "Binding of Grb10 to the insulin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-110011"
+  },
+  {
+   "displayName": "MAFA-, NKX2-2-, PAX6-, and PDX1-dependent synthesis of insulin precursor protein",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-211289"
+  },
+  {
+   "displayName": "Proinsulin binds zinc and calcium forming Proinsulin:zinc:calcium",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-264976"
+  },
+  {
+   "displayName": "P4HB mediates disulfide bond formation in Proinsulin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-264997"
+  },
+  {
+   "displayName": "Proinsulin translocates from the endoplasmic reticulum to the Golgi",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-265010"
+  },
+  {
+   "displayName": "Proinsulin:Zinc:Calcium complex translocates to immature secretory granule",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-265153"
+  },
+  {
+   "displayName": "Insulin secretory granule translocates to cell cortex",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-265160"
+  },
+  {
+   "displayName": "Exocytosis of Insulin",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-265166"
+  },
+  {
+   "displayName": "Acyl Ghrelin and C-Ghrelin are secreted",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-422048"
+  },
+  {
+   "displayName": "ARFGAP, cargo, v-SNAREs and p24 proteins bind nascent COPI complex",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-6807875"
+  },
+  {
+   "displayName": "ARFGAPs stimulate ARF GTPase activity",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-6807877"
+  },
+  {
+   "displayName": "ERGIC-to-Golgi vesicles bind dynein:dynactin ",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-6809003"
+  },
+  {
+   "displayName": "Vesicle is tethered through binding GOLGA2:GORASP1, GOLGB1 and the COG complex",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-6809006"
+  },
+  {
+   "displayName": "COPI vesicle uncoating",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-6809010"
+  },
+  {
+   "displayName": "cis-Golgi t-SNAREs bind YKT6 on tethered vesicle",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-6809011"
+  },
+  {
+   "displayName": "Binding of IRS to insulin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-74707"
+  },
+  {
+   "displayName": "Phosphorylation of IRS",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-74711"
+  },
+  {
+   "displayName": "Dissociation of IRS-P from insulin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-74712"
+  },
+  {
+   "displayName": "Autophosphorylation of insulin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-74715"
+  },
+  {
+   "displayName": "Insulin binds the insulin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-74716"
+  },
+  {
+   "displayName": "Internalisation of the insulin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-74718"
+  },
+  {
+   "displayName": "Dissociation of insulin from insulin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-74726"
+  },
+  {
+   "displayName": "Insulin degradation",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-74730"
+  },
+  {
+   "displayName": "Binding of SHC1 to insulin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-74740"
+  },
+  {
+   "displayName": "Phosphorylation of SHC1",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-74742"
+  },
+  {
+   "displayName": "Dissociation of p-Y427-SHC1 from insulin receptor",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-74743"
+  },
+  {
+   "displayName": "Inhibition of PP2A activity by phosphorylation of the catalytic subunit at tyrosine Y307",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8857925"
+  },
+  {
+   "displayName": "Carboxypeptidase E hydrolyzes Insulin(57-89) to yield C-peptide (Insulin(57-87))",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9023159"
+  },
+  {
+   "displayName": "Carboxypeptidase E cleaves Insulin(25-56) to yield Insulin(25-54)",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9023163"
+  },
+  {
+   "displayName": "Insulin secretory granule translocates across the cortical actin network",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9023171"
+  },
+  {
+   "displayName": "Insulin secretory granule docks at the plasma membrane",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9023173"
+  },
+  {
+   "displayName": "PCSK2 cleaves Insulin(57-110) to yield Insulin(90-110) and C-peptide (Insulin(57-89))",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9023178"
+  },
+  {
+   "displayName": "PCSK1 cleaves proinsulin to yield Insulin(25-56) and Insulin(57-110)",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9023196"
+  },
+  {
+   "displayName": "FOXO1,FOXO1:PPARGC1A,FOXO3,FOXO4,FOXO6 bind G6PC gene promoter",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9623168"
+  },
+  {
+   "displayName": "FOXO1:PPARGC1A,FOXO4 binds PCK1 gene promoter",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9623281"
+  },
+  {
+   "displayName": "FOXO1,FOXO3,FOXO4 bind IGFBP1 gene promoter",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9623415"
+  },
+  {
+   "displayName": "Amyloid fibrils have additional components",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-976734"
+  },
+  {
+   "displayName": "NPAS4 represses INS gene expression",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9769307"
+  },
+  {
+   "displayName": "Amyloid precursor proteins form ordered fibrils",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "Polymerisation",
+   "stId": "R-HSA-977136"
+  },
+  {
+   "displayName": "SEC61 translocon:TRAP translocates soluble ER-targeted protein into the ER lumen",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9988097"
+  },
+  {
+   "displayName": "Pcsk1 (rat) cleaves human proinsulin to yield Insulin(25-56) and Insulin(57-110)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-NUL-9023165"
+  },
+  {
+   "displayName": "Carboxypeptidase E (rat Carboxypeptidase H) cleaves Insulin(25-56) to yield Insulin(25-54)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-NUL-9023166"
+  },
+  {
+   "displayName": "Pcsk2 (rat) cleaves human Insulin(57-110) to yield Insulin(90-110) and C-peptide (Insulin(57-89))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-NUL-9023180"
+  },
+  {
+   "displayName": "Carboxypeptidase E (rat Carboxypeptidase H) cleaves C-peptide (Insulin(57-89)) to yield C-peptide (Insulin(57-87))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-NUL-9023186"
+  }
+ ],
+ "P01588": [
+  {
+   "displayName": "Expression of Erythropoietin (EPO)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1235070"
+  },
+  {
+   "displayName": "Phospho-JAK2 phosphorylates EPOR",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9006323"
+  },
+  {
+   "displayName": "EPO binds EPOR:JAK2:LYN:IRS2",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9006325"
+  },
+  {
+   "displayName": "JAK2 transphosphorylates and is activated in response to Erythropoietin",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9006332"
+  },
+  {
+   "displayName": "JAK2 and LYN phosphorylate STAT5 in EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9012650"
+  },
+  {
+   "displayName": "p-STAT5 dissociates from EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9012651"
+  },
+  {
+   "displayName": "EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2 binds STAT5",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9012654"
+  },
+  {
+   "displayName": "EPO:phospho-EPOR:phospho-JAK2:LYN:phospho-IRS2 binds PI3K",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9012657"
+  },
+  {
+   "displayName": "EPOR-associated PI3K phosphorylates PIP2 to PIP3",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9021627"
+  },
+  {
+   "displayName": "EPO:p-EPOR:p-JAK2:LYN:IRS2 binds CRKL:RAPGEF1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9024723"
+  },
+  {
+   "displayName": "LYN phosphorylates CRKL in EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:CRKL:RAPGEF1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9024726"
+  },
+  {
+   "displayName": "EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2 phosphorylates IRS2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9027272"
+  },
+  {
+   "displayName": "JAK2 phosphorylates GAB1 in EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2:GAB1",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9027273"
+  },
+  {
+   "displayName": "EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-CRKL:RAPGEF1 binds SHC1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9027274"
+  },
+  {
+   "displayName": "EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2:phospho-GAB1 binds PI3K",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9027275"
+  },
+  {
+   "displayName": "EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2 binds PI3K",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9027280"
+  },
+  {
+   "displayName": "EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2 binds GAB1",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9027281"
+  },
+  {
+   "displayName": "EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2 binds PLCgamma",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9027373"
+  },
+  {
+   "displayName": "LYN phosphorylates PLCG1,2 in EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2:PLCG1,2",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9027425"
+  },
+  {
+   "displayName": "EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2:phospho-CRKL:RAPGEF1:phospho-SHC1 binds GRB2:SOS1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9029149"
+  },
+  {
+   "displayName": "EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2:phospho-CRKL:RAPGEF1:phospho-SHC1 binds GRB2:VAV1",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9029150"
+  },
+  {
+   "displayName": "JAK2 phosphorylates VAV1 in EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:IRS2:p-Y-CRKL:RASGEF1:p-Y-SHC1:GRB2:VAV1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9029151"
+  },
+  {
+   "displayName": "JAK2 phosphorylates SHC1 in EPO:p-8Y-EPOR:p-12Y-JAK2:LYN:p-CRKL:RABGEF1:SHC1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9029155"
+  },
+  {
+   "displayName": "EPO:phospho-EPOR:phospho-JAK2:LYN:IRS2:phospho-CRKL:RAPGEF1:GRB2-1:SOS1,phospho-VAV1 mediates exchange of GTP for GDP bound to RAS",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9029158"
+  },
+  {
+   "displayName": "EPOR-associated PLCG hydrolyzes 1-Phosphatidyl-1D-myo-inositol 4,5-bisphosphate",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9032478"
+  }
+ ],
+ "P06737": [
+  {
+   "displayName": "poly((1,4)-alpha-glucosyl) glycogenin-2 + n orthophosphate => glycogenin-2 + n D-glucose 1-phosphate [PYGL]",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-453339"
+  },
+  {
+   "displayName": "Exocytosis of secretory granule lumen proteins",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-6798748"
+  },
+  {
+   "displayName": "Exocytosis of ficolin-rich granule lumen proteins",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-6800434"
+  },
+  {
+   "displayName": "glycogen phosphorylase (PYGL) dimer b + 2 ATP => glycogen phosphorylase (PYGL) dimer a + 2 ADP",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-71588"
+  },
+  {
+   "displayName": "glycogen-glycogenin-2 + n orthophosphate => limit dextrin-glycogenin-2 + n D-glucose 1-phosphate [PYGL]",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-71590"
+  }
+ ],
+ "P11168": [
+  {
+   "displayName": "SLC2A2 tetramer transports Fru, Gal, Glc from cytosol to extracellular region",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-189242"
+  },
+  {
+   "displayName": "HNF1A-dependent synthesis of GLUT2 protein",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-211476"
+  },
+  {
+   "displayName": "GLUT2 (SLC2A2) transports Glc from cytosol to extracellular region",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-450095"
+  },
+  {
+   "displayName": "Transport of Extracellular Glucose to the Cytosol by GLUT1 and GLUT2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-499981"
+  },
+  {
+   "displayName": "Defective SLC2A2 does not transport Fru, Gal, Glc from cytosol to extracellular region",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5638222"
+  },
+  {
+   "displayName": "GLUT2 (SLC2A2) tetramer transports Glc from extracellular region to cytosol",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8981574"
+  }
+ ],
+ "P11686": [
+  {
+   "displayName": "SFTPC gene produces pro-SFTPC protein",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-5683836"
+  },
+  {
+   "displayName": "SFTPB,C, PC, PG translocate from lamellar body to extracellular region",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-5684862"
+  },
+  {
+   "displayName": "SFTPB dimer,C translocate from multivesicle body to lamellar body",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-5684865"
+  },
+  {
+   "displayName": "pro-SFTPC translocates from ER membrane to multivesicle body",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-5684868"
+  },
+  {
+   "displayName": "NAPSA, CTSH, PGA3-5 cleave pro-SFTPC",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-5685902"
+  },
+  {
+   "displayName": "CSF2RA:CSF2RB binds SFTPs",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-5686335"
+  },
+  {
+   "displayName": "SFTPs translocate from extracellular region to clathrin-coated vesicle",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-5686359"
+  },
+  {
+   "displayName": "Defective pro-SFTPC does not translocate from ER membrane to multivesicle body",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5688377"
+  },
+  {
+   "displayName": "Defective CSF2RB does not bind SFTPs",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5688884"
+  },
+  {
+   "displayName": "Defective CSF2RA does not bind SFTPs",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5688899"
+  }
+ ],
+ "P12821": [
+  {
+   "displayName": "ACE:Zn2+ hydrolyzes AGT(25-33) (Angiotensin-(1-9)) to AGT(25-31) (Angiotensin-(1-7))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022398"
+  },
+  {
+   "displayName": "ACE:Zn2+ hydrolyzes AGT(25-34) (Angiotensin-(1-10)) to AGT(25-32) (Angiotensin-(1-8))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2022405"
+  },
+  {
+   "displayName": "Secreted ACE:Zn2+ hydrolyzes AGT(25-34) (Angiotensin-(1-10)) to AGT(25-32) (Angiotensin-(1-8))",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2065355"
+  },
+  {
+   "displayName": "ACEIs bind ACE",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9614933"
+  }
+ ],
+ "P12883": [],
+ "P13866": [
+  {
+   "displayName": "SLC5As, NAGLT1 cotransport Glc and Na+ from extracellular region to cytosol",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-429613"
+  },
+  {
+   "displayName": "Defective SLC5A1 does not cotransport Glc and Na+",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5656356"
+  },
+  {
+   "displayName": "SLC5A1 cotransports Glc,Gal with Na+ from extracellular region to cytosol",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8932955"
+  }
+ ],
+ "P14672": [
+  {
+   "displayName": "Expression of GLUT4",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1183032"
+  },
+  {
+   "displayName": "SLC2A4 (GLUT4) vesicle fuses with the plasma membrane",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1449574"
+  },
+  {
+   "displayName": "GLUT4 (SLC2A4) tetramer transports Glc from extracellular region to cytosol",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8981570"
+  }
+ ],
+ "P19099": [
+  {
+   "displayName": "CYP11B2 oxidises 18HCORST to ALDO",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-193965"
+  },
+  {
+   "displayName": "CYP11B2 18-hydroxylates CORST to 18HCORST",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-193995"
+  },
+  {
+   "displayName": "CYP11B1 oxidises 11DCORT",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-193997"
+  },
+  {
+   "displayName": "CYP11B2 oxidises 11DCORST to CORST",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-194017"
+  },
+  {
+   "displayName": "Defective CYP11B2 does not oxidise 11DCORST",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5600598"
+  },
+  {
+   "displayName": "Defective CYP11B2 does not oxidise 18HCORST",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-6785244"
+  },
+  {
+   "displayName": "Defective CYP11B2 does not oxidise CORST",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-6785245"
+  }
+ ],
+ "P31327": [
+  {
+   "displayName": "2 ATP + NH4+ + HCO3- => 2 ADP + orthophosphate + carbamoyl phosphate [mitochondrial]",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-70555"
+  },
+  {
+   "displayName": "SIRT5 deglutarylates CPS1",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9955504"
+  },
+  {
+   "displayName": "SIRT5 desuccinylates CPS1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9955518"
+  },
+  {
+   "displayName": "CPS1 variants don't synthesize carbamoyl phosphate",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-9955543"
+  },
+  {
+   "displayName": "CPS1 gene expression",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9959874"
+  }
+ ],
+ "P31639": [
+  {
+   "displayName": "SLC5A2 cotransports Na+ and glucose from extracellular region to cytosol",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-189208"
+  },
+  {
+   "displayName": "SLC5As, NAGLT1 cotransport Glc and Na+ from extracellular region to cytosol",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-429613"
+  },
+  {
+   "displayName": "Defective SLC5A2 does not cotransport Glc and Na+ from extracellular region to cytosol",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5658163"
+  },
+  {
+   "displayName": "SLC5A2 binds gliflozins",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-9728150"
+  }
+ ],
+ "P35557": [
+  {
+   "displayName": "NPC transports GCK1:GCKR from cytosol to nucleoplasm",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-170796"
+  },
+  {
+   "displayName": "cytosolic GCK1:GKRP complex <=> glucokinase (GCK1) + glucokinase regulatory protein (GKRP)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-170799"
+  },
+  {
+   "displayName": "nucleoplasmic GCK1:GCKR complex => glucokinase (GCK1) + glucokinase regulatory protein (GCKR)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-170810"
+  },
+  {
+   "displayName": "glucokinase (GCK1) + glucokinase regulatory protein (GKRP) <=> GCK1:GKRP complex",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-170824"
+  },
+  {
+   "displayName": "NPC exports GCK1 from nucleus",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-170825"
+  },
+  {
+   "displayName": "NEUROD1- and PDX1-dependent synthesis of glucokinase (GCK) protein",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-211346"
+  },
+  {
+   "displayName": "Defective GCK does not phosphorylate Glc to form G6P",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5621918"
+  },
+  {
+   "displayName": "Defective NPC does not transport GCK1:GKRP from cytosol to nucleoplasm",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-5661474"
+  },
+  {
+   "displayName": "HK1,2,3,GCK,HKDC1 phosphorylate Glc to form G6P",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-70420"
+  },
+  {
+   "displayName": "GCK gene expression is inhibited by FOXO1, SIN3A and HDACs",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9625124"
+  }
+ ],
+ "P35558": [
+  {
+   "displayName": "carbovir diphosphate + ATP => carbovir triphosphate + ADP",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2162096"
+  },
+  {
+   "displayName": "Expression of Phosphoenolpyruvate carboxykinase 1 (PEPCK-C)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-560472"
+  },
+  {
+   "displayName": "PCK1 phosphorylates OA to yield PEP",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-70241"
+  },
+  {
+   "displayName": "Expression of PCK1 regulated by NR1H3",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9605051"
+  },
+  {
+   "displayName": "PCK1 gene expression is stimulated by FOXO1:PPARGC1A",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9623280"
+  },
+  {
+   "displayName": "TCF19:NuRD represses PCK1 gene expression",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9944729"
+  }
+ ],
+ "P35575": [
+  {
+   "displayName": "Defective G6PC does not hydrolyze glucose 6-phosphate",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-3274540"
+  },
+  {
+   "displayName": "G6PC hydrolyzes G6P to Glc and Pi (liver)",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-71825"
+  },
+  {
+   "displayName": "G6PC gene expression is stimulated by FOXO1,FOXO3,FOXO4,FOXO6",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9623192"
+  },
+  {
+   "displayName": "TCF19:NuRD represses G6PC gene expression",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9944724"
+  }
+ ],
+ "P41159": [
+  {
+   "displayName": "Expression of Leptin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1183003"
+  },
+  {
+   "displayName": "JAK2 Phosphorylates LEPR",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2586553"
+  },
+  {
+   "displayName": "JAK2 Autophosphorylates in Response to Leptin",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2586555"
+  },
+  {
+   "displayName": "Leptin Binds Leptin Receptor",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2586559"
+  },
+  {
+   "displayName": "JAK2 Phosphorylates SHP2 (PTPN11) in Response to Leptin",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671742"
+  },
+  {
+   "displayName": "Phosphorylated LEPR Binds SHP2 (PTPN11)",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671747"
+  },
+  {
+   "displayName": "JAK2 Phosphorylates STAT5 in Response to Leptin",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671829"
+  },
+  {
+   "displayName": "Phosphorylated STAT3 Dissociates from Leptin Receptor",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671839"
+  },
+  {
+   "displayName": "JAK2 Phosphoryates STAT3 in Response to Leptin",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671850"
+  },
+  {
+   "displayName": "Phosphorylated LEPR Binds STAT5",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671855"
+  },
+  {
+   "displayName": "JAK2 Phosphorylates IRS in Response to Leptin",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671862"
+  },
+  {
+   "displayName": "Phosphorylated LEPR Binds STAT3",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671868"
+  },
+  {
+   "displayName": "Phosphorylated LEP:LEPR:JAK2 Binds SH2B1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671872"
+  },
+  {
+   "displayName": "Phosphorylated LEP:LEPR:JAK2:SH2B1 Binds IRS1/2",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671873"
+  },
+  {
+   "displayName": "Phosphorylated STAT5 Dissociates from Leptin Receptor",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2671876"
+  },
+  {
+   "displayName": "Phosphorylated LEPR Binds SOCS3",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-2672302"
+  },
+  {
+   "displayName": "Glucagon-like Peptide 1 is secreted from intestinal L cells",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-383313"
+  },
+  {
+   "displayName": "Acyl Ghrelin and C-Ghrelin are secreted",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-422048"
+  }
+ ],
+ "P54840": [
+  {
+   "displayName": "GYS2 catalyzes the polyglucosylation of oligoGlc-GYG2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-3322009"
+  },
+  {
+   "displayName": "Autoglucosylation of GYG2 complexed with GYS2-a",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-3322014"
+  },
+  {
+   "displayName": "GBE1 catalyzes branch formation in polyGlc-GYG2 complexed with GYS2-a",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-3322016"
+  },
+  {
+   "displayName": "Autoglucosylation of GYG2 complexed with GYS2-b",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-3322019"
+  },
+  {
+   "displayName": "GYS2 catalyzes the incorporation of phosphoglucose into glycogen-GYG2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-3780994"
+  },
+  {
+   "displayName": "NHLRC1 mediated ubiquitination of EPM2A (laforin) and PPP1RC3 (PTG) associated with glycogen-GYG2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-3780995"
+  },
+  {
+   "displayName": "PPP1R3C binds to glycogen:GYG2:GYS2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-3780997"
+  },
+  {
+   "displayName": "EPM2A dimer dephosphorylates phosphoglycogen-GYG2",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-3781011"
+  },
+  {
+   "displayName": "EPM2A dimer binds PPP1R3C:phosphoglycogen-GYG2 complex",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-3781021"
+  },
+  {
+   "displayName": "Defective GYS2 does not transfer glucose to growing glycogen chains",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-3858506"
+  },
+  {
+   "displayName": "Defective GBE1 does not catalyze branch formation in growing glycogen chains (liver)",
+   "isInDisease": true,
+   "isInferred": false,
+   "schemaClass": "FailedReaction",
+   "stId": "R-HSA-3878762"
+  }
+ ],
+ "P61278": [
+  {
+   "displayName": "Somatostatin receptors bind somatostatin and cortistatin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-374758"
+  },
+  {
+   "displayName": "Liganded Gi-activating GPCR acts as a GEF for Gi",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-380073"
+  },
+  {
+   "displayName": "The Ligand:GPCR:Gi complex dissociates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749454"
+  },
+  {
+   "displayName": "Liganded Gi-activating GPCRs bind inactive heterotrimeric G-protein Gi",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-749456"
+  },
+  {
+   "displayName": "SST gene expression is stimulated by MECP2 and CREB1",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9021935"
+  }
+ ],
+ "Q05469": [
+  {
+   "displayName": "diacylglycerol + H2O -> 2-acylglycerol + fatty acid",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-163402"
+  },
+  {
+   "displayName": "hormone-sensitive lipase (HSL) + 2 ATP -> phosphorylated HSL + 2 ADP",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-163416"
+  },
+  {
+   "displayName": "cholesterol ester + H2O -> cholesterol + fatty acid",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-163432"
+  },
+  {
+   "displayName": "phosphorylated HSL + H2O -> HSL + orthophosphate",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-163489"
+  },
+  {
+   "displayName": "phosphorylated HSL dimer + FABP4 -> phosphorylated HSL dimer:FABP4 complex",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-163549"
+  },
+  {
+   "displayName": "triacylglycerol + H2O -> diacylglycerol + fatty acid",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-163551"
+  },
+  {
+   "displayName": "Phosphorylated HSL dimer translocates from the cytosol to the lipid particle",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-163554"
+  },
+  {
+   "displayName": "2 phosphorylated HSL monomers -> phosphorylated HSL dimer",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-163602"
+  },
+  {
+   "displayName": "LIPE gene expression is stimulated by PPARG:RXRA:MLL4,(MLL3)-ASCOM complex",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9859223"
+  }
+ ],
+ "Q15848": [
+  {
+   "displayName": "Expression of Adiponectin",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-1183058"
+  },
+  {
+   "displayName": "ADIPOQ trimer binds ADIPOR dimers",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8848663"
+  },
+  {
+   "displayName": "ADIPOQ gene expression is stimulated by PPARG:RXRA:MLL4,(MLL3)-ASCOM complex",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9856211"
+  }
+ ],
+ "Q96AD5": [
+  {
+   "displayName": "2-MAG and DAG are transacylated to TAG by PNPLA2/3",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1482647"
+  },
+  {
+   "displayName": "2-MAG is transacylated to DAG by PNPLA2/3",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1482654"
+  },
+  {
+   "displayName": "TAG is hydrolyzed to DAG by PNPLA2/3",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1482777"
+  },
+  {
+   "displayName": "DAG is hydrolyzed to 2-MAG by PNPLA2/3",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-1482811"
+  },
+  {
+   "displayName": "FAM20C phosphorylates FAM20C substrates",
+   "isInDisease": false,
+   "isInferred": false,
+   "schemaClass": "Reaction",
+   "stId": "R-HSA-8952289"
+  },
+  {
+   "displayName": "PNPLA2 gene expression is stimulated by PPARG:RXRA:MLL4,(MLL3)-ASCOM complex",
+   "isInDisease": false,
+   "isInferred": true,
+   "schemaClass": "BlackBoxEvent",
+   "stId": "R-HSA-9859082"
+  }
+ ]
+}

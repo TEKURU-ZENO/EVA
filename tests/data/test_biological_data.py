@@ -48,7 +48,9 @@ MODALITIES = ("uniprot_proteins", "gtex_median_expression")
 
 
 def test_two_modalities_are_recorded() -> None:
-    assert set(records()) == set(MODALITIES)
+    # The manifest is shared: WP-12 records its Reactome files in the same
+    # file. So these two must be present and correctly labelled, not alone.
+    assert set(MODALITIES) <= set(records())
     assert {source(key).modality for key in MODALITIES} == {
         "proteomics",
         "transcriptomics",
@@ -251,6 +253,34 @@ def test_drift_in_a_committed_file_is_refused() -> None:
 
 def test_the_manifest_is_committed_and_parses() -> None:
     parsed = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    assert set(parsed["sources"]) == set(MODALITIES)
+    assert set(MODALITIES) <= set(parsed["sources"])
     assert "curated" in parsed["note"]
     assert symbols()[0] == "INS"
+
+
+def test_writing_the_manifest_keeps_sources_another_script_owns() -> None:
+    # Each fetch script owns its own keys. WP-12 adds Reactome sources to
+    # the same manifest, and a write that replaced the whole sources map
+    # would delete whichever modality was fetched least recently -- silently,
+    # and only noticed when a digest check reported a file it no longer
+    # knew about.
+    from dataclasses import replace
+
+    from backend.data.provenance.manifest import load_manifest, write_manifest
+
+    original = MANIFEST_PATH.read_bytes()
+    try:
+        mine = replace(source("uniprot_proteins"), key="uniprot_proteins")
+        write_manifest([mine], note="only one source given")
+        load_manifest.cache_clear()
+        records.cache_clear()
+        after = set(records())
+        assert "gtex_median_expression" in after, (
+            "a source this write did not mention was dropped"
+        )
+        assert "uniprot_proteins" in after
+    finally:
+        MANIFEST_PATH.write_bytes(original)
+        load_manifest.cache_clear()
+        records.cache_clear()
+    assert set(MODALITIES) <= set(records())

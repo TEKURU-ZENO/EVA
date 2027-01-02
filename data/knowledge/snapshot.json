@@ -1,0 +1,14 @@
+{
+ "edges": 2768,
+ "graph_sha256": "2e9c4d82a4288102a476ac04ec1e516fda0b83eaf245da4b31c5bb4cc9e3868a",
+ "inputs": {
+  "gtex_median_expression": "e69183d23d883bf43ee407dacfe9030d4b47db0ffa485186f3b7fdd32570e835",
+  "reactome_pathway_detail": "b3532c192896031d4c61ef668dd0534d91afec9f678f6238d224f8f32e1532b9",
+  "reactome_protein_complexes": "bdb87fc40c713694c9c22187cb08a4efbf8392b3bc3a337f2dbe978874355c9e",
+  "reactome_protein_pathways": "0b25409d4a1e9d613cca438c53f893e22024179a3a13a4512344f3becf48790a",
+  "reactome_protein_reactions": "171ce06c5a8e301dcf70a7a3179fdaaa885caa35ff5550dd1b589581395413a2",
+  "uniprot_proteins": "e94f960831d486e48d7679bd12a99110d435dc73572529c5b98b28978313dbce"
+ },
+ "nodes": 1421,
+ "taken_at": "2027-01-02T01:39:41+00:00"
+}
