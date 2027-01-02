@@ -40,6 +40,7 @@ __all__ = [
     "confidence_of",
     "fetch_complexes",
     "fetch_detail",
+    "fetch_participants",
     "fetch_pathways",
     "fetch_reactions",
 ]
@@ -122,3 +123,32 @@ def fetch_detail(stable_id: str) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise LookupError(f"Reactome returned no record for {stable_id!r}")
     return dict(payload)
+
+
+def fetch_participants(stable_id: str) -> list[str]:
+    """The Ensembl gene identifiers participating in one pathway.
+
+    Reactome's participants carry reference entities, and for a protein the
+    reference includes its Ensembl gene directly -- so a pathway's gene
+    membership needs no round trip through UniProt.
+
+    The identifiers come back **unversioned** (`ENSG00000106633`), which is
+    the form GTEx's expression endpoint silently rejects. They have to be
+    resolved to a versioned identifier for the release being queried; see
+    `backend.data.ingestion.gtex.resolve_many`.
+    """
+    try:
+        payload = fetch_json(f"{SERVICE}/data/participants/{stable_id}", {})
+    except urllib.error.HTTPError as problem:
+        if problem.code == NOT_FOUND:
+            return []
+        raise
+    if not isinstance(payload, list):
+        return []
+    found: set[str] = set()
+    for entry in payload:
+        for reference in entry.get("refEntities") or []:
+            identifier = str(reference.get("identifier") or "")
+            if identifier.startswith("ENSG"):
+                found.add(identifier)
+    return sorted(found)

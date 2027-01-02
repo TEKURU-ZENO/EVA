@@ -30,7 +30,9 @@ __all__ = [
     "GENOME_BUILD",
     "LICENCE",
     "fetch_median_expression",
+    "fetch_medians_many",
     "resolve_gencode_id",
+    "resolve_many",
 ]
 
 GENE_ENDPOINT = "https://gtexportal.org/api/v2/reference/gene"
@@ -95,5 +97,65 @@ def fetch_median_expression(gencode_id: str) -> list[dict[str, Any]]:
             "answers a version mismatch with an empty result and an HTTP "
             "200, so this is most likely a GENCODE version that the release "
             "does not carry, not a gene that is silent in every tissue."
+        )
+    return [dict(row) for row in rows]
+
+
+#: Rows per request. The endpoint caps a page at 2000, and each gene
+#: contributes one row per tissue, so this many genes fill a page.
+ROWS_PER_PAGE = 2000
+
+
+def resolve_many(identifiers: list[str]) -> dict[str, str]:
+    """Unversioned Ensembl identifiers to the versioned ones GTEx knows.
+
+    Batched: the endpoint accepts a repeated `geneId`, so a few hundred
+    genes cost one request rather than one each. An identifier the release
+    does not carry is simply absent from the result, which is a fact about
+    the gene and is reported by the caller rather than raised here -- a
+    batch of several hundred should not fail because one gene was retired.
+    """
+    if not identifiers:
+        return {}
+    payload = fetch_json(
+        GENE_ENDPOINT,
+        {
+            "geneId": sorted(set(identifiers)),
+            "gencodeVersion": GENCODE_VERSION,
+            "genomeBuild": GENOME_BUILD,
+            "itemsPerPage": ROWS_PER_PAGE,
+        },
+    )
+    found: dict[str, str] = {}
+    for row in payload.get("data", []):
+        versioned = str(row.get("gencodeId", ""))
+        if versioned:
+            found[versioned.split(".", 1)[0]] = versioned
+    return found
+
+
+def fetch_medians_many(gencode_ids: list[str]) -> list[dict[str, Any]]:
+    """Median TPM per tissue for several versioned identifiers at once.
+
+    As with one gene, an empty result means the identifiers do not match
+    the release rather than that the genes are silent, so it is refused.
+    """
+    if not gencode_ids:
+        return []
+    payload = fetch_json(
+        EXPRESSION_ENDPOINT,
+        {
+            "gencodeId": sorted(set(gencode_ids)),
+            "datasetId": DATASET,
+            "itemsPerPage": ROWS_PER_PAGE,
+        },
+    )
+    rows = payload.get("data", [])
+    if not rows:
+        raise LookupError(
+            f"{DATASET} returned no rows for {len(gencode_ids)} identifiers. "
+            "The endpoint answers a version mismatch with an empty result "
+            "and an HTTP 200, so this is most likely a GENCODE version the "
+            "release does not carry."
         )
     return [dict(row) for row in rows]

@@ -134,10 +134,10 @@ def test_the_two_databases_disagree_about_how_to_say_nothing(
 
 
 def test_the_shared_manifest_holds_both_work_packages_sources() -> None:
-    # WP-11's two modalities and WP-12's four Reactome files live in one
-    # manifest, written by two scripts that know nothing about each other.
-    # The count is pinned here, where the second writer is, so that a merge
-    # that dropped either side would fail rather than pass quietly.
+    # WP-11's two modalities, WP-12's four Reactome files and WP-13's two
+    # benchmark inputs live in one manifest, written by three scripts that
+    # know nothing about each other. The count is pinned so that a merge
+    # dropping any side would fail rather than pass quietly.
     from backend.data.provenance.manifest import records
 
     every = set(records())
@@ -148,7 +148,8 @@ def test_the_shared_manifest_holds_both_work_packages_sources() -> None:
         "reactome_protein_complexes",
         "reactome_pathway_detail",
     } <= every
-    assert len(every) == 6
+    assert {"gtex_pathway_gene_matrix", "reactome_pathway_genes"} <= every
+    assert len(every) == 8
 
 
 def test_a_detail_record_that_is_not_an_object_is_refused(
@@ -223,3 +224,55 @@ def test_a_detail_record_comes_back_as_a_plain_dict(
     found = reactome.fetch_detail("R-HSA-1")
     assert found["stId"] == "R-HSA-1"
     assert isinstance(found, dict)
+
+
+def test_pathway_participants_are_read_as_ensembl_genes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # A pathway's gene membership comes straight from its participants'
+    # reference entities, with no round trip through UniProt.
+    payload = [
+        {
+            "refEntities": [
+                {"identifier": "ENSG00000106633", "displayName": "ENSEMBL:... GCK"},
+                {"identifier": "P35557", "displayName": "UniProt:P35557"},
+            ]
+        },
+        {"refEntities": [{"identifier": "ENSG00000254647"}]},
+        {"refEntities": []},
+    ]
+    monkeypatch.setattr(reactome, "fetch_json", lambda *a, **k: payload)
+    assert reactome.fetch_participants("R-HSA-210745") == [
+        "ENSG00000106633",
+        "ENSG00000254647",
+    ]
+
+
+def test_a_pathway_with_no_participants_answers_with_a_404(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Reactome's convention throughout: absence is an HTTP 404, not an
+    # empty list. The same mistake cost two fetch attempts in WP-12.
+    def refuse(*args: object, **kwargs: object) -> object:
+        raise urllib.error.HTTPError("u", 404, "Not Found", None, None)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(reactome, "fetch_json", refuse)
+    assert reactome.fetch_participants("R-HSA-0") == []
+
+
+def test_another_error_from_participants_is_not_swallowed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def refuse(*args: object, **kwargs: object) -> object:
+        raise urllib.error.HTTPError("u", 500, "Server Error", None, None)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(reactome, "fetch_json", refuse)
+    with pytest.raises(urllib.error.HTTPError):
+        reactome.fetch_participants("R-HSA-210745")
+
+
+def test_participants_that_are_not_a_list_give_nothing(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(reactome, "fetch_json", lambda *a, **k: {"unexpected": True})
+    assert reactome.fetch_participants("R-HSA-210745") == []

@@ -233,3 +233,122 @@ def test_a_request_that_succeeds_after_a_failure_returns(
     monkeypatch.setattr(client.time, "sleep", lambda _: None)
     assert client.fetch_json("https://example.org/x", {}) == {"ok": True}
     assert len(attempts) == 2
+
+
+def test_a_repeated_query_parameter_is_sent_once_per_value(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # GTEx batches by repeating a parameter: geneId=A&geneId=B. Without
+    # that, every gene costs its own request, and a 231-gene matrix costs
+    # 231 of them.
+    seen: list[str] = []
+
+    class Response:
+        def __enter__(self) -> Response:
+            return self
+
+        def __exit__(self, *exc: object) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return b"{}"
+
+    def capture(request: Any, *args: Any, **kwargs: Any) -> Response:
+        seen.append(request.full_url)
+        return Response()
+
+    monkeypatch.setattr(client.urllib.request, "urlopen", capture)
+    client.fetch_json("https://example.org/x", {"geneId": ["A", "B"], "n": 1})
+    assert "geneId=A&geneId=B" in seen[0]
+    assert "n=1" in seen[0]
+
+
+def test_a_string_parameter_is_not_split_into_characters(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # The hazard of encoding sequences: a plain string is a sequence too.
+    seen: list[str] = []
+
+    class Response:
+        def __enter__(self) -> Response:
+            return self
+
+        def __exit__(self, *exc: object) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return b"{}"
+
+    def capture(request: Any, *args: Any, **kwargs: Any) -> Response:
+        seen.append(request.full_url)
+        return Response()
+
+    monkeypatch.setattr(client.urllib.request, "urlopen", capture)
+    client.fetch_json("https://example.org/x", {"datasetId": "gtex_v10"})
+    assert "datasetId=gtex_v10" in seen[0]
+
+
+def test_batched_resolution_maps_bare_accessions_to_versioned_ones(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # The hazard WP-11 measured, now at batch scale: Reactome hands back
+    # bare accessions and GTEx needs versioned ones.
+    def answer(endpoint: str, query: Any, **kwargs: Any) -> Any:
+        return {
+            "data": [
+                {"gencodeId": "ENSG00000254647.7", "geneSymbol": "INS"},
+                {"gencodeId": "ENSG00000106633.18", "geneSymbol": "GCK"},
+            ]
+        }
+
+    monkeypatch.setattr(gtex, "fetch_json", answer)
+    found = gtex.resolve_many(["ENSG00000254647", "ENSG00000106633"])
+    assert found == {
+        "ENSG00000254647": "ENSG00000254647.7",
+        "ENSG00000106633": "ENSG00000106633.18",
+    }
+
+
+def test_a_gene_the_release_dropped_is_absent_rather_than_fatal(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # One retired gene must not fail a batch of several hundred; the
+    # caller reports it instead. The matrix fetch found exactly one.
+    monkeypatch.setattr(
+        gtex,
+        "fetch_json",
+        lambda *a, **k: {"data": [{"gencodeId": "ENSG00000254647.7"}]},
+    )
+    found = gtex.resolve_many(["ENSG00000254647", "ENSG99999999999"])
+    assert set(found) == {"ENSG00000254647"}
+
+
+def test_resolving_nothing_asks_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
+    def explode(*args: Any, **kwargs: Any) -> Any:
+        raise AssertionError("an empty batch must not reach the network")
+
+    monkeypatch.setattr(gtex, "fetch_json", explode)
+    assert gtex.resolve_many([]) == {}
+    assert gtex.fetch_medians_many([]) == []
+
+
+def test_a_batch_of_medians_returns_every_row(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    rows = [
+        {"gencodeId": "A.1", "tissueSiteDetailId": "Liver", "median": 1.0},
+        {"gencodeId": "B.2", "tissueSiteDetailId": "Liver", "median": 2.0},
+    ]
+    monkeypatch.setattr(gtex, "fetch_json", lambda *a, **k: {"data": rows})
+    assert len(gtex.fetch_medians_many(["A.1", "B.2"])) == 2
+
+
+def test_a_batch_that_matches_nothing_is_refused(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # The same silent-zero-rows hazard as the single-gene path: GTEx
+    # answers a version mismatch with HTTP 200 and no rows, which must not
+    # be read as "these genes are silent in every tissue".
+    monkeypatch.setattr(gtex, "fetch_json", lambda *a, **k: {"data": []})
+    with pytest.raises(LookupError, match="no rows"):
+        gtex.fetch_medians_many(["ENSG00000254647.999"])

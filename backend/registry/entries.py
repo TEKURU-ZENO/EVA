@@ -870,6 +870,125 @@ REGISTRY: list[CoverageEntry] = [
         "declared absent. Drugs need a pharmacology package keyed to drug "
         "identifiers, which EVA's is not.",
     ),
+    CoverageEntry(
+        component=(
+            "the gene-by-tissue expression matrix the multi-omics benchmark runs on"
+        ),
+        tier=EvidenceTier.REPRODUCED,
+        citation=("GTEx Consortium, Science 2020;369:1318-1330, release gtex_v10"),
+        notes=(
+            "230 genes by 54 tissues of median TPM, complete, no missing "
+            "entries. The gene set is derived rather than chosen: every "
+            "human gene participating in any Reactome pathway that any of "
+            "WP-11's twenty-nine curated molecules takes part in. One gene "
+            "of the 231 Reactome names is absent from the release and is "
+            "recorded as unresolved rather than dropped silently. This is a "
+            "second transcriptomic file, not a replacement for WP-11's "
+            "curated collection: twenty-nine rows cannot support a held-out "
+            "split whose result means anything, and the curated collection "
+            "is a reference, not a training set."
+        ),
+        modules=[],
+    ),
+    CoverageEntry(
+        component="the transcriptomic encoder (low-rank gene-by-tissue interaction)",
+        tier=EvidenceTier.LEARNED,
+        citation=None,
+        notes=(
+            "Alternating least squares over mu + gene effect + tissue "
+            "effect + a low-rank interaction, fitted on the committed "
+            "matrix. Learned, not published: every parameter comes from "
+            "the data and none from a paper, which is why this is not a "
+            "reproduction and is not tiered as one. It beats the additive "
+            "baseline by 0.1995 RMSE on log2 expression (1.4269 to 1.2274), "
+            "on held-out entries, on all five seeds, paired p = 0.0004 -- "
+            "which is WP-13's acceptance criterion. Rank is chosen on a "
+            "validation split and never on the test split. The tissue "
+            "factors preserve context: for 48.5% of the 33 tissues in a "
+            "GTEx family the nearest neighbour shares that family, against "
+            "10.4% expected by chance."
+        ),
+        modules=[],
+    ),
+    CoverageEntry(
+        component=("the cross-modal fusion of expression with pathway membership"),
+        tier=EvidenceTier.LEARNED,
+        citation=None,
+        notes=(
+            "The second modality entering the first: genes sharing a "
+            "Reactome pathway are pulled toward similar latent vectors by "
+            "a graph-Laplacian penalty over 6270 co-membership edges. "
+            "**It does not convincingly beat the unfused model.** The mean "
+            "gain is 0.0097 RMSE, which is smaller than the seed-to-seed "
+            "spread; it helps on three of five seeds and hurts on two; "
+            "paired p = 0.67. Recorded because it is the honest result and "
+            "not because it is the hoped-for one. Worth noting for anyone "
+            "repeating this: validation chose a non-zero graph weight on "
+            "every one of the five seeds, and that preference did not "
+            "survive to the test split -- a working demonstration of why "
+            "the hyperparameter search is not allowed to see test data."
+        ),
+        modules=[],
+    ),
+    _absent(
+        "the genomic encoder",
+        "No variant data. GTEx's individual genotypes are controlled "
+        "access under dbGaP phs000424 and are not redistributable, and the "
+        "open-access tier this project uses carries tissue medians with no "
+        "per-individual genotype behind them. This is a limit of what the "
+        "repository may hold, not an omission to be fixed by fetching more.",
+    ),
+    _absent(
+        "the proteomic abundance encoder",
+        "No protein abundance. Twenty-nine reviewed UniProt entries are "
+        "held, but what UniProt carries for them is sequence, length and "
+        "mass -- not how much of each protein a tissue contains. The "
+        "interaction half of this modality does exist, as WP-12's Reactome "
+        "graph, and is fused into the transcriptomic model; the abundance "
+        "half has no data at all.",
+    ),
+    _absent(
+        "the metabolomic encoder",
+        "No measured metabolite concentrations. EVA simulates glucose, "
+        "insulin and free fatty acid dynamics from published ODE models, "
+        "and training an encoder on those trajectories would learn the "
+        "model rather than the biology -- a circularity that would look "
+        "like a result and be none.",
+    ),
+    _absent(
+        "the epigenomic encoder",
+        "No methylation, chromatin accessibility or histone-mark data. "
+        "Nothing in the data layer carries a regulatory state; the nearest "
+        "thing held is pathway membership, which is annotation rather than "
+        "measurement.",
+    ),
+    _absent(
+        "the single-cell encoder",
+        "No single-cell data. The expression held is bulk tissue median "
+        "TPM, in which a rare cell type's signal is diluted by every other "
+        "cell in the sample -- the limit WP-11 measured directly, where "
+        "somatostatin and erythropoietin fail to mark the organs that "
+        "secrete them.",
+    ),
+    _absent(
+        "deep multi-omics models (variational autoencoders, transformer "
+        "fusion, graph neural networks, contrastive learning)",
+        "None built, and this is a decision rather than a gap. WP-13 names "
+        "these as methods to research and warns in the same breath against "
+        "training a foundation model on arbitrary data 'just to claim that "
+        "EVA has its own biological LLM'. Neither torch nor any deep "
+        "learning framework is a dependency. On 12,420 expression values a "
+        "deep model could not be distinguished from the linear one by any "
+        "held-out measurement this repository can make, so it would add "
+        "parameters and claims without adding evidence. The estimators "
+        "built instead are checkable: a synthetic matrix with a known "
+        "rank-3 interaction is recovered, the fit provably never reads a "
+        "held-out entry, and the objective is shown to descend. WP-13 sets "
+        "the condition for moving to larger pretrained biological models -- "
+        "that they 'offer measurable advantages' -- and at this data scale "
+        "no such advantage could be measured either way, which is a reason "
+        "to wait rather than a reason against.",
+    ),
     _absent(
         "the graph driving the simulation",
         "Still true of WP-12 as it was of WP-11, and for a sharper reason. "

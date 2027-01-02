@@ -17,6 +17,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 __all__ = ["SERVER_ERROR", "TOO_MANY_REQUESTS", "USER_AGENT", "fetch_json"]
@@ -29,7 +30,11 @@ SERVER_ERROR = 500
 
 
 def fetch_json(
-    endpoint: str, query: dict[str, str | int], *, attempts: int = 4, timeout: int = 90
+    endpoint: str,
+    query: Mapping[str, str | int | Sequence[str]],
+    *,
+    attempts: int = 4,
+    timeout: int = 90,
 ) -> Any:
     """GET one JSON document, retrying with widening backoff.
 
@@ -38,7 +43,11 @@ def fetch_json(
     successful request as a successful lookup. That check belongs to the
     caller and is not silently applied here.
     """
-    url = f"{endpoint}?{urllib.parse.urlencode(query)}"
+    # doseq, so that a list value becomes a repeated parameter rather than
+    # a urlencoded list literal. GTEx batches that way -- geneId=A&geneId=B
+    # -- and without it every gene costs a request of its own. A plain
+    # string is a sequence too, and urlencode is careful not to split one.
+    url = f"{endpoint}?{urllib.parse.urlencode(query, doseq=True)}"
     last: Exception | None = None
     for attempt in range(attempts):
         request = urllib.request.Request(
